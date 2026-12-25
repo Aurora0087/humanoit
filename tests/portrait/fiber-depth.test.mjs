@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {lightFibers,fiberState} from '../../src/portrait/fiber-light.js'
+import {lightFibers,fiberState} from '../../src/portrait/fiber-light.ts'
 
 function setup(){
   const camera=new T.OrthographicCamera(-.04,.04,.04,-.04,.001,2),scene=new T.Scene()

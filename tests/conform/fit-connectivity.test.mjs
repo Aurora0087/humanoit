@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitEdges} from '../../src/character/fit-edges.js'
-import {packModel} from '../../src/conform/fit-runtime.js'
-import {extendSeam} from '../../src/conform/fit-template.js'
+import {fitEdges} from '../../src/character/fit-edges.ts'
+import {packModel} from '../../src/conform/fit-runtime.ts'
+import {extendSeam} from '../../src/conform/fit-template.ts'
 import {normals,topology} from '../../src/math/mesh.js'
 
 test('surface rotations retain every fitted triangle and only the sampled curve segments',()=>{

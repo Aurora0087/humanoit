@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,BufferGeometry,Vector3} from 'three'
 import {MeshBVH,CENTER} from 'three-mesh-bvh'
-import {legWitness} from '../../src/extremities/leg-witness.js'
+import {legWitness} from '../../src/extremities/leg-witness.ts'
 
 test('rest cover keeps the BVH face, point and distance on folds, edges and cutoff misses',()=>{
   const skin=[],faces=[]

@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {glb,obj} from '../../src/studio/rig-export.js'
-import {chunks} from '../../src/rig/sparse.js'
-import {garmentBinder,importBinder,refineExportSurface,compactGarment,garmentMaterials,garmentCoverage} from '../../src/clothing/export.js'
-import {createGarmentMaterial,garmentUniforms} from '../../src/clothing/shader.js'
-import {createPatch} from '../../src/dynamics/refine.js'
+import {glb,obj} from '../../src/studio/rig-export.ts'
+import {chunks} from '../../src/rig/sparse.ts'
+import {garmentBinder,importBinder,refineExportSurface,compactGarment,garmentMaterials,garmentCoverage} from '../../src/clothing/export.ts'
+import {createGarmentMaterial,garmentUniforms} from '../../src/clothing/shader.ts'
+import {createPatch} from '../../src/dynamics/refine.ts'
 
 function mesh(){
   const g=new T.BufferGeometry()

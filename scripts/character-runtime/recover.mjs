@@ -4,7 +4,7 @@ import {readFile,realpath,stat,writeFile} from 'node:fs/promises'
 import {basename,dirname,join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate'
-import {recoverSources} from '../../src/app/legacy-project.js'
+import {recoverSources} from '../../src/app/legacy-project.ts'
 
 const [input,reference,output]=process.argv.slice(2)
 if(!input||!reference||!output?.endsWith('.humanoit'))

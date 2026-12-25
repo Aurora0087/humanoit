@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {zipSync,strToU8} from 'fflate'
-import {knownCut,preset,settings,validateGroom} from '../../src/hair-studio/curves.js'
-import {bake,readStyle} from '../../src/hair-studio/bake.js'
-import {bundle,normalizeProject,readProject} from '../../src/app/storage.js'
-import {project} from '../../src/app/models.js'
+import {knownCut,preset,settings,validateGroom} from '../../src/hair-studio/curves.ts'
+import {bake,readStyle} from '../../src/hair-studio/bake.ts'
+import {bundle,normalizeProject,readProject} from '../../src/app/storage.ts'
+import {project} from '../../src/app/models.ts'
 
 for(const cut of ['Hair_M_BobStraight','Hair_S_Casual']){
   test(cut+' projects keep edits, but cannot activate or export the missing strands',async()=>{

@@ -5,9 +5,9 @@ import {tmpdir} from 'node:os'
 import {mkdir,mkdtemp,realpath,rm,symlink,writeFile} from 'node:fs/promises'
 import {recoverSurface,splitSurface} from '../../scripts/character-runtime/legacy-surface.mjs'
 import {legacyImports,separateLegacyImports,writeLegacyImports} from '../../scripts/character-runtime/legacy-imports.mjs'
-import {importPins,importPrefix,rotationKey} from '../../src/character/legacy-pins.js'
-import {makeRecord} from '../../src/character/migration-records.js'
-import {prepareMigration} from '../../src/character/project-migration.js'
+import {importPins,importPrefix,rotationKey} from '../../src/character/legacy-pins.ts'
+import {makeRecord} from '../../src/character/migration-records.ts'
+import {prepareMigration} from '../../src/character/project-migration.ts'
 
 function chart(slot,count,points,uv,ids){
   const vertex=Uint32Array.from(points)

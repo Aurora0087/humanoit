@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {wizardInstructions} from '../../src/wizard/handoff.js'
-import {dispatchWizard} from '../../src/automation/wizard.js'
+import {wizardInstructions} from '../../src/wizard/handoff.ts'
+import {dispatchWizard} from '../../src/automation/wizard.ts'
 
 test('hair handoff and poll match the active node and available grants',async()=>{
   const instructions=await wizardInstructions(crypto.randomUUID(),'http://127.0.0.1:5986',{enabled:false})

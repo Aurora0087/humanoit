@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {stateFor} from '../../src/app/runtime.js'
-import {run} from '../../src/automation/groom.js'
-import {preset,settings,stride,style,children} from '../../src/hair-studio/curves.js'
-import {shortCuts} from '../../src/hair-studio/short-cuts.js'
+import {stateFor} from '../../src/app/runtime.ts'
+import {run} from '../../src/automation/groom.ts'
+import {preset,settings,stride,style,children} from '../../src/hair-studio/curves.ts'
+import {shortCuts} from '../../src/hair-studio/short-cuts.ts'
 
 test('the assistant lists and applies all short presets with no hair package or research restriction',async()=>{
   const ctx={

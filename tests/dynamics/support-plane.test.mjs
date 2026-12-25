@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {normals,topology} from '../../src/math/mesh.js'
-import {createPressure} from '../../src/dynamics/pressure.js'
+import {createPressure} from '../../src/dynamics/pressure.ts'
 
 // One triangle faces the support. The other is close but faces away.
 function sample(axis,sign=1,level=0){

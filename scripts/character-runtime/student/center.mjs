@@ -1,5 +1,5 @@
 import {Quaternion} from 'three'
-import {predict,predictSurface} from '../../../src/character/student.js'
+import {predict,predictSurface} from '../../../src/character/student.ts'
 
 // Discover each local network's effective inputs from its response to the
 // global controls. The output order is the one used by the trained decoder.

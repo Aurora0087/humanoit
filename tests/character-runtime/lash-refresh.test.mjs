@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitLashGuides} from '../../src/head/lash-guides.js'
+import {fitLashGuides} from '../../src/head/lash-guides.ts'
 import {installLashes} from '../../scripts/character-runtime/lash-refresh.mjs'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 function fixture(){
   const layout={stripCounts:[3,2],stripTop:[1,0],strips:[3,2,1,0,5,4,8,9,6,7]}

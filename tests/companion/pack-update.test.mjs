@@ -2,13 +2,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {once} from 'node:events'
+import {stripTypeScriptTypes} from 'node:module'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 
 if(process.env.COMPANION_BROWSER==='1')test('the first editor load after an upgrade uses the new package worker',async t=>{
-  const control=await readFile('src/platform/web/pack-control.js')
+  const control=stripTypeScriptTypes(await readFile('src/platform/web/pack-control.ts','utf8'))
   let worker="self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))"
   const server=createServer((req,res)=>{
     res.setHeader('Cache-Control','no-store')
@@ -25,7 +26,7 @@ if(process.env.COMPANION_BROWSER==='1')test('the first editor load after an upgr
     const {controlPack}=await import('/control.js')
     await controlPack()
   })
-  worker=(await build({entryPoints:['src/platform/web/worker.js'],bundle:true,format:'esm',write:false})).outputFiles[0].contents
+  worker=(await build({entryPoints:['src/platform/web/worker.ts'],bundle:true,format:'esm',write:false})).outputFiles[0].contents
   await page.reload()
   const result=await page.evaluate(async()=>{
     const {controlPack}=await import('/control.js')

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import {humanoitPaths} from '../../services/humanoit-home.mjs'
 import {unzipSync} from 'fflate'
 import assert from 'node:assert/strict'
-import {makeupTypes,maskList,skinLinear,shiftFoundation,makeupFor,makeupDefaults} from '../../src/portrait/makeup.js'
+import {makeupTypes,maskList,skinLinear,shiftFoundation,makeupFor,makeupDefaults} from '../../src/portrait/makeup.ts'
 
 const port=process.env.PORT||5848
 const out=process.env.HUMANOIT_QA_MAKEUP_OUT||join(humanoitPaths().privateAssets,'Review','makeup-'+port)
@@ -48,7 +48,7 @@ const frame=async(page=p)=>page.evaluate(async()=>{
 // Exercise the real bake without triggering downloads or accepting terms.
 async function bake(tag,page=p){
  const archive=await page.evaluate(async()=>{
-   const {textureBundle}=await import('/src/studio/material-export.js')
+   const {textureBundle}=await import('/src/studio/material-export.ts')
    return (await textureBundle(forma.stage,1024,{faceOnly:true})).toBase64()
  })
  const files=unzipSync(Buffer.from(archive,'base64'))
@@ -174,7 +174,7 @@ try{
  assert.notEqual(maps.Roughness,plain.Roughness)
  await shot('custom')
  const project=await p.evaluate(async()=>{
-   const {bundle}=await import('/src/app/storage.js')
+   const {bundle}=await import('/src/app/storage.ts')
    return (await bundle(forma.snapshot(true))).toBase64()
  })
  await panel.getByLabel('Lips metalness',{exact:true}).press('Home');await wait()

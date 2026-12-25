@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
+import {stripTypeScriptTypes} from 'node:module'
 import {chromium} from 'playwright-core'
-import {comparisonSheet} from '../../src/wizard/comparison.js'
+import {comparisonSheet} from '../../src/wizard/comparison.ts'
 
 test('unsupported stages and cancelled comparisons stop before drawing',async()=>{
   await assert.rejects(comparisonSheet({nodeId:'previews'}),/fitting branch/)
@@ -11,11 +12,11 @@ test('unsupported stages and cancelled comparisons stop before drawing',async()=
 
 // WIZARD_BROWSER=1 node --test tests/wizard/comparison.test.mjs
 if(process.env.WIZARD_BROWSER==='1')test('both layouts preserve all four frames and orientation, even on a different capture aspect',async t=>{
-  const moduleSource=name=>readFile(new URL('../../src/wizard/'+name+'.js',import.meta.url),'utf8')
+  const moduleSource=async name=>stripTypeScriptTypes(await readFile(new URL('../../src/wizard/'+name+'.ts',import.meta.url),'utf8'))
   const helper=Buffer.from(await moduleSource('silhouette')).toString('base64')
   const body=Buffer.from(await moduleSource('body-outline')).toString('base64')
-  const source=Buffer.from((await moduleSource('comparison')).replace('./silhouette.js','data:text/javascript;base64,'+helper)
-    .replace('./body-outline.js','data:text/javascript;base64,'+body))
+  const source=Buffer.from((await moduleSource('comparison')).replace('./silhouette.ts','data:text/javascript;base64,'+helper)
+    .replace('./body-outline.ts','data:text/javascript;base64,'+body))
   const browser=await chromium.launch({channel:'chrome',headless:true})
   t.after(()=>browser.close())
   const page=await browser.newPage()
@@ -129,10 +130,10 @@ if(process.env.WIZARD_BROWSER==='1')test('both layouts preserve all four frames 
 })
 
 if(process.env.WIZARD_BROWSER==='1')test('studio gradients contribute no silhouette or false crown',async t=>{
-  const {moods}=await import('../../src/studio/rig-light.js')
-  const photo=await readFile(new URL('../../src/app/photo.js',import.meta.url),'utf8')
+  const {moods}=await import('../../src/studio/rig-light.ts')
+  const photo=stripTypeScriptTypes(await readFile(new URL('../../src/app/photo.ts',import.meta.url),'utf8'))
   const painter=photo.slice(photo.indexOf('function paintBackground('),photo.indexOf('export function thumbnail'))
-  const source=await readFile(new URL('../../src/wizard/silhouette.js',import.meta.url))
+  const source=Buffer.from(stripTypeScriptTypes(await readFile(new URL('../../src/wizard/silhouette.ts',import.meta.url),'utf8')))
   const browser=await chromium.launch({channel:'chrome',headless:true})
   t.after(()=>browser.close())
   const page=await browser.newPage()

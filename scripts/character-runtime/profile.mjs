@@ -1,12 +1,12 @@
-import {maskNames} from '../../src/portrait/mask-source.js'
+import {maskNames} from '../../src/portrait/mask-source.ts'
 import {join} from 'node:path'
 import {readFile,realpath} from 'node:fs/promises'
 import {humanoitPaths} from '../../services/humanoit-home.mjs'
 import {readVerified,validate} from '../../services/package-store.mjs'
 import {bindingKey} from '../../services/content-catalog.mjs'
 import inventory from '../../services/pack-files.json' with {type:'json'}
-import {components,studentFiles} from '../../src/character/components.js'
-import {decodeComponent} from '../../src/character/arrays.js'
+import {components,studentFiles} from '../../src/character/components.ts'
+import {decodeComponent} from '../../src/character/arrays.ts'
 import {restoreAtlas} from './atlas.mjs'
 import {nativeSurface,materialSurface} from './native-surface.mjs'
 export {components}

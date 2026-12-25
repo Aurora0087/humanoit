@@ -96,8 +96,8 @@ async function setup(t,editor='https://editor.test'){
     if(page.url()==='about:blank')await page.goto(editor+'/')
     else await page.reload()
     await page.evaluate(async()=>{
-      window.client=(await import('/src/platform/web/companion.js')).companion
-      window.files=(await import('/src/platform/web/pack-bridge.js')).nativeFiles
+      window.client=(await import('/src/platform/web/companion.ts')).companion
+      window.files=(await import('/src/platform/web/pack-bridge.ts')).nativeFiles
       window.resume=()=>client.ensure('packages',{interactive:false})
       window.install=()=>client.request('packages','/api/humanoit/packages/character/body',{method:'POST'})
     })

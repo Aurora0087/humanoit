@@ -1,26 +1,26 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
-import {applyPartOffsets} from '../../src/head/part-offsets.js'
-import {JOINTS,LEFT,RIGHT,LIDS} from '../../src/head/archive.js'
+import {applyPartOffsets} from '../../src/head/part-offsets.ts'
+import {JOINTS,LEFT,RIGHT,LIDS} from '../../src/head/archive.ts'
 
 // Isolate the editor transaction from the package codecs and persistent store.
 const fixtures={
-  'app/models.js':`export const calculate=()=>{throw Error('Body solve was called')},faceSettings=()=>({})`,
-  'app/storage.js':`export const saveAsset=async(bytes,name)=>({id:bytes,name})`,
-  'rig/schema.js':`export const isRigged=s=>!!s.rig,lockMessage='Rig is locked'`,
-  'extremities/index.js':`export const digitControls=[]`,
-  'conform/topology.js':`export const templatePackage=null,layout=null,slots={}`,
-  'conform/body.js':`export const conformBody=null,bakeBody=null,rigFromFile=null`,
-  'conform/face.js':`export const conformFace=async()=>{throw Error('Unexpected template solve')},
+  'app/models.ts':`export const calculate=()=>{throw Error('Body solve was called')},faceSettings=()=>({})`,
+  'app/storage.ts':`export const saveAsset=async(bytes,name)=>({id:bytes,name})`,
+  'rig/schema.ts':`export const isRigged=s=>!!s.rig,lockMessage='Rig is locked'`,
+  'extremities/index.ts':`export const digitControls=[]`,
+  'conform/topology.ts':`export const templatePackage=null,layout=null,slots={}`,
+  'conform/body.ts':`export const conformBody=null,bakeBody=null,rigFromFile=null`,
+  'conform/face.ts':`export const conformFace=async()=>{throw Error('Unexpected template solve')},
     bakeFace=async()=>({head:{preset:'test'},name:'test',bytes:'new-id'})`
 }
 const hooks=registerHooks({load(url,context,next){
   const source=fixtures[url.split('/src/').at(-1)]
   return source?{format:'module',source,shortCircuit:true}:next(url,context)
 }})
-const {buildConform,commitConform,units}=await import('../../src/conform/apply.js')
-await import('../../src/app/storage.js')
+const {buildConform,commitConform,units}=await import('../../src/conform/apply.ts')
+await import('../../src/app/storage.ts')
 hooks.deregister()
 
 function editor(){

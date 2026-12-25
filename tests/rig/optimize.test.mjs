@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Float32BufferAttribute,Group,Mesh,PlaneGeometry,SkinnedMesh,Uint16BufferAttribute} from 'three'
-import {optimizeGameScene,simplifyGeometry} from '../../src/rig/optimize.js'
+import {optimizeGameScene,simplifyGeometry} from '../../src/rig/optimize.ts'
 
 function skinnedGrid(segments=12){
   const geometry=new PlaneGeometry(1,1,segments,segments)

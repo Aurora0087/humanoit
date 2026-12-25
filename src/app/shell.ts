@@ -1,14 +1,14 @@
-import {hasClothing} from '../clothing/visibility.js'
-import {presetThumbnail as thumbnail} from './project-catalog.js'
-import {viewportProperties} from './viewport-properties.js'
+import {hasClothing} from '../clothing/visibility.ts'
+import {presetThumbnail as thumbnail} from './project-catalog.ts'
+import {viewportProperties} from './viewport-properties.ts'
 import {editorFrame,sections,tabs,toggleSidebar} from './frame.ts'
 import {projectBar} from './nixie/project-bar.ts'
 import {coffeeButton} from './nixie/coffee.ts'
-import {isRigged,blocksRigEdit,lockMessage} from '../rig/schema.js'
-import {lockedPanel,rigPanel} from './rig-panel.js'
-import {eyePanel} from './eye-panel.js'
+import {isRigged,blocksRigEdit,lockMessage} from '../rig/schema.ts'
+import {lockedPanel,rigPanel} from './rig-panel.ts'
+import {eyePanel} from './eye-panel.ts'
 import {previewToolbar} from './preview-toolbar.ts'
-import {previewDiagnostics} from './preview-diagnostics.js'
+import {previewDiagnostics} from './preview-diagnostics.ts'
 import {navigation} from './nixie/navigation.ts'
 import {filterFields} from './nixie/panels.ts'
 import {setPref} from './preferences.ts'
@@ -20,12 +20,12 @@ import type {Selection} from './inspector.ts'
 import {bindColors} from './nixie/color.ts'
 import {bindSkinFields} from './nixie/stepper.ts'
 import {$,all,h,div,span,attr,button,buttonGroup,tool,pressed,choose,select,toggle,icon,info,titleRow} from './ui.ts'
-import {presetsFor,engines,poseChoices} from './models.js'
-import {labelOf} from './storage.js'
-import {crops} from '../studio/view.js'
-import {bodyParams,bodyBlend,customBody,surveyPanel} from './body-panel.js'
-import {partsPanel,posePanel,stylePanel} from './parts.js'
-import {headPanel} from './face-panel.js'
+import {presetsFor,engines,poseChoices} from './models.ts'
+import {labelOf} from './storage.ts'
+import {crops} from '../studio/view.ts'
+import {bodyParams,bodyBlend,customBody,surveyPanel} from './body-panel.ts'
+import {partsPanel,posePanel,stylePanel} from './parts.ts'
+import {headPanel} from './face-panel.ts'
 export function pages(ctx:Context):Record<Tab,string[]>{
   const epic=ctx.s.engine==='epic'
   return {
@@ -188,7 +188,7 @@ export function shell(ctx:Context){
     syncTool()
     const footer=div('rail-footer')
     if(ctx.tab==='Body'&&ctx.s.engine==='epic'){
-      const pose=select('Pose',poseChoices(ctx.body.poses),ctx.s.pose,k=>ctx.setPose(k),'slim pose-picker')
+      const pose=select('Pose',poseChoices(ctx.body.poses) as any,ctx.s.pose,k=>ctx.setPose(k),'slim pose-picker')
       footer.append(span('footer-label',icon('PersonStanding',16),'Pose'),pose)
     }else if(ctx.tab==='Eyes'){
       footer.append(button('Frame both eyes',()=>ctx.focus('eyes',true,'both'),'Focus','secondary fill'))
@@ -298,7 +298,7 @@ export function shell(ctx:Context){
     hairBox.disabled=look.hair==='none'||!!covered
     hairBox.checked=!hairBox.disabled&&look.showHair!==false
     hair.title=look.hair==='none'?'Choose a hairstyle in Hair first':covered?'Headwear covers the hair':'Show or hide the selected hairstyle'
-    clothBox.disabled=!hasClothing(ctx.s as Parameters<typeof hasClothing>[0])
+    clothBox.disabled=!hasClothing(ctx.s as any)
     clothBox.checked=!clothBox.disabled&&look.clothing!==false
     cloth.title=clothBox.disabled?'Add or show a garment in Clothing first':'Show or hide the current outfit'
     comparison.replaceChildren()

@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {commands} from '../../src/automation/wizard-protocol.js'
-import {dispatchWizard} from '../../src/automation/wizard.js'
-import {createWizard} from '../../src/wizard/model.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {commands} from '../../src/automation/wizard-protocol.ts'
+import {dispatchWizard} from '../../src/automation/wizard.ts'
+import {createWizard} from '../../src/wizard/model.ts'
 
 const wizardId=crypto.randomUUID(),revision=1
 const edit={wizardId,revision}

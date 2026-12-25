@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {shapeBack,backDefinition} from '../../src/app/auto-align/drawing-back.js'
-import {backSurface} from '../../src/epic/back-surface.js'
-import {shapeNeck} from '../../src/survey/neck.js'
-import {folded} from '../../src/precision/solve/step.js'
+import {shapeBack,backDefinition} from '../../src/app/auto-align/drawing-back.ts'
+import {backSurface} from '../../src/epic/back-surface.ts'
+import {shapeNeck} from '../../src/survey/neck.ts'
+import {folded} from '../../src/precision/solve/step.ts'
 import {topology} from '../../src/math/mesh.js'
-import {fairTorso} from '../../src/survey/fair.js'
+import {fairTorso} from '../../src/survey/fair.ts'
 
 // An open patch spanning the arm sockets, with optional paired humps. Its
 // neutral material coordinates stay fixed as the fitted torso changes size.

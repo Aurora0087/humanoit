@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {validationStats,regionalRegressions} from '../../src/precision/solve/fit.js'
+import {validationStats,regionalRegressions} from '../../src/precision/solve/fit.ts'
 
 function reserved(name,distances){
   return distances.map(distance=>({name,distance,hold:true}))

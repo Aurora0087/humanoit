@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {gapPatch,skinGap} from '../../src/extremities/foot-shape-distance.js'
+import {gapPatch,skinGap} from '../../src/extremities/foot-shape-distance.ts'
 import {fixture} from '../extremities/toe-fixture.mjs'
-import {airToes,motionToeInputs} from '../../src/dynamics/air-toes.js'
-import {footsieSprings,loadToeSupport,springProfile,supportedCurl} from '../../src/dynamics/toe-spring.js'
-import {createToeRelax,manualSprings} from '../../src/extremities/relax.js'
+import {airToes,motionToeInputs} from '../../src/dynamics/air-toes.ts'
+import {footsieSprings,loadToeSupport,springProfile,supportedCurl} from '../../src/dynamics/toe-spring.ts'
+import {createToeRelax,manualSprings} from '../../src/extremities/relax.ts'
 
 function support(count=120){
   const n=4*count*6,buf=new Float32Array(n*2)

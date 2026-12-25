@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rig,read} from '../../scripts/qa/shape.mjs'
-import {referenceFitDocument} from '../../src/app/precision-reference.js'
-import {stateFor} from '../../src/app/runtime.js'
-import {calculate,faceSettings} from '../../src/app/models.js'
-import {folded} from '../../src/precision/solve/fit.js'
+import {referenceFitDocument} from '../../src/app/precision-reference.ts'
+import {stateFor} from '../../src/app/runtime.ts'
+import {calculate,faceSettings} from '../../src/app/models.ts'
+import {folded} from '../../src/precision/solve/fit.ts'
 
 const body=await rig()
 await body.enableHead({bytes:await read('public/head/model-v1.bin')})

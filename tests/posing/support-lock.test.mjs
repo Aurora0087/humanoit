@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {bindSupport,solveSupports,supportError} from '../../src/posing/support-lock.js'
+import {bindSupport,solveSupports,supportError} from '../../src/posing/support-lock.ts'
 
 const body={jointNames:['root','upperarm_l','lowerarm_l','hand_l','index_01_l','hand_r','indextoe_01_l']}
 function sample(s){

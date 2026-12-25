@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,PerspectiveCamera,Scene} from 'three'
-import {makeLight} from '../../src/studio/rig-light.js'
-import {versionOf} from '../../src/automation/outfit.js'
-import {captureGarmentDetail} from '../../src/automation/garment-capture.js'
-import {commands} from '../../src/automation/garment-capture-protocol.js'
+import {makeLight} from '../../src/studio/rig-light.ts'
+import {versionOf} from '../../src/automation/outfit.ts'
+import {captureGarmentDetail} from '../../src/automation/garment-capture.ts'
+import {commands} from '../../src/automation/garment-capture-protocol.ts'
 
 const {inputSchema,outputSchema}=commands.humanoit_capture_garment_detail
 const id='layer',version=crypto.randomUUID()

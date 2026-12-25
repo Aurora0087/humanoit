@@ -1,9 +1,9 @@
 // Local conversion of a private fitted rig. The original binding is the
 // prior, including its joint assignments. Diffuse only over Petite quad
 // edges, so two surfaces touching in space cannot exchange influences.
-import {lidRims,lids} from '../../src/portrait/cornea.js'
-import {lipRims} from '../../src/head/lip-shape.js'
-import {lipSeam} from '../../src/lips/seam.js'
+import {lidRims,lids} from '../../src/portrait/cornea.ts'
+import {lipRims} from '../../src/head/lip-shape.ts'
+import {lipSeam} from '../../src/lips/seam.ts'
 import {repack} from './procedural-mouth.mjs'
 
 function graph(positions,quads,n,contacts){

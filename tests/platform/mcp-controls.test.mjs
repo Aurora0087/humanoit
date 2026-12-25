@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {commands} from '../../src/automation/controls-protocol.js'
-import {run} from '../../src/automation/controls.js'
-import {CommandError} from '../../src/automation/errors.js'
+import {commands} from '../../src/automation/controls-protocol.ts'
+import {run} from '../../src/automation/controls.ts'
+import {CommandError} from '../../src/automation/errors.ts'
 import {extremityFixture} from '../extremities/measure-fixture.mjs'
 
 function editor(){

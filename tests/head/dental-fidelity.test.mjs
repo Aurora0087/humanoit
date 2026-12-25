@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {dentalEnvelope} from '../../src/head/dental-envelope.js'
-import {dentalSettings} from '../../src/portrait/head-properties.js'
-import {dentition} from '../../src/portrait/dentition.js'
-import {portableDentition} from '../../src/studio/enamel-export.js'
-import {buildDentition} from '../../src/head/dentition.js'
+import {dentalEnvelope} from '../../src/head/dental-envelope.ts'
+import {dentalSettings} from '../../src/portrait/head-properties.ts'
+import {dentition} from '../../src/portrait/dentition.ts'
+import {portableDentition} from '../../src/studio/enamel-export.ts'
+import {buildDentition} from '../../src/head/dentition.ts'
 
 function mouth(){
   const teeth=new Float64Array(27)
@@ -100,7 +100,7 @@ test('gloss and wetness independently reach the shader and portable roughness at
 })
 
 test('automation edits dental materials on a locked rig without changing geometry or expression',async()=>{
-  const {controlCatalog,setControls}=await import('../../src/automation/controls-catalog.js')
+  const {controlCatalog,setControls}=await import('../../src/automation/controls-catalog.ts')
   const ctx={
     s:{engine:'epic',digits:{left:{},right:{}},detail:{},layers:[],rig:{version:1,mode:'joints'},
       look:{shade:'wire',skin:'#f8a050'},head:{values:{},teeth:{},expression:{smile:.4},rawExpression:{}}},
@@ -140,8 +140,8 @@ test('support depth varies continuously as lips slide across crowns',()=>{
 })
 
 test('saved finish, variation and expression survive project and face document loading',async()=>{
-  const {normalizeProject}=await import('../../src/app/storage.js')
-  const {faceDocument,parseFace,applyFace}=await import('../../src/precision/document.js')
+  const {normalizeProject}=await import('../../src/app/storage.ts')
+  const {faceDocument,parseFace,applyFace}=await import('../../src/precision/document.ts')
   const head={teeth:{variation:1,wear:.55},expression:{smile:.45}}
   const creatorDental=dentalSettings({OralWetness:0,EnamelGloss:1,TongueColor:[.6,.3,.2,1],PlaqueAmount:.53})
   const look={faceFidelity:true,creatorDental}
@@ -169,8 +169,8 @@ test('continuous dental variation approaches every knot on the solved surface, i
 
 test('animated arch transforms, shading normals and culling match a full mesh update across identity edits',async()=>{
   const {normals}=await import('../../src/math/mesh.js')
-  const {posedJaws}=await import('../../src/head/dental-frame.js')
-  const {restDentition}=await import('../../src/head/dental-envelope.js')
+  const {posedJaws}=await import('../../src/head/dental-frame.ts')
+  const {restDentition}=await import('../../src/head/dental-envelope.ts')
   const head=mouth(),group=new T.Group(),view=dentition(group,head),mesh=group.children[0]
   const point=new T.Vector3(),teeth=head.teeth
   for(const angle of [0,.12,.22,.12,0]){
@@ -201,9 +201,9 @@ test('animated arch transforms, shading normals and culling match a full mesh up
 })
 
 test('the export rig carries sliding bite clearance in model space and leaves neutral unchanged',async()=>{
-  const {biteTransfer}=await import('../../src/rig/dental-transfer.js')
-  const {posedJaws,jawMatrix}=await import('../../src/head/dental-frame.js')
-  const {restDentition}=await import('../../src/head/dental-envelope.js')
+  const {biteTransfer}=await import('../../src/rig/dental-transfer.ts')
+  const {posedJaws,jawMatrix}=await import('../../src/head/dental-frame.ts')
+  const {restDentition}=await import('../../src/head/dental-envelope.ts')
   const head=mouth()
   head.faceFidelity=true
   const solve=biteTransfer(head)
@@ -226,9 +226,9 @@ test('the export rig carries sliding bite clearance in model space and leaves ne
 })
 
 test('opening the jaw forms a soft tongue groove and leaves the shut pose unchanged',async()=>{
-  const {tongueFit}=await import('../../src/head/tongue-fit.js')
-  const {posedJaws}=await import('../../src/head/dental-frame.js')
-  const {restDentition}=await import('../../src/head/dental-envelope.js')
+  const {tongueFit}=await import('../../src/head/tongue-fit.ts')
+  const {posedJaws}=await import('../../src/head/dental-frame.ts')
+  const {restDentition}=await import('../../src/head/dental-envelope.ts')
   const head=mouth(),width=21,count=6+width*2
   const raw=new Float64Array(count*3)
   raw.set(head.teeth.subarray(0,18))
@@ -248,7 +248,7 @@ test('opening the jaw forms a soft tongue groove and leaves the shut pose unchan
     const fit=tongueFit({...head,faceFidelity},teeth,jaws,shape)
     return Array.from({length:width},(_,i)=>fit(new T.Vector3(),6+i))
   }
-  const {biteTransfer}=await import('../../src/rig/dental-transfer.js')
+  const {biteTransfer}=await import('../../src/rig/dental-transfer.ts')
   const points=raw.slice()
   for(let k=10;k<points.length;k+=3)points[k]-=.022
   const solve=biteTransfer({...head,teeth:raw,faceFidelity:true})

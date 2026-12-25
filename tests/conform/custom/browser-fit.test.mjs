@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {scanMasks} from '../../../src/conform/custom/regions.js'
-import {importScanFace,writeScanFace} from '../../../src/state/scan-face.js'
-import {applyDefinition,loadAthleticBody} from '../../../src/epic/definition.js'
+import {scanMasks} from '../../../src/conform/custom/regions.ts'
+import {importScanFace,writeScanFace} from '../../../src/state/scan-face.ts'
+import {applyDefinition,loadAthleticBody} from '../../../src/epic/definition.ts'
 
 test('the active surface drives muscle relief without a blend donor',async()=>{
   const body={definitionField:Float32Array.of(0,.002,-.001),triangles:Uint32Array.of(0,1,2)}

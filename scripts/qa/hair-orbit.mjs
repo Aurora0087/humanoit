@@ -13,7 +13,7 @@ try{
   await page.goto(url.href)
   await page.waitForFunction(()=>window.humanoit&&!humanoit.loading)
   await page.evaluate(async()=>{
-    const {settings}=await import('/src/hair-studio/curves.js')
+    const {settings}=await import('/src/hair-studio/curves.ts')
     humanoit.edit(s=>Object.assign(s.look,{hair:'studio',showHair:true,
       groom:{...settings('bob'),density:20000,renderMode:'strands'}}))
   })
@@ -75,9 +75,9 @@ try{
 
     // Draw the same fitted knots through the expanded ribbon path used by
     // edited cuts. Compare the actual framebuffer, including the silhouette.
-    const {strands}=await import('/src/hair-studio/render.js')
+    const {strands}=await import('/src/hair-studio/render.ts')
     const look=stage.look
-    const {N}=await import('/src/hair-studio/curves.js')
+    const {N}=await import('/src/hair-studio/curves.ts')
     const sample={...fibers,inner:new Uint8Array(fibers.ids.length),widths:new Uint8Array(fibers.ids.length*N).fill(180)}
     const reference=anchors=>strands({...studio.base,anchors},studio.styled,look.groom,studio.scalp,sample,studio.contact)
     const ref=reference(null),shared=reference(true)

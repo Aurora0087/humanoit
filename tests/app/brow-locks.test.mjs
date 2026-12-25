@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {inferLocks,rootProjection,lockError} from '../../src/app/auto-align/brow-locks.js'
-import {normalizeGroomPhoto,samplePhoto} from '../../src/portrait/photo-field.js'
-import {faceDocument,faceJSON,readFaceFile} from '../../src/precision/document.js'
-import {project} from '../../src/app/models.js'
-import {normalizeProject} from '../../src/app/storage.js'
+import {inferLocks,rootProjection,lockError} from '../../src/app/auto-align/brow-locks.ts'
+import {normalizeGroomPhoto,samplePhoto} from '../../src/portrait/photo-field.ts'
+import {faceDocument,faceJSON,readFaceFile} from '../../src/precision/document.ts'
+import {project} from '../../src/app/models.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
 
 const anchor=[0,0,0,.05,0,0,0,.05,0]
 const candidates=Array.from({length:192},(_,i)=>{
@@ -87,7 +87,7 @@ test('sparse lock validation, legacy fallback, and a complete precision document
 })
 
 test('side evidence lifts to the actual temple plane and remains subordinate to a painted guide',async()=>{
-  const {createGroomSampler}=await import('../../src/portrait/face-groom.js')
+  const {createGroomSampler}=await import('../../src/portrait/face-groom.ts')
   const c=candidates[0],id=c.root.id
   const tilted=[0,0,.1,.05,0,.06,0,.05,.11]
   const look={faceFidelity:true,faceGroomPhoto:{locks:[[id,62,80,60,3,id]]}}

@@ -1,7 +1,7 @@
 import * as T from 'three'
-import {loadEpic,presets} from '../../src/epic/index.js'
-import {loadPoseSkin} from '../../src/posing/skin.js'
-import {createSkirt} from '../../src/skirt/index.js'
+import {loadEpic,presets} from '../../src/epic/index.ts'
+import {loadPoseSkin} from '../../src/posing/skin.ts'
+import {createSkirt} from '../../src/skirt/index.ts'
 
 const poseSkin=await loadPoseSkin({bytes:await (await fetch('/posing/skin-v1.bin')).arrayBuffer()})
 const model=await loadEpic({bytes:await (await fetch('/epic/form-v1.bin')).arrayBuffer(),poseSkin})

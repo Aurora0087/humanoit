@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,OrthographicCamera,Matrix4} from 'three'
-import {cameraSummary,exampleMarkers,captureView,loadViews,moveViews,saveViews,placeMark,targetPixel,viewCamera,viewportRect,viewPoints} from '../../src/conform/viewpoints.js'
-import {projectScanPoint,packViews} from '../../src/conform/custom/camera.js'
-import {customFaceLandmarks,customKeypoints} from '../../src/conform/custom/presets.js'
+import {cameraSummary,exampleMarkers,captureView,loadViews,moveViews,saveViews,placeMark,targetPixel,viewCamera,viewportRect,viewPoints} from '../../src/conform/viewpoints.ts'
+import {projectScanPoint,packViews} from '../../src/conform/custom/camera.ts'
+import {customFaceLandmarks,customKeypoints} from '../../src/conform/custom/presets.ts'
 const snap=()=>{
   const c=new OrthographicCamera(-150,150,110,-110,1,6000)
   c.position.set(120,220,380);c.lookAt(5,75,0);c.zoom=1.31;c.updateProjectionMatrix()

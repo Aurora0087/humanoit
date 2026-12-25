@@ -2,8 +2,8 @@
 // refresh stores one gain per latitude, but those latitudes are unevenly
 // spaced. Keep the pole and sclera fixed and regularize the gain slope
 // along the current cornea, using the existing calibration as the prior.
-import {EYE,LEFT,RIGHT} from '../../src/head/archive.js'
-import {readArray} from '../../src/character/arrays.js'
+import {EYE,LEFT,RIGHT} from '../../src/head/archive.ts'
+import {readArray} from '../../src/character/arrays.ts'
 
 const around=32,step=2**-24,budget=2**-17
 

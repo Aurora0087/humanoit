@@ -14,7 +14,7 @@ import {availableFiles,readMountedFile} from '../../services/package-store.mjs'
 import {packageHandler} from '../../services/package-service.mjs'
 import {loadTables} from '../../services/epic-data.mjs'
 import {checkPack,importTextiles,importFootsie} from '../../scripts/packages.mjs'
-import {packResponse,privateRoute} from '../../src/platform/web/pack.js'
+import {packResponse,privateRoute} from '../../src/platform/web/pack.ts'
 import files from '../../services/pack-files.json' with {type:'json'}
 import tables from '../../services/epic-tables.json' with {type:'json'}
 
@@ -200,7 +200,7 @@ test('Footsie local imports are atomic, independently verified and privately mou
 test('Footsie reader refuses unknown paths and guides setup after failed reads',async t=>{
   globalThis.window={}
   t.after(()=>{delete globalThis.window})
-  const {footsieJSON,footsieBytes,hasFootsie}=await import('../../src/platform/footsie.js')
+  const {footsieJSON,footsieBytes,hasFootsie}=await import('../../src/platform/footsie.ts')
   const key='Addons/footsie2/take01-loop.json'
   const input='{"fps":24}'
   const home=await mkdtemp(join(tmpdir(),'humanoit-study-adapter-'))

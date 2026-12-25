@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {profileEdges} from '../../src/app/auto-align/face-outline.js'
-import {fitFace} from '../../src/app/auto-align/fit-face.js'
+import {profileEdges} from '../../src/app/auto-align/face-outline.ts'
+import {fitFace} from '../../src/app/auto-align/fit-face.ts'
 
 function photo(sign,reverse,contrast=140){
   const width=240,height=320,ratio=width/height

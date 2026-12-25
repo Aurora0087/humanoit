@@ -3,22 +3,22 @@ import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {triangle} from './scan-fixture.mjs'
-import {fittingTemplateId,previewSlots} from '../../src/wizard/model.js'
+import {fittingTemplateId,previewSlots} from '../../src/wizard/model.ts'
 
 // WIZARD_BROWSER=1 node --test tests/wizard/recovery.test.mjs
 async function fixture(t){
   const bundle=await build({
     stdin:{contents:`
-      export * from './src/wizard/controller.js'
-      export {assistantRecovery} from './src/app/assistant-recovery.js'
-      export {headFit} from './src/automation/headfit.js'
-      export {headOrbit} from './src/precision/solve/head-orbit.js'
+      export * from './src/wizard/controller.ts'
+      export {assistantRecovery} from './src/app/assistant-recovery.ts'
+      export {headFit} from './src/automation/headfit.ts'
+      export {headOrbit} from './src/precision/solve/head-orbit.ts'
       export {SphereGeometry} from 'three'
       export {MeshBVH} from 'three-mesh-bvh'
-      export {loadWizard,saveWizard} from './src/wizard/storage.js'
+      export {loadWizard,saveWizard} from './src/wizard/storage.ts'
     `,resolveDir:process.cwd()},
     format:'esm',bundle:true,write:false,define:{'import.meta.env.DEV':'false'},
-    external:['../automation/review-capture.js','./local-hair.js','./photo-fit.js','./portrait-fit.js','../app/precision-reference.js']
+    external:['../automation/review-capture.ts','./local-hair.ts','./photo-fit.ts','./portrait-fit.ts','../app/precision-reference.ts']
   })
   const browser=await chromium.launch({channel:'chrome',headless:true})
   t.after(()=>browser.close())
@@ -29,9 +29,9 @@ async function fixture(t){
     if(path==='/')return route.fulfill({body:'<title>Wizard recovery</title>',contentType:'text/html'})
     if(path==='/wizard/fitting-template.png')return route.fulfill({contentType:'image/png',
       body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+3jzbsQAAAABJRU5ErkJggg==','base64')})
-    if(path==='/controller.js')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
+    if(path==='/controller.ts')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
     // Simulate a local solve paused mid-calculation, without any model or project.
-    if(path==='/photo-fit.js')return route.fulfill({contentType:'text/javascript',body:`
+    if(path==='/photo-fit.ts')return route.fulfill({contentType:'text/javascript',body:`
       export async function fitPhotos({onProgress}){
         await onProgress('Matching the shoulder line')
         return new Promise(()=>{})
@@ -44,19 +44,19 @@ async function fixture(t){
   const page=await context.newPage()
   await page.goto('https://editor.test/')
   const command=(tab,name,args)=>tab.evaluate(async({name,args})=>{
-    const {wizardCommand}=await import('/controller.js')
+    const {wizardCommand}=await import('/controller.ts')
     return wizardCommand('humanoit_wizard_'+name,args,new AbortController().signal,{})
   },{name,args})
   const saved=()=>page.evaluate(async()=>{
-    const {loadWizard}=await import('/controller.js')
+    const {loadWizard}=await import('/controller.ts')
     return (await loadWizard())?.state
   })
-  const dispatch=event=>page.evaluate(async event=>(await import('/controller.js')).dispatch(event),event)
+  const dispatch=event=>page.evaluate(async event=>(await import('/controller.ts')).dispatch(event),event)
   const wrong=()=>command(page,'poll',{wizardId:crypto.randomUUID()})
   await assert.rejects(wrong(),/wizard/i)
   assert.equal(await saved(),undefined)
   const wizardId=await page.evaluate(async()=>{
-    const {openWizard,dispatch}=await import('/controller.js')
+    const {openWizard,dispatch}=await import('/controller.ts')
     const {id}=await openWizard()
     const canvas=document.createElement('canvas')
     canvas.width=4
@@ -86,7 +86,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     const other=await page.context().newPage()
     await other.goto(page.url())
     const key=await page.evaluate(async()=>{
-      const {assistantRecovery}=await import('/controller.js')
+      const {assistantRecovery}=await import('/controller.ts')
       const origin={id:'saved-browser-project',updated:42}
       const ctx={origin,assistant:{control:false,linked:true},s:{engine:'epic',preset:'neutral',change:0},
         snapshot(){return structuredClone(this.s)},warnings:[],notify(message){this.warnings.push(message)}}
@@ -121,7 +121,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     assert.equal(await other.evaluate(()=>history.state?.assistantRecovery),undefined)
     await page.reload()
     const result=await page.evaluate(async key=>{
-      const {assistantRecovery}=await import('/controller.js')
+      const {assistantRecovery}=await import('/controller.ts')
       const origin={id:'saved-browser-project',updated:42}
       const ctx={origin,assistant:{linked:false}}
       const recovery=assistantRecovery(ctx,()=>({id:origin.id}),()=>false)
@@ -157,18 +157,18 @@ if(process.env.WIZARD_BROWSER==='1'){
     assert.ok(image.data.length)
     const reply=await update(state.revision,{type:'reply',nodeId:'ideation',text:'Checking the sleeves'})
     assert.equal(reply.revision,state.revision+1)
-    const opened=await page.evaluate(async()=> (await import('/controller.js')).openWizard())
+    const opened=await page.evaluate(async()=> (await import('/controller.ts')).openWizard())
     assert.equal(opened.nodes.ideation.messages.at(-1).text,'Checking the sleeves')
 
     for(const type of ['generation','tripo'])await dispatch({type,enabled:false})
     await page.reload()
-    const disabled=await page.evaluate(async()=> (await import('/controller.js')).openWizard())
+    const disabled=await page.evaluate(async()=> (await import('/controller.ts')).openWizard())
     assert.equal(disabled.allowGeneration,false)
     assert.equal(disabled.tripo,false)
     assert.deepEqual((await poll(disabled.revision)).state,disabled)
     await assert.rejects(update(disabled.revision,{type:'generate',nodeId:'ideation',job:'master'}),/Enable Nano Banana/)
     for(const type of ['generation','tripo'])await dispatch({type,enabled:true})
-    const fresh=await page.evaluate(async()=> (await import('/controller.js')).newWizard())
+    const fresh=await page.evaluate(async()=> (await import('/controller.ts')).newWizard())
     assert.notEqual(fresh.id,wizardId)
     assert.equal(fresh.instructionsCopied,false)
     assert.equal(fresh.allowGeneration,false)
@@ -206,7 +206,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     await page.reload()
     assert.deepEqual((await poll()).state,recovered)
     const resumed=await update(recovered.revision,{type:'progress',nodeId:'ideation',summary:'Checking the previous request'})
-    const opened=await page.evaluate(async()=> (await import('/controller.js')).openWizard())
+    const opened=await page.evaluate(async()=> (await import('/controller.ts')).openWizard())
     assert.equal(opened.nodes.ideation.status,'working')
     assert.equal(opened.revision,resumed.revision)
     assert.deepEqual(requests,['/api/humanoit/wizard/generate'])
@@ -220,7 +220,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     await dispatch({type:'progress',nodeId:'head',status:'working',summary:'Matching the jaw'})
     const prepared=await dispatch({type:'pause',nodeId:'hair'})
     await update(prepared.revision,{type:'fitPhotos',nodeId:'body'})
-    await page.waitForFunction(async()=> (await import('/controller.js')).snapshot().nodes.body.summary==='Matching the shoulder line')
+    await page.waitForFunction(async()=> (await import('/controller.ts')).snapshot().nodes.body.summary==='Matching the shoulder line')
     const pending=await saved()
     await page.reload()
     const {state}=await poll(pending.revision)
@@ -271,7 +271,7 @@ if(process.env.WIZARD_BROWSER==='1'){
   test('long polls time out, cancel and reject a replaced wizard without exposing its data',async t=>{
     const {page,wizardId,saved}=await fixture(t)
     const result=await page.evaluate(async({wizardId,revision})=>{
-      const {wizardCommand,newWizard}=await import('/controller.js')
+      const {wizardCommand,newWizard}=await import('/controller.ts')
       const poll=(waitMs,signal=new AbortController().signal)=>wizardCommand(
         'humanoit_wizard_poll',{wizardId,since:revision,waitMs},signal,{})
       const start=performance.now()
@@ -301,7 +301,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     await f.dispatch({type:'progress',nodeId:'body',summary:'Checking posture'})
     const previous=await saved()
     await page.evaluate(async id=>{
-      const {loadWizard,saveWizard}=await import('/controller.js')
+      const {loadWizard,saveWizard}=await import('/controller.ts')
       const {state}=await loadWizard()
       const legacy=structuredClone(state)
       delete legacy.nodes.previews.outputs.template
@@ -327,7 +327,7 @@ if(process.env.WIZARD_BROWSER==='1'){
     const review=await prepareViews(f)
     async function reloadWith(legacy){
       const stored=await page.evaluate(async input=>{
-        const {loadWizard,saveWizard}=await import('/controller.js')
+        const {loadWizard,saveWizard}=await import('/controller.ts')
         const previous=(await loadWizard()).state
         input.revision=previous.revision+1
         await saveWizard(previous,input)
@@ -374,7 +374,7 @@ if(process.env.WIZARD_BROWSER==='1')test('approval without shared project access
   await f.dispatch({type:'tripo',enabled:true})
   await prepareViews(f)
   const approved=await f.page.evaluate(async()=>{
-    const {approveViews,snapshot}=await import('/controller.js')
+    const {approveViews,snapshot}=await import('/controller.ts')
     return approveViews({assistant:{}},snapshot())
   })
   assert.equal(approved.nodes.head.status,'ready')
@@ -412,7 +412,7 @@ if(process.env.WIZARD_BROWSER==='1')test('approval starts a single enabled head 
   await prepareViews(f,previewSlots.filter(slot=>!slot.startsWith('face-')))
   // Use distinct, synthetic portraits without submitting them to a provider.
   await page.evaluate(async()=>{
-    const {dispatch}=await import('/controller.js')
+    const {dispatch}=await import('/controller.ts')
     const canvas=document.createElement('canvas')
     for(const [slot,color] of [['face-front','salmon'],['face-side','blue']]){
       const ctx=canvas.getContext('2d')
@@ -425,13 +425,13 @@ if(process.env.WIZARD_BROWSER==='1')test('approval starts a single enabled head 
   assert.equal((await saved()).nodes.previews.status,'review')
   assert.equal(calls.length,0)
   const launched=await page.evaluate(async()=>{
-    const {approveViews,snapshot}=await import('/controller.js')
+    const {approveViews,snapshot}=await import('/controller.ts')
     return approveViews({assistant:{scanSignal:new AbortController().signal}},snapshot())
   })
   assert.equal(launched.nodes.head.job,'scan')
   assert.equal(launched.nodes.body.status,'ready')
   const idle=()=>page.evaluate(async()=>{
-    const {snapshot,subscribe}=await import('/controller.js')
+    const {snapshot,subscribe}=await import('/controller.ts')
     if(!snapshot().nodes.head.job)return
     await new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(Error(JSON.stringify(snapshot().nodes.head))),5000)
@@ -459,7 +459,7 @@ if(process.env.WIZARD_BROWSER==='1')test('approval starts a single enabled head 
   await assert.rejects(update(scanned.revision,{type:'scan',nodeId:'head'}),/already available/)
   await assert.rejects(update(scanned.revision,{type:'progress',nodeId:'head',status:'done'}),/3D surface/)
   const head=await page.evaluate(async wizardId=>{
-    const {snapshot,headFit,headOrbit,SphereGeometry,MeshBVH}=await import('/controller.js')
+    const {snapshot,headFit,headOrbit,SphereGeometry,MeshBVH}=await import('/controller.ts')
     const g=new SphereGeometry(1,32,16).scale(70,110,90).translate(0,-5,-45)
     const scan=new MeshBVH(g),data={triangles:g.index.array}
     const p=g.attributes.position.array.map((v,i)=>(v+[0,1602,55][i%3])/1000)

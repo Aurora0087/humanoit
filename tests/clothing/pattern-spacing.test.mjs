@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createPattern,meshPattern,mirrorPanel,normalizePattern} from '../../src/clothing/pattern.js'
-import {applyKnifePleats} from '../../src/clothing/pleated-skirt.js'
-import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {checkPattern,patternBudget} from '../../src/automation/pattern.js'
-import {commands} from '../../src/automation/outfit-protocol.js'
-import {run} from '../../src/automation/outfit.js'
+import {createPattern,meshPattern,mirrorPanel,normalizePattern} from '../../src/clothing/pattern.ts'
+import {applyKnifePleats} from '../../src/clothing/pleated-skirt.ts'
+import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {checkPattern,patternBudget} from '../../src/automation/pattern.ts'
+import {commands} from '../../src/automation/outfit-protocol.ts'
+import {run} from '../../src/automation/outfit.ts'
 
 function panels(){
   const p=createPattern('custom')

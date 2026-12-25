@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {rig} from './shape.mjs'
-import {solveDesign} from '../../src/epic/design.js'
+import {solveDesign} from '../../src/epic/design.ts'
 const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
 const out='output/qa/fat-'+new URL(root).port+'/'
 await mkdir(out,{recursive:true})

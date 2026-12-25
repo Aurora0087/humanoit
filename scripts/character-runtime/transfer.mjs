@@ -1,1 +1,1 @@
-export {transferPlan} from '../../src/character/texture-transfer.js'
+export {transferPlan} from '../../src/character/texture-transfer.ts'

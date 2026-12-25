@@ -1,5 +1,5 @@
 import {Quaternion,Vector3} from 'three'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 // Each skin centroid supplies a direction even for surface helpers with
 // no children. Bound the reach of a joint by its skin and child chains.

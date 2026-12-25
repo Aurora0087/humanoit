@@ -1,7 +1,7 @@
 // Fit physical tape and report samples on the installed character's bind.
 // Import pins and the heel used to set the editing floor remain discrete.
-import {measurementContours,measurementKeypoints} from '../../src/character/measurement-plan.js'
-import {fittedStations} from '../../src/character/scan-geometry.js'
+import {measurementContours,measurementKeypoints} from '../../src/character/measurement-plan.ts'
+import {fittedStations} from '../../src/character/scan-geometry.ts'
 
 // Give rounded centimetre and score targets one Float32 step of headroom
 // at either end, including the nested height-dependent bounds.

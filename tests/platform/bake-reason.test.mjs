@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {sanitizeBakeReason} from '../../src/automation/bake-reason.js'
+import {sanitizeBakeReason} from '../../src/automation/bake-reason.ts'
 
 test('plain solver prose passes through, collapsed and bounded',()=>{
   assert.equal(sanitizeBakeReason('Unstable NeDO result at step 222'),'Unstable NeDO result at step 222')

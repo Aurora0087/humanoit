@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerFace,registerCollar,reliefField,installFacialSupport} from '../../scripts/character-runtime/facial-support.mjs'
-import {bindPetiteFace} from '../../src/character/petite-face.js'
-import {attachDetail} from '../../src/character/detail.js'
-import {reliefBand} from '../../src/character/relief-band.js'
-import {createRelief} from '../../src/head/relief.js'
-import {HEAD,JOINTS} from '../../src/head/archive.js'
+import {bindPetiteFace} from '../../src/character/petite-face.ts'
+import {attachDetail} from '../../src/character/detail.ts'
+import {reliefBand} from '../../src/character/relief-band.ts'
+import {createRelief} from '../../src/head/relief.ts'
+import {HEAD,JOINTS} from '../../src/head/archive.ts'
 
 function fixture(){
   // A small tetrahedron on a synthetic face. Ignore the collar outlier.

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import * as T from 'three'
-import {N,stride,settings} from '../../src/hair-studio/curves.js'
-import {strands} from '../../src/hair-studio/render.js'
-import {createStrandShadows} from '../../src/hair-studio/strand-shadow.js'
+import {N,stride,settings} from '../../src/hair-studio/curves.ts'
+import {strands} from '../../src/hair-studio/render.ts'
+import {createStrandShadows} from '../../src/hair-studio/strand-shadow.ts'
 
 function fixture(t){
   const count=24,groom={...settings('custom'),density:count,strandDetail:true}
@@ -257,7 +257,7 @@ if(process.env.HAIR_BROWSER==='1')test('broad light filters distant hair under t
   const {build}=await import('esbuild'),{chromium}=await import('playwright-core')
   const bundle=await build({stdin:{resolveDir:process.cwd(),contents:`
     import * as T from 'three'
-    import {createStrandShadows} from './src/hair-studio/strand-shadow.js'
+    import {createStrandShadows} from './src/hair-studio/strand-shadow.ts'
     window.probe={T,createStrandShadows}
   `},bundle:true,write:false})
   const browser=await chromium.launch({channel:'chrome',headless:true})

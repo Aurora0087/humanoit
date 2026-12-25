@@ -1,8 +1,8 @@
 import test from 'node:test'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {createLayers,layerSlots} from '../src/skin/texture-layers.js'
-import {textureSlots,legacyTextureSlots,createOverrides,overrideGLSL} from '../src/studio/overrides.js'
+import {createLayers,layerSlots} from '../src/skin/texture-layers.ts'
+import {textureSlots,legacyTextureSlots,createOverrides,overrideGLSL} from '../src/studio/overrides.ts'
 
 test('Retired expression attachments cannot request a skin library or enable other channels',async()=>{
  const dummy=createOverrides()
@@ -38,5 +38,5 @@ test('Skin detail over a face map is off by default and follows the texture over
  assert.match(overrideGLSL,/c\.detailOver=customFaceDetail\*\(1\.-body\)/)
  // The live view and the texture export must share one blend.
  const calls=file=>readFileSync(new URL('../src/studio/'+file,import.meta.url),'utf8').match(/blendSurfaceNormal\(([^;]*)\);/g)
- assert.ok(calls('bake.js').every(c=>c.includes('vec3(0.,0.,1.)')))
+ assert.ok(calls('bake.ts').every(c=>c.includes('vec3(0.,0.,1.)')))
 })

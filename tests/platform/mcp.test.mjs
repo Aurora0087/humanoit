@@ -4,8 +4,8 @@ import {createServer} from 'node:net'
 import test from 'node:test'
 import {WebSocket} from 'ws'
 import {createBridge,editorOrigin} from '../../mcp/bridge.mjs'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {sign,endpoint} from '../../src/automation/protocol.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {sign,endpoint} from '../../src/automation/protocol.ts'
 
 const origin='http://127.0.0.1:5850'
 test('the bridge accepts one exact trusted origin and only a valid one-time proof',async t=>{

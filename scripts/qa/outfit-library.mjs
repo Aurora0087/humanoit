@@ -20,7 +20,7 @@ try{
   }
   // An older project may still contain a hidden jacket.
   await p.evaluate(async()=>{
-    const {addGarment}=await import('/src/clothing/wardrobe.js')
+    const {addGarment}=await import('/src/clothing/wardrobe.ts')
     forma.edit(s=>{
       const id=s.wardrobe.selected
       addGarment(s.wardrobe,'jacket',{visible:false})

@@ -4,10 +4,10 @@ import {createHash} from 'node:crypto'
 import {zipSync,strToU8} from 'fflate'
 import {libraryRoute,libraryStatusRoute} from '../../services/content-catalog.mjs'
 import files from '../../services/pack-files.json' with {type:'json'}
-import {hairPackages} from '../../src/content/character-library.js'
-import {applyPresetHair} from '../../src/hair-studio/preset-hair.js'
-import {settings,stride} from '../../src/hair-studio/curves.js'
-import {encodeAsset,fitDefaults} from '../../src/hair-studio/import.js'
+import {hairPackages} from '../../src/content/character-library.ts'
+import {applyPresetHair} from '../../src/hair-studio/preset-hair.ts'
+import {settings,stride} from '../../src/hair-studio/curves.ts'
+import {encodeAsset,fitDefaults} from '../../src/hair-studio/import.ts'
 import {library} from '../platform/digit-store.mjs'
 
 const item=hairPackages.find(entry=>entry.id==='shadow-blonde')

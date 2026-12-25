@@ -7,7 +7,7 @@ try{
   console.log(await page.evaluate(async()=>{
     const {stage,s}=window.forma
     const {figure,renderer}=stage
-    const {eyeMotion}=await import('/src/portrait/eye-motion.js')
+    const {eyeMotion}=await import('/src/portrait/eye-motion.ts')
     const step=eyeMotion(188)
     const costs=[]
     for(let i=-20;i<150;i++){

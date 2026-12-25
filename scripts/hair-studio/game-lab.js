@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {unzipSync} from 'fflate'
-import {loadPortrait} from '../../src/hair-studio/locks/portrait-viewer.js'
+import {loadPortrait} from '../../src/hair-studio/locks/portrait-viewer.ts'
 
 const el=id=>document.getElementById(id)
 const compact=['near','mid','crowd'],full=['portrait',...compact],MB=1024*1024

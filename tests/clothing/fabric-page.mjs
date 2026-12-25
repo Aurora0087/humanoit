@@ -4,11 +4,11 @@ import {build} from 'esbuild'
 
 export async function fabricPage(page){
   const {outputFiles}=await build({
-    stdin:{contents:"export * from './src/clothing/shader.js';export * as T from 'three'",resolveDir:process.cwd()},
+    stdin:{contents:"export * from './src/clothing/shader.ts';export * as T from 'three'",resolveDir:process.cwd()},
     format:'esm',bundle:true,write:false,
     plugins:[{name:'fabric-fixtures',setup(b){
-      b.onLoad({filter:/epic\/tables\.js$/},()=>({contents:'export default {}'}))
-      b.onLoad({filter:/clothing\/stocking-pack\.js$/},()=>({contents:'export const stockingDetail=true'}))
+      b.onLoad({filter:/epic\/tables\.ts$/},()=>({contents:'export default {}'}))
+      b.onLoad({filter:/clothing\/stocking-pack\.ts$/},()=>({contents:'export const stockingDetail=true'}))
     }}]
   })
   await page.route('**/*',async route=>{

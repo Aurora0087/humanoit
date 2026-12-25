@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fitScanPasses} from '../../scripts/character-runtime/scan-support.mjs'
-import {decodeScanPasses} from '../../src/conform/custom/regions.js'
+import {decodeScanPasses} from '../../src/conform/custom/regions.ts'
 
 const surface={vertexCount:4,originMesh:Float32Array.of(0,0,0, 1,0,0, 1,1,0, 0,1,0),
   triangles:Uint32Array.of(0,1,2,0,2,3)}

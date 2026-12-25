@@ -2,10 +2,10 @@
 // include unnamed drafts, so the switcher also exposes individual tabs.
 import {editorName} from './brand.ts'
 import {h,div,span,icon,attr,button,tool} from '../ui.ts'
-import {catalog,projectStore} from '../project-catalog.js'
+import {catalog,projectStore} from '../project-catalog.ts'
 import {shortcutText} from '../controls/kbd.ts'
 import {contextMenu,menuOpen,when} from '../controls/menu.ts'
-import {hasNewContent} from '../../platform/content.js'
+import {hasNewContent} from '../../platform/content.ts'
 import type {Context,ProjectRow} from '../types.ts'
 import './project-bar.css'
 

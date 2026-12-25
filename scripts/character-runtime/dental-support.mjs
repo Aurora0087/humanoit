@@ -1,10 +1,10 @@
 // Offline only. The dense portrait geometry stays in buildDentition.
 // Fit a compact pair of control surfaces and discard the previous support mesh.
 import {Matrix4,Vector3} from 'three'
-import {dentalFrames,jawMatrix} from '../../src/head/dental-frame.js'
-import {HEAD,JOINTS,TEETH} from '../../src/head/archive.js'
-import {readArray} from '../../src/character/arrays.js'
-import {dentalTemplate} from '../../src/conform/topology.js'
+import {dentalFrames,jawMatrix} from '../../src/head/dental-frame.ts'
+import {HEAD,JOINTS,TEETH} from '../../src/head/archive.ts'
+import {readArray} from '../../src/character/arrays.ts'
+import {dentalTemplate} from '../../src/conform/topology.ts'
 import {dentalMap} from './dental-map.mjs'
 import {generateDental} from './dental-shape.mjs'
 import {repack,replaceSkin} from './procedural-mouth.mjs'

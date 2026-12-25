@@ -2,7 +2,7 @@
 // numerical error summaries, never images, mesh samples or project edits.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
-import {studentFiles} from '../../../src/character/components.js'
+import {studentFiles} from '../../../src/character/components.ts'
 const petite=process.argv.includes('--anime')?'anime':process.argv.includes('--petite')?'asian':null
 const sameModel=process.argv.includes('--same-model')
 const [a='5991',b='5995',seed='231177']=process.argv.slice(2).filter(arg=>arg!=='--stress'&&arg!=='--same-model'&&arg!=='--petite'&&arg!=='--anime')
@@ -28,15 +28,15 @@ try{
     f.onload=()=>resolve(true);f.src=src;document.body.append(f)
   }),teacher+'/student-check')
   async function init({student,reference,sameModel,petite}){
-    const {loadEpic}=await import('/src/epic/index.js')
-    const {readFaceFitModel}=await import('/src/conform/face-fit-model.js')
+    const {loadEpic}=await import('/src/epic/index.ts')
+    const {readFaceFitModel}=await import('/src/conform/face-fit-model.ts')
     const body=await loadEpic({native:true}),head=await body.enableHead(),fit=await readFaceFitModel()
     const expectStudent=!reference||sameModel
     if(!!body.student!==expectStudent||!!fit.patches[0].student!==expectStudent)throw Error('Unexpected model')
     const lashes=head.lashes.map(x=>x.id),relief=head.reliefCount
     const faces=head.controls.map(({id,min,max})=>({id,min,max}))
     const controls=body.controls.filter(c=>!c.diagnostic).map(({id,min,max})=>({id,min,max}))
-    const worker=new Worker('/src/epic/measurement-worker.js',{type:'module'})
+    const worker=new Worker('/src/epic/measurement-worker.ts',{type:'module'})
     function ask(msg){
       return new Promise((resolve,reject)=>{
         const timer=setTimeout(()=>reject(Error('Measurement timeout')),30000)
@@ -52,8 +52,8 @@ try{
     if(!(await ask({root:location.origin+'/'})).ready)throw Error('Measurement worker failed')
     let starter,calculate,initial
     if(petite){
-      const {stateFor}=await import('/src/app/runtime.js')
-      calculate=(await import('/src/app/models.js')).calculate
+      const {stateFor}=await import('/src/app/runtime.ts')
+      calculate=(await import('/src/app/models.ts')).calculate
       starter=stateFor(petite,'epic')
       if(starter.preset!==petite)throw Error('Unexpected preset')
       if(!reference&&body.originRaw){
@@ -68,7 +68,7 @@ try{
       if(gesture)solved=(await ask({id:gesture,targets:values,prior:new Float32Array(starter?.sourceRaw??body.rawNames.length)})).raw
       const s=starter&&{...starter,pose:id==='starter'?starter.pose:pose,targets:values,head:{...starter.head,...settings},solved}
       if(id==='reopen'){
-        const {normalizeProject}=await import('/src/app/storage.js')
+        const {normalizeProject}=await import('/src/app/storage.ts')
         Object.assign(s,normalizeProject(JSON.parse(JSON.stringify(s))))
         if(s.preset!==petite||!s.sourceRaw?.length)throw Error('Lost identity on reopen')
       }

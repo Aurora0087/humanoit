@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {createPattern,cutPanel,meshPattern,sampleEdge,edgeLength,validatePattern} from '../../src/clothing/pattern.js'
+import {createPattern,cutPanel,meshPattern,sampleEdge,edgeLength,validatePattern} from '../../src/clothing/pattern.ts'
 import {
   panelBounds,transformPanel,edgeParameter,setLength,seamLength,
   nextPanelId,dropPanel,reversedSeam
-} from '../../src/clothing/draft-tools.js'
+} from '../../src/clothing/draft-tools.ts'
 
 const close=(x,y,tol=1e-6)=>assert.ok(Math.abs(x-y)<tol,x+' ≈ '+y)
 

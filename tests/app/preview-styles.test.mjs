@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {copyPreviewStyle,fillChoices,previewStyle,previewStyles,setPreviewStyle} from '../../src/app/preview-styles.js'
-import {activePipeline,fillPipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.js'
+import {copyPreviewStyle,fillChoices,previewStyle,previewStyles,setPreviewStyle} from '../../src/app/preview-styles.ts'
+import {activePipeline,fillPipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.ts'
 
 test('Full is the default mode and Realistic is the default fill for old projects',()=>{
   for(const look of [{},{shade:'studio'}]){

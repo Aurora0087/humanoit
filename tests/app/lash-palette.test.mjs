@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Color} from 'three'
-import {lashPalette} from '../../src/app/lash-palette.js'
-import {lashColor} from '../../src/portrait/lash-color.js'
+import {lashPalette} from '../../src/app/lash-palette.ts'
+import {lashColor} from '../../src/portrait/lash-color.ts'
 
 test('eyelash palette displays the undyed pigment range with redness increasing downwards',()=>{
   const size=128,last=size-1,pixels=lashPalette(size)

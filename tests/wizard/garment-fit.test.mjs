@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {PerspectiveCamera} from 'three'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {versionOf} from '../../src/automation/outfit.js'
-import {addGarment,createWardrobe} from '../../src/clothing/wardrobe.js'
-import {createLoose} from '../../src/clothing/loose.js'
-import {garmentUniforms} from '../../src/clothing/shader.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {versionOf} from '../../src/automation/outfit.ts'
+import {addGarment,createWardrobe} from '../../src/clothing/wardrobe.ts'
+import {createLoose} from '../../src/clothing/loose.ts'
+import {garmentUniforms} from '../../src/clothing/shader.ts'
 
 // A single triangular collider meets the shirt front but leaves the back
 // clear. Pull one corner to produce both compression and elongation.

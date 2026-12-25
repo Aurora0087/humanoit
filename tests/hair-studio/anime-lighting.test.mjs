@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,BackSide} from 'three'
-import {animeMaterials} from '../../src/studio/anime-materials.js'
-import {settings,N,stride} from '../../src/hair-studio/curves.js'
-import {strands} from '../../src/hair-studio/render.js'
-import {illustratedLocks} from '../../src/hair-studio/anime-locks.js'
-import {buildLocks} from '../../src/hair-studio/locks/build.js'
-import {hybridHair} from '../../src/hair-studio/locks/render.js'
+import {animeMaterials} from '../../src/studio/anime-materials.ts'
+import {settings,N,stride} from '../../src/hair-studio/curves.ts'
+import {strands} from '../../src/hair-studio/render.ts'
+import {illustratedLocks} from '../../src/hair-studio/anime-locks.ts'
+import {buildLocks} from '../../src/hair-studio/locks/build.ts'
+import {hybridHair} from '../../src/hair-studio/locks/render.ts'
 
 const pipeline={id:'anime',look:{animeShading:{azimuth:90,highlight:0,bands:88,detailInk:15}}}
 

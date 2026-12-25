@@ -48,8 +48,8 @@ try{
   await page.goto(url.href)
   await page.waitForFunction(()=>window.forma&&!forma.loading)
   await page.evaluate(async()=>{
-    const {settings}=await import('/src/hair-studio/curves.js')
-    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.js')
+    const {settings}=await import('/src/hair-studio/curves.ts')
+    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.ts')
     forma.edit(s=>{
       s.wardrobe=createWardrobe()
       addGarment(s.wardrobe,'ribbon')
@@ -161,7 +161,7 @@ try{
   await page.evaluate(()=>forma.travel(1))
   assert.ok(!await cloth.isChecked())
   assert.ok(await page.evaluate(async()=>{
-    const {previewInput}=await import('/src/motion/preview-input.js')
+    const {previewInput}=await import('/src/motion/preview-input.ts')
     const {studio}=forma.stage.figure
     forma.edit(s=>s.targets[4]=70,'commit',{measure:true})
     const old=studio.view
@@ -180,7 +180,7 @@ try{
   await page.goto(url.href)
   await page.waitForFunction(()=>window.forma&&!forma.loading)
   assert.ok(await page.evaluate(async()=>{
-    const {settings}=await import('/src/hair-studio/curves.js')
+    const {settings}=await import('/src/hair-studio/curves.ts')
     forma.edit(s=>Object.assign(s.look,{hair:'studio',showHair:false,groom:{...settings('bob'),density:1100}}))
     return !forma.stage.figure.studio.view
   }))
@@ -189,7 +189,7 @@ try{
   await page.waitForFunction(()=>!forma.motion.dynamic||forma.motion.playing&&!forma.motion.baking&&forma.stage.model.preview,null,{timeout:180000})
   assert.deepEqual(errors,[])
   assert.ok(await page.evaluate(async()=>{
-    const {previewInput}=await import('/src/motion/preview-input.js')
+    const {previewInput}=await import('/src/motion/preview-input.ts')
     const {studio}=forma.stage.figure,old=studio.view,locks=studio.locks
     await studio.prepareMotion(forma.model,forma.s.look.groom)
     const {groom}=previewInput(forma,forma.motion.template)

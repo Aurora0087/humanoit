@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3,Euler} from 'three'
-import {footsieTrack} from '../../src/motion/footsie-track.js'
-import {captureDigits,transverseRoom,seatAnkle} from '../../src/motion/footsie-solver.js'
-import {prepareLegs} from '../../src/posing/legs.js'
+import {footsieTrack} from '../../src/motion/footsie-track.ts'
+import {captureDigits,transverseRoom,seatAnkle} from '../../src/motion/footsie-solver.ts'
+import {prepareLegs} from '../../src/posing/legs.ts'
 
 function fixture(frames=121){
   const n=frames*100,buf=new Float32Array(2*n)

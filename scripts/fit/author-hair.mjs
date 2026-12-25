@@ -4,11 +4,11 @@ import {readFile,realpath,stat,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {strToU8,zipSync} from 'fflate'
-import {authorHair} from '../../src/hair-studio/author.js'
-import {readStyle} from '../../src/hair-studio/bake.js'
-import {N} from '../../src/hair-studio/curves.js'
-import {encodeAsset} from '../../src/hair-studio/import.js'
-import {includeHairNotice} from '../../src/hair-studio/export-terms.js'
+import {authorHair} from '../../src/hair-studio/author.ts'
+import {readStyle} from '../../src/hair-studio/bake.ts'
+import {N} from '../../src/hair-studio/curves.ts'
+import {encodeAsset} from '../../src/hair-studio/import.ts'
+import {includeHairNotice} from '../../src/hair-studio/export-terms.ts'
 
 export function authorArchive(recipe,finish){
   const {data,groom,color}=authorHair(recipe)

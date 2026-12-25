@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {lightTarget,searchLight} from '../../src/app/appearance/photometry.js'
+import {lightTarget,searchLight} from '../../src/app/appearance/photometry.ts'
 
 function image(value){
   const width=360,height=320,data=new Uint8ClampedArray(width*height*4)

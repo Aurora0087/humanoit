@@ -99,7 +99,7 @@
 .hw-graph-legend {display:grid;grid-template-columns:1fr 1fr;color:var(--pg-text-2);font-size:min(34px,.87em)}
 .hw-graph-legend b {font-weight:500}
 .hw-graph-angle {display:grid;place-items:center;container-type:size;background:var(--pg-sunken);border-radius:0}
-/* comparison.js lays out full-body pairs across a 3200 × 1600 sheet.
+/* comparison.ts lays out full-body pairs across a 3200 × 1600 sheet.
    The 760 px panels contain 8:9 captures, so 900 px includes both frames
    and skips the tiny printed captions. Portrait pairs are 2400 × 1000. */
 .hw-graph-pairs {--hw-pair-aspect:calc(1600 / 900)}

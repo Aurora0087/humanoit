@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bindBody,bodyMomentum,carrySettings,rootDriver} from '../../src/dynamics/body-momentum.js'
-import {normalSupport} from '../../src/dynamics/support-impulse.js'
-import {groundSupport} from '../../src/dynamics/support-wrench.js'
-import {ankleUnits} from '../../src/dynamics/ankle-mechanics.js'
-import {ankleWork} from '../../src/dynamics/support-audit.js'
+import {bindBody,bodyMomentum,carrySettings,rootDriver} from '../../src/dynamics/body-momentum.ts'
+import {normalSupport} from '../../src/dynamics/support-impulse.ts'
+import {groundSupport} from '../../src/dynamics/support-wrench.ts'
+import {ankleUnits} from '../../src/dynamics/ankle-mechanics.ts'
+import {ankleWork} from '../../src/dynamics/support-audit.ts'
 
 const near=(x,y,tol=1e-7)=>assert.ok(Math.abs(x-y)<tol,x+' vs '+y)
 const match=(a,b)=>a.forEach((v,i)=>near(v,b[i]))

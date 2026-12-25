@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bindGarment,garmentLegs} from '../../src/clothing/leg-bind.js'
+import {bindGarment,garmentLegs} from '../../src/clothing/leg-bind.ts'
 
 const turn=24
 // A tube from the hip down. Rings run along y, side selects the leg.

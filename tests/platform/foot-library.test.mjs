@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {library} from './digit-store.mjs'
-import {captureFeet} from '../../src/extremities/foot-presets.js'
-import {saveFeet,listFeet,renameFeet,deleteFeet} from '../../src/platform/foot-library.js'
+import {captureFeet} from '../../src/extremities/foot-presets.ts'
+import {saveFeet,listFeet,renameFeet,deleteFeet} from '../../src/platform/foot-library.ts'
 
 const sample=()=>captureFeet({engine:'epic',digits:{left:{bigtoeLength:5},right:{bigtoeLength:-5}},look:{}})
 

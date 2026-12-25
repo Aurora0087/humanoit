@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installScanProgram,scanSpacing} from '../../scripts/character-runtime/scan-program.mjs'
-import {buildScanPasses,sampleTemplate,scanProgram} from '../../src/character/scan-program.js'
-import {templateFittingRecord} from '../../src/character/components.js'
+import {buildScanPasses,sampleTemplate,scanProgram} from '../../src/character/scan-program.ts'
+import {templateFittingRecord} from '../../src/character/components.ts'
 
 test('native OBJ drops and the Conform menu need no legacy samples on a rebuilt profile',()=>{
   assert.equal(templateFittingRecord({scanProgram:1},true),null)

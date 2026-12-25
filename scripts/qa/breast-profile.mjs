@@ -11,7 +11,7 @@ try {
   await page.goto('http://127.0.0.1:5848/?qa=1&preset=asian&chest=breasts&focus=torso&view=left')
   await page.waitForSelector('[data-ready=true]')
   const png=await page.evaluate(async preset=>{
-    const {calculate,project}=await import('/src/app/models.js')
+    const {calculate,project}=await import('/src/app/models.ts')
     const {stage,runtime}=window.ultrahuman
     const b=runtime.root,s=project(preset)
     s.pose='asianReference'

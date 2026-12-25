@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {readMarks} from '../../src/precision/solve/marks.js'
-import {anchors,featureMarks} from '../../src/precision/solve/surface.js'
+import {readMarks} from '../../src/precision/solve/marks.ts'
+import {anchors,featureMarks} from '../../src/precision/solve/surface.ts'
 
 const marks=Object.fromEntries(anchors.map(([id],i)=>[id,[i*100,260]]))
 const mesh={sha256:'a'.repeat(64),turn:90}

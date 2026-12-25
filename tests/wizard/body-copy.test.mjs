@@ -2,29 +2,29 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 import {pairedTab} from './paired-tab.mjs'
-import {createWizard,fittingTemplateId} from '../../src/wizard/model.js'
+import {createWizard,fittingTemplateId} from '../../src/wizard/model.ts'
 
 // Exercise the queue and lock with synthetic persisted state, no real editor.
 const bundle=await build({
   stdin:{contents:`
-    export {editorSession} from './src/automation/session.js'
-    export {wizardCommand,snapshot} from './src/wizard/controller.js'
-    export {bodyHints} from './src/wizard/body.js'
-    export {storage} from './src/wizard/storage.js'
+    export {editorSession} from './src/automation/session.ts'
+    export {wizardCommand,snapshot} from './src/wizard/controller.ts'
+    export {bodyHints} from './src/wizard/body.ts'
+    export {storage} from './src/wizard/storage.ts'
   `,resolveDir:process.cwd()},bundle:true,write:false,format:'esm',
-  external:['../automation/review-capture.js','./local-hair.js','./portrait-fit.js'],
+  external:['../automation/review-capture.ts','./local-hair.ts','./portrait-fit.ts'],
   plugins:[{name:'body-copy',setup(builder){
     builder.onResolve({filter:/^\.\//},({kind,importer,path})=>{
-      if(kind==='dynamic-import'&&importer.endsWith('/automation/editor.js')&&path!=='./wizard.js')
+      if(kind==='dynamic-import'&&importer.endsWith('/automation/editor.ts')&&path!=='./wizard.ts')
         return {path,external:true}
     })
-    builder.onLoad({filter:/\/wizard\/storage.js$/},()=>({contents:`
+    builder.onLoad({filter:/\/wizard\/storage\.ts$/},()=>({contents:`
       export const storage={}
       export const loadWizard=()=>({state:storage.state,blobs:new Map()})
       export const saveWizard=()=>storage.beforeSave?.()
     `}))
-    builder.onLoad({filter:/\/app\/project-catalog.js$/},()=>({contents:'export const projectStore={id:"folder"}'}))
-    builder.onLoad({filter:/\/wizard\/photo-fit.js$/},()=>({contents:`
+    builder.onLoad({filter:/\/app\/project-catalog\.ts$/},()=>({contents:'export const projectStore={id:"folder"}'}))
+    builder.onLoad({filter:/\/wizard\/photo-fit\.ts$/},()=>({contents:`
       export async function fitPhotos({ctx,checkCopy,signal,onBodySolved}){
         if(ctx.solve)await ctx.solve
         signal.throwIfAborted()

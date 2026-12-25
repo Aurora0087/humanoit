@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {alignFlow} from '../../src/hair-studio/line-field.js'
-import {followMesh,rootHold} from '../../src/hair-studio/flow.js'
-import {N,stride,guides,settings,style,children,validateGroom,region} from '../../src/hair-studio/curves.js'
-import {fitDefaults,encodeAsset,decodeAsset,finishSolve} from '../../src/hair-studio/import.js'
-import {unpackFlowMap} from '../../src/hair-studio/flow-map.js'
+import {alignFlow} from '../../src/hair-studio/line-field.ts'
+import {followMesh,rootHold} from '../../src/hair-studio/flow.ts'
+import {N,stride,guides,settings,style,children,validateGroom,region} from '../../src/hair-studio/curves.ts'
+import {fitDefaults,encodeAsset,decodeAsset,finishSolve} from '../../src/hair-studio/import.ts'
+import {unpackFlowMap} from '../../src/hair-studio/flow-map.ts'
 import * as T from 'three'
-import {settle} from '../../src/hair-studio/settle.js'
-import {contactField} from '../../src/hair-studio/contact.js'
-import {sampleBust,isolateHair} from '../../src/hair-studio/key.js'
+import {settle} from '../../src/hair-studio/settle.ts'
+import {contactField} from '../../src/hair-studio/contact.ts'
+import {sampleBust,isolateHair} from '../../src/hair-studio/key.ts'
 
 const triangle={
   positions:Float32Array.of(0,0,0,1,0,0,0,1,0),indices:Uint32Array.of(0,1,2),

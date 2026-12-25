@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {translate,useLocale} from '../../src/app/i18n/engine.js'
-import {base,findLocale,loadLocale,preferredLocale} from '../../src/app/i18n/locales.js'
+import {translate,useLocale} from '../../src/app/i18n/engine.ts'
+import {base,findLocale,loadLocale,preferredLocale} from '../../src/app/i18n/locales.ts'
 import labels from '../../src/app/i18n/zh-CN.json' with {type:'json'}
 
 test('English is the default and a language is used only when it is chosen',()=>{

@@ -2,7 +2,7 @@ import {studio} from './material-mode.mjs'
 import {chromium} from 'playwright-core'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {eyePresets,checkedPair,eyePatterns,eyeLimits,defaultEyes} from '../../src/portrait/creator-eyes.js'
+import {eyePresets,checkedPair,eyePatterns,eyeLimits,defaultEyes} from '../../src/portrait/creator-eyes.ts'
 const port=process.env.PORT||5848,out='output/qa/eyes-'+port+'/'
 const origin='http://127.0.0.1:'+port+'/editor'
 const url=origin+'?preset=asian&tool=Eyes&tab=Style&motion=off&qa=1'
@@ -148,7 +148,7 @@ try{
  // Exercise the actual project codec in memory without accepting an export
  // agreement or writing character packages to disk.
  const project=await p.evaluate(async()=>{
-   const {bundle}=await import('/src/app/storage.js')
+   const {bundle}=await import('/src/app/storage.ts')
    return Array.from(await bundle(forma.snapshot(true)))
  })
  const other=await open()

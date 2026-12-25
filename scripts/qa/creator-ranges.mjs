@@ -4,7 +4,7 @@ import {saveSettings} from './settings-controls.mjs'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
-import {bodyGroups} from '../../src/epic/ranges.js'
+import {bodyGroups} from '../../src/epic/ranges.ts'
 
 const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
 const out='output/qa/ranges/'

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {PerspectiveCamera,Vector3} from 'three'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {commands,permission} from '../../src/automation/protocol.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {commands,permission} from '../../src/automation/protocol.ts'
 import {relaxFixture} from '../fixtures/face-relax.mjs'
 
 const tool='humanoit_smooth_face'

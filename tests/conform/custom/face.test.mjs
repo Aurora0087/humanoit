@@ -1,9 +1,9 @@
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
 import {rig} from '../../../scripts/qa/shape.mjs'
-import {fitCustom,refineCustom,releaseCustomFit} from '../../../src/conform/custom/index.js'
-import {prepareFit} from '../../../src/conform/custom/config.js'
-import {pipelines} from '../../../src/conform/custom/presets.js'
+import {fitCustom,refineCustom,releaseCustomFit} from '../../../src/conform/custom/index.ts'
+import {prepareFit} from '../../../src/conform/custom/config.ts'
+import {pipelines} from '../../../src/conform/custom/presets.ts'
 import {synthetic,knownError} from '../../../scripts/conform/custom/fixture.mjs'
 
 const b=await rig(),scan=synthetic(b,{step:0.2,faceShape:1})

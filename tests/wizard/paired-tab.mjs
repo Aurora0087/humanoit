@@ -1,4 +1,4 @@
-import {sign} from '../../src/automation/protocol.js'
+import {sign} from '../../src/automation/protocol.ts'
 
 export async function pairedTab(t,editorSession,ctx){
   t.mock.timers.enable({apis:['setTimeout']})

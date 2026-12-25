@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {MeshStandardMaterial,Texture,Vector2} from 'three'
-import {expressionAtlas,encodeResponse} from '../src/studio/expression-atlas.js'
-import {posedMaps} from '../src/studio/posed-maps.js'
+import {expressionAtlas,encodeResponse} from '../src/studio/expression-atlas.ts'
+import {posedMaps} from '../src/studio/posed-maps.ts'
 import {bindPoseMix} from '../src/rig/pose-mix.js'
 import {bindFaceSkin,skinResponse} from '../src/rig/face-skin.js'
 

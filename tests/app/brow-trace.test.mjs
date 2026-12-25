@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {traceBrow,browFrame} from '../../src/app/auto-align/brow-trace.js'
+import {traceBrow,browFrame} from '../../src/app/auto-align/brow-trace.ts'
 
 function fixture(reverse=false,mode='visible'){
   const width=400,height=240,ratio=width/height

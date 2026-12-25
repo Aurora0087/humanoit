@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createFootContact,plantarBinding} from '../../src/extremities/foot-contact.js'
-import {createPlantarField,heelSink,motionPadInputs} from '../../src/dynamics/plantar.js'
+import {createFootContact,plantarBinding} from '../../src/extremities/foot-contact.ts'
+import {createPlantarField,heelSink,motionPadInputs} from '../../src/dynamics/plantar.ts'
 
 // Synthetic welded heel with five independently supported rays. Distances
 // in metres, descending from the wall at positive Y to the plantar centre.

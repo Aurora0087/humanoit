@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Euler,Matrix4,Quaternion,Vector3} from 'three'
 import {fitRigGraph} from '../../scripts/character-runtime/rig-graph.mjs'
-import {composeFaceBind} from '../../src/character/bind.js'
-import {checkMotionField,motionField,writeRotation} from '../../src/head/rig-field.js'
-import {faceTranslations} from '../../src/dna/face-bind.js'
+import {composeFaceBind} from '../../src/character/bind.ts'
+import {checkMotionField,motionField,writeRotation} from '../../src/head/rig-field.ts'
+import {faceTranslations} from '../../src/dna/face-bind.ts'
 
 const rad=Math.PI/180
 function fixture(){

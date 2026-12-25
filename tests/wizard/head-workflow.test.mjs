@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {createWizard,reduceWizard,previewSlots} from '../../src/wizard/model.js'
-import {checkHeadOrder,headStep} from '../../src/wizard/head.js'
-import {nodePhase} from '../../src/wizard/status.js'
-import {dispatchWizard} from '../../src/automation/wizard.js'
-import {commands} from '../../src/automation/wizard-protocol.js'
-import {wizardInstructions} from '../../src/wizard/handoff.js'
+import {createWizard,reduceWizard,previewSlots} from '../../src/wizard/model.ts'
+import {checkHeadOrder,headStep} from '../../src/wizard/head.ts'
+import {nodePhase} from '../../src/wizard/status.ts'
+import {dispatchWizard} from '../../src/automation/wizard.ts'
+import {commands} from '../../src/automation/wizard-protocol.ts'
+import {wizardInstructions} from '../../src/wizard/handoff.ts'
 
 function fixture(){
   let state=createWizard()

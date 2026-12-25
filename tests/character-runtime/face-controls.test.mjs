@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installFaceControls} from '../../scripts/character-runtime/face-controls.mjs'
-import {resolveFaceControls} from '../../src/character/face-controls.js'
-import {attachPortrait} from '../../src/character/portrait.js'
-import {markerSet,measurements} from '../../src/head/landmarks.js'
+import {resolveFaceControls} from '../../src/character/face-controls.ts'
+import {attachPortrait} from '../../src/character/portrait.ts'
+import {markerSet,measurements} from '../../src/head/landmarks.ts'
 
 // Synthetic surface with two tight folds, five bilateral pairs, two centre
 // points and a rig joint that must never be selected by a surface control.

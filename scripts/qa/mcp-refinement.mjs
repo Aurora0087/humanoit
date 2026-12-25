@@ -71,7 +71,7 @@ try{
   // Exercise the real Measure panel with a detached rig flag. No rig files
   // or persistent edits are needed to check that the fields reflect the lock.
   await page.evaluate(async()=>{
-    const {measurePanel}=await import('/src/app/digit-measure.js')
+    const {measurePanel}=await import('/src/app/digit-measure.ts')
     for(const tab of ['Hands','Feet']){
       const watchers=[],s=humanoit.snapshot()
       const panel=measurePanel({...humanoit,tab,sub:'Measure',s,watch:fn=>watchers.push(fn)})

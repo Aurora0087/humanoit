@@ -1,12 +1,12 @@
-import {lowerLeg} from '../../src/extremities/lower-leg.js'
+import {lowerLeg} from '../../src/extremities/lower-leg.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {rig} from '../../scripts/qa/shape.mjs'
-import {calculate,project} from '../../src/app/models.js'
-import {createDynamics,profile} from '../../src/dynamics/engine.js'
-import {openBake} from '../../src/dynamics/cache.js'
-import {animateIdentity} from '../../src/motion/frame.js'
-import {footTests} from '../../src/motion/foot-tests.js'
+import {calculate,project} from '../../src/app/models.ts'
+import {createDynamics,profile} from '../../src/dynamics/engine.ts'
+import {openBake} from '../../src/dynamics/cache.ts'
+import {animateIdentity} from '../../src/motion/frame.ts'
+import {footTests} from '../../src/motion/foot-tests.ts'
 
 const body=await rig(),state=project('asian'),model=calculate(body,state)
 const maxDiff=(a,b)=>a.reduce((m,x,i)=>Math.max(m,Math.abs(x-b[i])),0)
@@ -144,7 +144,7 @@ test('ring stays continuous through the knee and tools share a single patch',()=
 })
 
 test('moving refined surfaces round trip with changing topology and a released frame',async()=>{
-  const {captureFrame,packFrames}=await import('../../src/dynamics/cache.js')
+  const {captureFrame,packFrames}=await import('../../src/dynamics/cache.ts')
   const sim=createDynamics(body,model),blocks=[],expected=[]
   for(const p of [.65,.54,null]){
     const ring=p?{key:'thigh_l',t:p,width:30,depth:2.5}:null

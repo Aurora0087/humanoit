@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {bundle,normalizeProject,readProject} from '../../src/app/storage.js'
-import {activeDetail} from '../../src/epic/breasts.js'
+import {project} from '../../src/app/models.ts'
+import {bundle,normalizeProject,readProject} from '../../src/app/storage.ts'
+import {activeDetail} from '../../src/epic/breasts.ts'
 import {normals,topology} from '../../src/math/mesh.js'
-import {checkContour,contourControls,contourField,contourGroups,contourProfiles,shapeContour} from '../../src/epic/contour.js'
+import {checkContour,contourControls,contourField,contourGroups,contourProfiles,shapeContour} from '../../src/epic/contour.ts'
 
 // Two 250 mm segments per arm. The forearm turns towards the camera,
 // so displacing its depth must move all three coordinates.

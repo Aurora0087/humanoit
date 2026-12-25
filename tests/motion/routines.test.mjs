@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {read,rig} from '../../scripts/qa/shape.mjs'
-import {readHead} from '../../src/head/archive.js'
-import {loadClip as get} from '../../src/motion/clip.js'
-import {routines,loadRoutine} from '../../src/motion/routines.js'
-import {animateIdentity} from '../../src/motion/frame.js'
-import {createDynamics} from '../../src/dynamics/engine.js'
-import {calculate,project} from '../../src/app/models.js'
+import {readHead} from '../../src/head/archive.ts'
+import {loadClip as get} from '../../src/motion/clip.ts'
+import {routines,loadRoutine} from '../../src/motion/routines.ts'
+import {animateIdentity} from '../../src/motion/frame.ts'
+import {createDynamics} from '../../src/dynamics/engine.ts'
+import {calculate,project} from '../../src/app/models.ts'
 
 const standard=await loadRoutine('standard',get)
 const maxDiff=(a,b)=>a.reduce((max,v,i)=>Math.max(max,Math.abs(v-b[i])),0)

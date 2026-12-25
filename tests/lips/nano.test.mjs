@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
 import {crc32,deflateSync} from 'node:zlib'
 import {createServer} from 'node:http'
+import {readFileSync} from 'node:fs'
+import {stripTypeScriptTypes} from 'node:module'
 import {createLipService,lipMiddleware} from '../../services/lips.mjs'
 
+const script=path=>stripTypeScriptTypes(readFileSync(new URL('../../src/'+path,import.meta.url),'utf8'))
 function png(h=288){
   function chunk(kind,content){
     const bytes=Buffer.concat([Buffer.from(kind),content]),out=Buffer.alloc(8+bytes.length)
@@ -96,9 +99,9 @@ if(process.env.LIP_BROWSER==='1')test('browser stretches and restores a full nor
     await page.route('**/*',async route=>{
       const request=route.request(),path=new URL(request.url()).pathname
       if(path==='/')return route.fulfill({contentType:'text/html',body:'<title>Lips</title>'})
-      if(path==='/nano.js')return route.fulfill({contentType:'text/javascript',path:fileURLToPath(new URL('../../src/lips/nano.js',import.meta.url))})
-      if(['/platform/host.js','/platform/companion.js'].includes(path))
-        return route.fulfill({contentType:'text/javascript',path:fileURLToPath(new URL('../../src'+path,import.meta.url))})
+      if(path==='/nano.ts')return route.fulfill({contentType:'text/javascript',body:script('lips/nano.ts')})
+      if(['/platform/host.ts','/platform/companion.ts'].includes(path))
+        return route.fulfill({contentType:'text/javascript',body:script(path.slice(1))})
       if(path==='/api/forma-lips/status')return route.fulfill({json:service.status})
       if(path==='/api/forma-lips/height'){
         calls++
@@ -109,7 +112,7 @@ if(process.env.LIP_BROWSER==='1')test('browser stretches and restores a full nor
     })
     await page.goto('http://127.0.0.1/')
     const out=await page.evaluate(async()=>{
-      const {lipServiceStatus,generateLipHeight}=await import('/nano.js')
+      const {lipServiceStatus,generateLipHeight}=await import('/nano.ts')
       const canvas=document.createElement('canvas')
       canvas.width=512;canvas.height=256
       const g=canvas.getContext('2d')

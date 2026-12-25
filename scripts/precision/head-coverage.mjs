@@ -2,9 +2,9 @@
 // template determines the bands, so an edit cannot drop a difficult area.
 import {Matrix4} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {allPresets} from '../../src/head/catalog.js'
-import {HEAD} from '../../src/head/archive.js'
-import {point,skinSamples} from '../../src/precision/solve/surface.js'
+import {allPresets} from '../../src/head/catalog.ts'
+import {HEAD} from '../../src/head/archive.ts'
+import {point,skinSamples} from '../../src/precision/solve/surface.ts'
 
 function region({x,y,z}){
   if(y>=87)return 'Crown'

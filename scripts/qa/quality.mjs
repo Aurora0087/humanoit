@@ -2,7 +2,7 @@ import {chromium} from './browser.mjs'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {qualitySet} from '../../src/studio/quality.js'
+import {qualitySet} from '../../src/studio/quality.ts'
 const port=process.env.PORT||5848,root='http://127.0.0.1:'+port+'/'
 const out='./output/qa/quality-'+port+'/'
 await mkdir(out,{recursive:true})

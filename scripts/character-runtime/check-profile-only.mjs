@@ -3,7 +3,7 @@
 // character profile is still required and is inventoried separately.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
-import {componentRoute} from '../../src/character/components.js'
+import {componentRoute} from '../../src/character/components.ts'
 import {requiredKeys} from '../../services/character-catalog.mjs'
 
 const isolated=process.argv.includes('--isolated')

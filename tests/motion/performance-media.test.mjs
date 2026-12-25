@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {trackCamera,trackVideo} from '../../src/app/performance-media.js'
+import {trackCamera,trackVideo} from '../../src/app/performance-media.ts'
 
 test('late camera permission is released before preview starts and never requests audio',async()=>{
   const control=new AbortController()

@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {irisFractions,irisPositions,neutralEyes,refineIris,refineSpacing,inwardError,irisMotionGuard} from '../../src/app/auto-align/iris-height.js'
+import {irisFractions,irisPositions,neutralEyes,refineIris,refineSpacing,inwardError,irisMotionGuard} from '../../src/app/auto-align/iris-height.ts'
 
 function portrait(sign=1,angle=0,offset=[0,0]){
   const points=[]

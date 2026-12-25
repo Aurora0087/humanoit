@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {read,rig} from '../../scripts/qa/shape.mjs'
-import {clips,loadClip as clip} from '../../src/motion/clip.js'
-import {animateIdentity} from '../../src/motion/frame.js'
-import {calculate,project} from '../../src/app/models.js'
-import {normalizeProject} from '../../src/app/storage.js'
-import {loadEpicPresets} from '../../src/presets/epic.js'
-import {stateFor} from '../../src/app/runtime.js'
+import {clips,loadClip as clip} from '../../src/motion/clip.ts'
+import {animateIdentity} from '../../src/motion/frame.ts'
+import {calculate,project} from '../../src/app/models.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
+import {loadEpicPresets} from '../../src/presets/epic.ts'
+import {stateFor} from '../../src/app/runtime.ts'
 function max(a,b){
  let value=0
  assert.equal(a.length,b.length)

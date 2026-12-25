@@ -9,7 +9,7 @@ import {join} from 'node:path'
 import {unzipSync} from 'fflate'
 import {chromium} from 'playwright-core'
 import {createBridge} from '../../mcp/bridge.mjs'
-import {createGarment,packWardrobe} from '../../src/clothing/wardrobe.js'
+import {createGarment,packWardrobe} from '../../src/clothing/wardrobe.ts'
 import {zfab,zmod} from '../../tests/wizard/garment-fixtures.mjs'
 
 const origin=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5876').origin

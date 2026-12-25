@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {bindPetiteFace} from '../../src/character/petite-face.js'
-import {readArray} from '../../src/character/arrays.js'
+import {bindPetiteFace} from '../../src/character/petite-face.ts'
+import {readArray} from '../../src/character/arrays.ts'
 import {rebaseFace} from '../../scripts/character-runtime/petite-face.mjs'
 
 // Synthetic tetrahedron, two collar points and two detached vertices.

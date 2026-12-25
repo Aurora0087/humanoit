@@ -4,8 +4,8 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises'
 import {unzipSync} from 'fflate'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {chunks} from '../../src/rig/sparse.js'
-import {poses} from '../../src/rig/morphs.js'
+import {chunks} from '../../src/rig/sparse.ts'
+import {poses} from '../../src/rig/morphs.ts'
 const preset=process.env.PRESET||'ue:Ada',port=process.env.PORT||5848,slug=preset.replace('ue:','').toLowerCase()
 const out='output/qa/rig-'+port+'/'+slug+(process.env.MULTI?'-full':'')+'/'
 const errors=[],warnings=[],result={preset,port,errors,warnings}

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {N,stride} from '../../src/hair-studio/curves.js'
-import {cutSweep} from '../../src/hair-studio/brush.js'
-import {hairLayer,pickLocks,lockSweep} from '../../src/hair-studio/lock-picker.js'
-import {crossings,segmentTiles} from '../../src/hair-studio/scissors.js'
+import {N,stride} from '../../src/hair-studio/curves.ts'
+import {cutSweep} from '../../src/hair-studio/brush.ts'
+import {hairLayer,pickLocks,lockSweep} from '../../src/hair-studio/lock-picker.ts'
+import {crossings,segmentTiles} from '../../src/hair-studio/scissors.ts'
 
 function random(seed){
   return ()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648

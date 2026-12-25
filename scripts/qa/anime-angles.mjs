@@ -9,7 +9,7 @@ try{
   const {page,errors}=await shaderPage(browser)
   const results=await page.evaluate(async()=>{
     const T=await import('/node_modules/three/build/three.module.js')
-    const {createAnimeRig}=await import('/src/portrait/anime.js')
+    const {createAnimeRig}=await import('/src/portrait/anime.ts')
     const rig=createAnimeRig(),scene=new T.Scene(),size=256,count=size*size
     scene.add(rig.group.getObjectByName('Anime face'))
     const renderer=new T.WebGLRenderer({alpha:true}),target=new T.WebGLRenderTarget(size,size)

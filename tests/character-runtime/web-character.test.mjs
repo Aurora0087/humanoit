@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {characterRegions} from '../../src/character/regions.js'
-import {expressionNames,bindExpressions} from '../../src/character/expressions.js'
-import {blendFields} from '../../src/epic/regions.js'
+import {characterRegions} from '../../src/character/regions.ts'
+import {expressionNames,bindExpressions} from '../../src/character/expressions.ts'
+import {blendFields} from '../../src/epic/regions.ts'
 
 test('each vertex is partitioned by local deformation and each joint has one owner',()=>{
   const b={rawNames:['local_bicep_l_0','local_bicep_r_0','local_joint_upperarm_l_0','local_joint_upperarm_r_0'],

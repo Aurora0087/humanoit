@@ -35,7 +35,7 @@ export type Workspace = {
   subscribe(changed: () => void): () => void
 }
 
-// Built by Vite from src/platform/web/home.js and served beside the engine.
+// Built by Vite from src/platform/web/home.ts and served beside the engine.
 const source = "/home-data.js"
 
 export async function openWorkspace(): Promise<Workspace> {

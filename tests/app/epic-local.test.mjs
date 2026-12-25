@@ -19,7 +19,7 @@ test('Only listed local pack files use private locations and no data ships inlin
     assert.equal(resolveTable(path),join(epicRoot,'Tables',key))
     if(key.endsWith('.json'))assert.ok(!existsSync(path),path)
     else {
-      const source=readFileSync(path,'utf8')
+      const source=readFileSync(path.replace(/\.js$/,'.ts'),'utf8')
       assert.ok(source.includes("tables['"+key+"']") && source.length<512,path)
     }
   }

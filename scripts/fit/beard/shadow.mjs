@@ -5,8 +5,8 @@ import {createHash} from 'node:crypto'
 // No painting, renderer changes or writes to the user's active editor.
 export async function shadowInputs(page,save){
   const {chart}=await page.evaluate(async()=>{
-    const {textureSlots}=await import('/src/studio/overrides.js')
-    const {inheritSource}=await import('/src/studio/material-slots.js')
+    const {textureSlots}=await import('/src/studio/overrides.ts')
+    const {inheritSource}=await import('/src/studio/material-slots.ts')
     const {look,attachments}=lab.s
     if(!lab.runtime.root.nativeOnly||!lab.body.tileUV||look.shade!=='studio'||!inheritSource(look))
       throw Error('Use a native Petite head with Studio shading and inherited materials for --shadow.')

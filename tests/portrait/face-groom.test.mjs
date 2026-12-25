@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Color,Ray,Vector3} from 'three'
-import {HEAD,TEETH,EYE} from '../../src/head/archive.js'
-import {createPicker} from '../../src/head/picking.js'
-import {applyGroomDye,createGroomSampler,groomStrokes,normalizeFaceGroom,validateFaceGroom} from '../../src/portrait/face-groom.js'
+import {HEAD,TEETH,EYE} from '../../src/head/archive.ts'
+import {createPicker} from '../../src/head/picking.ts'
+import {applyGroomDye,createGroomSampler,groomStrokes,normalizeFaceGroom,validateFaceGroom} from '../../src/portrait/face-groom.ts'
 
 const start=[.02,1.55,.11],end=[.032,1.55,.11]
 const brush={region:'beard',strength:100,radius:4}

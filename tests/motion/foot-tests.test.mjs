@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {digitAngles} from '../../src/extremities/angles.js'
-import {footTests,footTestKeys} from '../../src/motion/foot-tests.js'
-import {springProfile,supportedCurl} from '../../src/dynamics/toe-spring.js'
-import {heelSink} from '../../src/dynamics/plantar.js'
+import {digitAngles} from '../../src/extremities/angles.ts'
+import {footTests,footTestKeys} from '../../src/motion/foot-tests.ts'
+import {springProfile,supportedCurl} from '../../src/dynamics/toe-spring.ts'
+import {heelSink} from '../../src/dynamics/plantar.ts'
 
 test('foot test loops close exactly, including their recovery samples',()=>{
   for(const clip of Object.values(footTests)){

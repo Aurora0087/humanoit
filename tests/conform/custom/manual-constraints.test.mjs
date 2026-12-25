@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {Matrix4,OrthographicCamera,Vector3} from 'three'
-import {contourGuide,hasHeadMatches,viewPins} from '../../../src/conform/scan-constraints.js'
+import {contourGuide,hasHeadMatches,viewPins} from '../../../src/conform/scan-constraints.ts'
 
 // No installed scan profile is needed for these artificial triangles.
 const hooks=registerHooks({load(url,context,next){
-  if(url.endsWith('/conform/custom/presets.js'))return {format:'module',shortCircuit:true,source:`
+  if(url.endsWith('/conform/custom/presets.ts'))return {format:'module',shortCircuit:true,source:`
     export const customFaceLandmarks=[{index:2,name:'pt_mouth_corner_l'}]
     export const customKeypoints=[{index:0,region:'head'},{index:1,region:'head'}]
     export const faceVertexCount=3,controlGroups={},maskNames=['full_refinement'],pipelines={}
@@ -14,11 +14,11 @@ const hooks=registerHooks({load(url,context,next){
   `}
   return next(url,context)
 }})
-const {customKeypoints,customFaceCurves}=await import('../../../src/conform/custom/presets.js')
-const {captureView,loadViews,saveViews,placeMark,moveCurve}=await import('../../../src/conform/viewpoints.js')
-const {prepareFit}=await import('../../../src/conform/custom/config.js')
-const {scanCamera}=await import('../../../src/conform/custom/scan-camera.js')
-const {projectScanPoint,packViews}=await import('../../../src/conform/custom/camera.js')
+const {customKeypoints,customFaceCurves}=await import('../../../src/conform/custom/presets.ts')
+const {captureView,loadViews,saveViews,placeMark,moveCurve}=await import('../../../src/conform/viewpoints.ts')
+const {prepareFit}=await import('../../../src/conform/custom/config.ts')
+const {scanCamera}=await import('../../../src/conform/custom/scan-camera.ts')
+const {projectScanPoint,packViews}=await import('../../../src/conform/custom/camera.ts')
 hooks.deregister()
 const vertices=Float32Array.of(-1,-1,0, 1,-1,0, 0,1,0)
 const triangles=Uint32Array.of(0,1,2)
@@ -102,7 +102,7 @@ test('an oblique head can keep physical size or orientation independently',()=>{
 })
 
 test('partial scan protection rejects sideways pulls toward a cut edge and back-facing matches',async()=>{
-  const {supportedSurface}=await import('../../../src/conform/custom/partial.js')
+  const {supportedSurface}=await import('../../../src/conform/custom/partial.ts')
   const n=[0,0,1],normal=new Vector3(...n)
   const hit={normal,point:new Vector3(0,0,0)}
   assert.equal(supportedSurface([0,0,3],0,n,hit),true)
@@ -115,8 +115,8 @@ test('partial scan protection rejects sideways pulls toward a cut edge and back-
 })
 
 test('review contours survive reload without steering registration or fitting',async()=>{
-  const {reviewContours}=await import('../../../src/conform/scan-constraints.js')
-  const {cameraSummary}=await import('../../../src/conform/viewpoints.js')
+  const {reviewContours}=await import('../../../src/conform/scan-constraints.ts')
+  const {cameraSummary}=await import('../../../src/conform/viewpoints.ts')
   const v=capture(),path=customFaceCurves[0],target={variant:'head',matrix:new Matrix4()}
   const guide={...contourGuide(v,path,vertices),reviewOnly:true}
   v.curves=[guide]

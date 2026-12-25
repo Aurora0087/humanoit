@@ -7,7 +7,7 @@ import {bakeProfileMaps} from '../../services/character-maps/index.mjs'
 import recipe from '../../services/character-maps/recipe.json' with {type:'json'}
 import files from '../../services/pack-files.json' with {type:'json'}
 import {validate} from '../../services/package-store.mjs'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {joinTiles,materialSurface,nativeTiles} from './native-surface.mjs'
 
 const folder=home=>resolve(home,'PrivateAssets/Materials/Fitted')

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {restoreTab,resetPoint} from '../../src/app/reset.js'
-import {estimated,pinned} from '../../src/app/fit-targets.js'
+import {restoreTab,resetPoint} from '../../src/app/reset.ts'
+import {estimated,pinned} from '../../src/app/fit-targets.ts'
 
 test('Body restores Auto and pinned measurements even if their numeric values did not change',()=>{
   const saved={targets:{17:30,21:10},fitTargets:{17:30},attachments:{},look:{},pose:'a'}

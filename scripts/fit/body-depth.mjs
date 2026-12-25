@@ -1,13 +1,13 @@
 // Read-only diagnostics for standing Creator models. A drawing has no
 // measurements of the surface between its outlines. Keep these independent
 // of silhouette scores and use the actual preview geometry for the nape.
-import {backFrame} from '../../src/epic/back-surface.js'
-import {edgeSamples,outlineRows} from '../../src/app/auto-align/outline.js'
-import {backSection} from '../../src/app/auto-align/drawing-back.js'
-import {primaryProportions,editProportions} from '../../src/epic/proportions.js'
-import {contourControls} from '../../src/epic/contour.js'
-import {breastControls} from '../../src/epic/breasts.js'
-import {folded} from '../../src/precision/solve/step.js'
+import {backFrame} from '../../src/epic/back-surface.ts'
+import {edgeSamples,outlineRows} from '../../src/app/auto-align/outline.ts'
+import {backSection} from '../../src/app/auto-align/drawing-back.ts'
+import {primaryProportions,editProportions} from '../../src/epic/proportions.ts'
+import {contourControls} from '../../src/epic/contour.ts'
+import {breastControls} from '../../src/epic/breasts.ts'
+import {folded} from '../../src/precision/solve/step.ts'
 
 const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?a-b:null
 

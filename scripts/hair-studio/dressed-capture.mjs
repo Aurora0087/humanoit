@@ -120,7 +120,7 @@ async function video(page,out){
     const f=forma,{stage}=f,{camera,orbit,renderer:r}=stage,st=stage.figure.studio
     f.motion.pause()
     const [{default:Preview},{previewInput},{openPreview}]=await Promise.all([
-      import('/src/motion/preview-worker.js?worker'),import('/src/motion/preview-input.js'),import('/src/motion/preview-cache.js')])
+      import('/src/motion/preview-worker.ts?worker'),import('/src/motion/preview-input.ts'),import('/src/motion/preview-cache.ts')])
     const worker=new Preview({name:'Detached hair movie playback'})
     const input=previewInput(f,f.motion.template)
     input.rebuild=false

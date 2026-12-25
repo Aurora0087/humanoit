@@ -8,16 +8,16 @@ if(process.env.CLOTH_WEBGL==='1')test('synthetic sewn patch renders native cropp
   const {outputFiles}=await build({
     stdin:{contents:`
       export * as T from 'three'
-      export {captureGarmentDetail} from './src/automation/garment-capture.js'
-      export {versionOf} from './src/automation/outfit.js'
-      export {makeLight} from './src/studio/rig-light.js'
-      export {qualityPipeline} from './src/studio/quality-pipeline.js'
-      export {qualitySet} from './src/studio/quality.js'
+      export {captureGarmentDetail} from './src/automation/garment-capture.ts'
+      export {versionOf} from './src/automation/outfit.ts'
+      export {makeLight} from './src/studio/rig-light.ts'
+      export {qualityPipeline} from './src/studio/quality-pipeline.ts'
+      export {qualitySet} from './src/studio/quality.ts'
     `,resolveDir:process.cwd()},
     format:'esm',bundle:true,write:false,
     plugins:[{name:'synthetic',setup(b){
-      b.onLoad({filter:/epic\/tables\.js$/},()=>({contents:'export default {}'}))
-      b.onLoad({filter:/wizard\/controller\.js$/},()=>({contents:'export function wizardCommand(){}'}))
+      b.onLoad({filter:/epic\/tables\.ts$/},()=>({contents:'export default {}'}))
+      b.onLoad({filter:/wizard\/controller\.ts$/},()=>({contents:'export function wizardCommand(){}'}))
     }}]
   })
   const browser=await chromium.launch({channel:'chrome',headless:true})

@@ -10,7 +10,7 @@ const code=`
   import {sections} from './src/app/frame.ts'
   import {contextMenu} from './src/app/controls/menu.ts'
   import {sectionMenu,viewportMenu} from './src/app/context-menus.ts'
-  import {views} from './src/studio/view.js'
+  import {views} from './src/studio/view.ts'
   import {button,buttonGroup,div,h} from './src/app/ui.ts'
   export const log=[]
   const nav=h('nav','library-rail mode-tabs'),gallery=h('aside','gallery',nav)

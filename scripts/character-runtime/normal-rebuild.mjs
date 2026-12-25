@@ -1,10 +1,10 @@
 // Private calibration. Only fitted coordinates and responses to known loads
 // are saved. The projection and area observations below receive functions,
 // never a driver or a connectivity table.
-import {centeredBind,displacement} from '../../src/state/normal-fit.js'
-import {areaFitter,localLoads,extendedLoads} from '../../src/state/normal-area.js'
-import {projectSamples,sampleAreas,stencilNormals} from '../../src/state/normal-stencils.js'
-import {fitNormalResponse} from '../../src/state/normals.js'
+import {centeredBind,displacement} from '../../src/state/normal-fit.ts'
+import {areaFitter,localLoads,extendedLoads} from '../../src/state/normal-area.ts'
+import {projectSamples,sampleAreas,stencilNormals} from '../../src/state/normal-stencils.ts'
+import {fitNormalResponse} from '../../src/state/normals.ts'
 import {fitNormalSupport} from './normal-support.mjs'
 import {normalStencils} from './normal-stencils.mjs'
 

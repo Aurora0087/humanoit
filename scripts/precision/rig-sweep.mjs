@@ -1,7 +1,7 @@
 import {head as rig,rest,data} from './measure.mjs'
-import {anatomy} from '../../src/head/anatomy.js'
-import {fitRF,groups} from '../../src/precision/balance/rf.js'
-import {folded} from '../../src/precision/solve/step.js'
+import {anatomy} from '../../src/head/anatomy.ts'
+import {fitRF,groups} from '../../src/precision/balance/rf.ts'
+import {folded} from '../../src/precision/solve/step.ts'
 import {mkdirSync,writeFileSync} from 'node:fs'
 const dir='output/face-controls/'
 mkdirSync(dir,{recursive:true})

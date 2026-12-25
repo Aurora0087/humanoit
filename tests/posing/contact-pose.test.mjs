@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {capturePosture,copyPosture,contactDelta,fitPosture} from '../../src/posing/contact-pose.js'
+import {capturePosture,copyPosture,contactDelta,fitPosture} from '../../src/posing/contact-pose.ts'
 
 const body={jointNames:['spine_03','index_01_l','indextoe_01_l'],triangles:[0,1,2]}
 const source={pose:'relaxed',angles:{a:[2,0,1]},translations:{},targets:{0:160},head:{name:'source'},

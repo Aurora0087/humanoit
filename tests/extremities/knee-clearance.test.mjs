@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3} from 'three'
-import {bindKneeClearance} from '../../src/extremities/knee-clearance.js'
+import {bindKneeClearance} from '../../src/extremities/knee-clearance.ts'
 
 const up=new Vector3(0,1,0),front=new Vector3(0,0,1)
 const knee=new Vector3(.04,.56,-.13)

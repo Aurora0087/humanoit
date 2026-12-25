@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {previewInput,setPreviewTake} from '../../src/motion/preview-input.js'
-import {previewBodyKey} from '../../src/motion/preview-store.js'
+import {previewInput,setPreviewTake} from '../../src/motion/preview-input.ts'
+import {previewBodyKey} from '../../src/motion/preview-store.ts'
 import {topology} from '../../src/math/mesh.js'
 
 function scene(t){

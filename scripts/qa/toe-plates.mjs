@@ -41,7 +41,7 @@ try{
   await p.getByRole('button',{name:'Redo (⇧⌘Z)',exact:true}).click()
   await wait(5)
   const parents=await p.evaluate(async()=>{
-    const {glb}=await import('/src/studio/rig-export.js')
+    const {glb}=await import('/src/studio/rig-export.ts')
     const bytes=await glb(forma.stage,'Plate test',512)
     const length=new DataView(bytes.buffer,bytes.byteOffset).getUint32(12,true)
     const {nodes}=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+length)))

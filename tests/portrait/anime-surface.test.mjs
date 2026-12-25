@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {MeshBasicMaterial,Raycaster,Vector3} from 'three'
-import {createAnimeSurface} from '../../src/portrait/anime-surface.js'
+import {createAnimeSurface} from '../../src/portrait/anime-surface.ts'
 
 test('skull and ear shells are closed with consistent outward winding',()=>{
   const material=new MeshBasicMaterial()

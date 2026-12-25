@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {chromium} from './browser.mjs'
 import {resolve} from 'node:path'
 import {createBridge} from '../../mcp/bridge.mjs'
-import {previewSlots} from '../../src/wizard/model.js'
+import {previewSlots} from '../../src/wizard/model.ts'
 
 const origin=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5848').origin
 assert.ok(/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin))
@@ -534,7 +534,7 @@ try{
   assert.equal((await poll()).nodes.hair.decision,'rejected')
   // Simulate one completed branch restored from the build before comparisons.
   await page.evaluate(async()=>{
-    const {loadWizard,saveWizard}=await import('/src/wizard/storage.js')
+    const {loadWizard,saveWizard}=await import('/src/wizard/storage.ts')
     const {state}=await loadWizard()
     const next=structuredClone(state)
     const body=next.nodes.body

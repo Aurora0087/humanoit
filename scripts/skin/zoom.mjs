@@ -14,9 +14,9 @@ try{
  const data=await page.evaluate(async()=>{
    const {v,show}=window.review
    show('asian')
-   const {cameraTools}=await import('/src/studio/view.js')
-   const {inspectCheek}=await import('/src/skin/focus.js')
-   const {views}=await import('/src/skin/parameters.js')
+   const {cameraTools}=await import('/src/studio/view.ts')
+   const {inspectCheek}=await import('/src/skin/focus.ts')
+   const {views}=await import('/src/skin/parameters.ts')
    const view=cameraTools(v,document.querySelector('#view'))
    const {renderer,figure,orbit,camera}=v
    const gl=renderer.getContext(),uniforms=figure.surface.uniforms

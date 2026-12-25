@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {frontEdges} from '../../src/app/auto-align/face-outline.js'
+import {frontEdges} from '../../src/app/auto-align/face-outline.ts'
 
 const oval=[93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323]
 function synthetic(reverse,contrast=120){

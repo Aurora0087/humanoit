@@ -1,8 +1,8 @@
 // Offline only. Keep the source patch membership and fitted falloff as
 // priors. Tighten overlaps near the centers of the current Petite regions
 // by less than a millionth of the total. Nothing varies during editing or motion.
-import {readArray} from '../../src/character/arrays.js'
-import {sculptPatches} from '../../src/character/sculpt-blend.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {sculptPatches} from '../../src/character/sculpt-blend.ts'
 
 const align=n=>Math.ceil(n/8)*8
 

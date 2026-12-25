@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Color,Group,Matrix4,MeshBasicMaterial,Raycaster,Vector3} from 'three'
-import {animeHair} from '../../src/portrait/anime-hair.js'
-import {createAnimeSurface} from '../../src/portrait/anime-surface.js'
+import {animeHair} from '../../src/portrait/anime-hair.ts'
+import {createAnimeSurface} from '../../src/portrait/anime-surface.ts'
 
 // The four landmarks used by follower() form a small synthetic head frame.
 function fixture(){

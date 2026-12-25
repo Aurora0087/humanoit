@@ -124,6 +124,7 @@ See the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture ma
 - **Test without character files** with `npm run test:public`. Run `npm test` for the full suite with local packages. Run `npm run test:pages` for the Next.js pages. Browser tests use an installed Chrome or Chromium, or the binary in `HUMANOIT_BROWSER`.
 - **Explore the code** in the [editor](src/app/), [hair tools](src/hair-studio/), [clothing tools](src/clothing/), [Companion](companion/) and [package catalog](services/package-catalog.mjs).
 - **Find or move local files.** Everything Companion installs or downloads stays in `~/Humanoit`, or in `HUMANOIT_HOME` if set. Projects and provider keys keep their own locations. See [where Companion keeps files](docs/companion.md#where-companion-keeps-files).
+- **Check types** with `npm run typecheck`. All of `src` is TypeScript, except eight files that are copied as they are into exports or Companion. Files listed in `scripts/strict-files.json` must also pass the strict rules. After you clean up more files, add them with `npm run typecheck -- --update`.
 - **Host the editor or connect an assistant** using the [browser and MCP guide](docs/browser-and-mcp.md). The [Companion guide](docs/companion.md) covers native tools and hardware support.
 - **Report a bug or send a change** using the [contribution guide](CONTRIBUTING.md). Please [report security issues privately](SECURITY.md).
 

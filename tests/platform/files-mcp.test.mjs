@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {commands} from '../../src/automation/files-protocol.js'
-import {run} from '../../src/automation/files.js'
-import {CommandError} from '../../src/automation/errors.js'
-import {projectStore} from '../../src/app/project-catalog.js'
+import {commands} from '../../src/automation/files-protocol.ts'
+import {run} from '../../src/automation/files.ts'
+import {CommandError} from '../../src/automation/errors.ts'
+import {projectStore} from '../../src/app/project-catalog.ts'
 
 const accepts=(tool,args)=>commands['humanoit_'+tool].inputSchema.safeParse(args).success
 test('project tools only accept workspace filenames and supported GLB options',()=>{

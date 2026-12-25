@@ -6,14 +6,14 @@ import {shaderPage} from './shader-page.mjs'
 const browser=await chromium.launch({channel:'chrome'})
 try{
   const {page,errors}=await shaderPage(browser)
-  await page.route('**/src/epic/tables.js*',route=>route.fulfill({contentType:'application/javascript',body:'export default {}'}))
+  await page.route('**/src/epic/tables.ts*',route=>route.fulfill({contentType:'application/javascript',body:'export default {}'}))
   const result=await page.evaluate(async()=>{
     const T=await import('/node_modules/three/build/three.module.js')
-    const {templates,createGarment}=await import('/src/clothing/wardrobe.js')
-    const {createGarmentMaterial,readyGarmentMaps}=await import('/src/clothing/shader.js')
-    const {createMetal,updateMetal}=await import('/src/clothing/metal.js')
-    const {previewMaterials}=await import('/src/studio/preview-materials.js')
-    const {resolvePipeline}=await import('/src/studio/preview-pipelines.js')
+    const {templates,createGarment}=await import('/src/clothing/wardrobe.ts')
+    const {createGarmentMaterial,readyGarmentMaps}=await import('/src/clothing/shader.ts')
+    const {createMetal,updateMetal}=await import('/src/clothing/metal.ts')
+    const {previewMaterials}=await import('/src/studio/preview-materials.ts')
+    const {resolvePipeline}=await import('/src/studio/preview-pipelines.ts')
     const materials=[]
     for(const type of Object.keys(templates)){
       for(const [region,r] of Object.entries(createGarment(type).regions)){

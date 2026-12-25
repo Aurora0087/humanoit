@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {topology} from '../../src/math/mesh.js'
-import {fairTorso} from '../../src/survey/fair.js'
+import {fairTorso} from '../../src/survey/fair.ts'
 
 // A planar patch with a transverse ridge in the fitted surface. Use
 // distinct neutral coordinates to check where the relaxation is applied.

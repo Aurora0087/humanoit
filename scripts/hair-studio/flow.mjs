@@ -2,7 +2,7 @@ import {legacyCut} from './legacy.mjs'
 import {chromium} from 'playwright-core'
 import {mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {N,children,settings,style,stride,preset} from '../../src/hair-studio/curves.js'
+import {N,children,settings,style,stride,preset} from '../../src/hair-studio/curves.ts'
 const dir=process.env.HAIR_QA_DIR||'output/hair-studio/'
 mkdirSync(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})
@@ -115,18 +115,18 @@ try{
   // Round-trip an editable style in memory. No download or assent to terms.
   await page.evaluate(async()=>{
     const {zipSync,strToU8}=await import('/node_modules/fflate/esm/browser.js')
-    const {encodeAsset}=await import('/src/hair-studio/import.js')
-    const {readStyle}=await import('/src/hair-studio/bake.js')
+    const {encodeAsset}=await import('/src/hair-studio/import.ts')
+    const {readStyle}=await import('/src/hair-studio/bake.ts')
     const f=window.forma,studio=f.stage.figure.studio
     const data={version:1,groom:f.s.look.groom,color:f.s.look.hairColor}
     const bytes=zipSync({'style.json':strToU8(JSON.stringify(data)),'wig.bin':new Uint8Array(encodeAsset(studio.asset))},{level:1})
     if(!readStyle(bytes).groom.strandOnly)throw Error('Lost the portrait source')
-    const {readHairFile,applyStyle}=await import('/src/hair-studio/library.js')
+    const {readHairFile,applyStyle}=await import('/src/hair-studio/library.ts')
     await applyStyle(f,await readHairFile(new File([bytes],'test.hair')))
   })
   await click('Edit hairstyle')
   const count=await page.evaluate(async()=>{
-    const {readProject,bundle}=await import('/src/app/storage.js'),f=window.forma
+    const {readProject,bundle}=await import('/src/app/storage.ts'),f=window.forma
     const state=await readProject(await bundle(f.snapshot()),f.library)
     await f.setup(state)
     return f.stage.figure.studio.view.fibers.ids.length

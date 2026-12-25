@@ -1,8 +1,8 @@
 // Fit private motion data once, in the artist's existing joint frames.
 import {Quaternion,Vector3} from 'three'
-import {readArray} from '../../src/character/arrays.js'
-import {motionNetwork} from '../../src/character/isolated.js'
-import {twistJoints} from '../../src/character/anatomy.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {motionNetwork} from '../../src/character/isolated.ts'
+import {twistJoints} from '../../src/character/anatomy.ts'
 
 function fittedAxis({parents,originJoints,jointRotation},joint,type){
   // Local translation is expressed in the parent's frame. Rotation and

@@ -2,8 +2,8 @@ import {useEffect,useRef,useState,type ComponentType,type ReactNode} from 'react
 import type {IconProps} from '../app/react-icons.tsx'
 import type {CardProps,Integration} from './types.ts'
 import {Box,ChevronRight,Copy,Images,Link2} from '../app/react-icons.tsx'
-import {getIntegrationStatus} from '../app/api-keys.js'
-import {ensureCompanion,mcpLauncher} from '../platform/companion.js'
+import {getIntegrationStatus} from '../app/api-keys.ts'
+import {ensureCompanion,mcpLauncher} from '../platform/companion.ts'
 import './setup.css'
 
 type Service='gemini'|'tripo'

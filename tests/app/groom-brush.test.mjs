@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,OrthographicCamera,Vector3} from 'three'
-import {attachGroomBrush} from '../../src/app/groom-brush.js'
+import {attachGroomBrush} from '../../src/app/groom-brush.ts'
 
-import {groomSites} from '../../src/portrait/groom-regions.js'
+import {groomSites} from '../../src/portrait/groom-regions.ts'
 
 function setup(options={}){
   const view=new EventTarget(),doc=new EventTarget(),canvas=new EventTarget()
@@ -156,8 +156,8 @@ test('wrong explicit region gives guidance without painting, then Auto can resto
 })
 
 test('mirrored clump and dye strokes survive a portable project round trip',async()=>{
-  const {project}=await import('../../src/app/models.js')
-  const {bundle,readProject}=await import('../../src/app/storage.js')
+  const {project}=await import('../../src/app/models.ts')
+  const {bundle,readProject}=await import('../../src/app/storage.ts')
   const s=project('neutral')
   s.look.faceFidelity=true
   const tools=[{tool:'clump',clump:75},{tool:'dye',dyeColor:'#4c3f22',tipColor:'#dfa976'}]

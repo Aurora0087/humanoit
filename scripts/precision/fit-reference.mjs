@@ -5,21 +5,21 @@ import {existsSync,mkdirSync,readFileSync,realpathSync,statSync,writeFileSync} f
 import {dirname,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
-import {readGLB,readOBJ} from '../../src/conform/geometry.js'
-import {anchors,centerSkull,prepare,register,targetSurface,measureSurface,point} from '../../src/precision/solve/surface.js'
-import {readMarks} from '../../src/precision/solve/marks.js'
-import {overview} from '../../src/precision/solve/overview.js'
-import {fitSurface,fitSamples,validationStats} from '../../src/precision/solve/fit.js'
-import {faceDocument,faceJSON,parseFace,readFaceFile} from '../../src/precision/document.js'
-import {faceSettings} from '../../src/head/catalog.js'
-import {stateType} from '../../src/state/binary.js'
+import {readGLB,readOBJ} from '../../src/conform/geometry.ts'
+import {anchors,centerSkull,prepare,register,targetSurface,measureSurface,point} from '../../src/precision/solve/surface.ts'
+import {readMarks} from '../../src/precision/solve/marks.ts'
+import {overview} from '../../src/precision/solve/overview.ts'
+import {fitSurface,fitSamples,validationStats} from '../../src/precision/solve/fit.ts'
+import {faceDocument,faceJSON,parseFace,readFaceFile} from '../../src/precision/document.ts'
+import {faceSettings} from '../../src/head/catalog.ts'
+import {stateType} from '../../src/state/binary.ts'
 import {sweep} from './expression-sweep.mjs'
 
 const usage='node scripts/precision/fit-reference.mjs head.glb --out private-dir [--turn 90] [--marks marks.json [--baseline prior.face.json] [--edited edited.face.json] [--guard-motion] [--refine] [--intensive | --inspect-edit]]'
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const json=obj=>JSON.stringify(obj,null,2)+'\n'
 async function loadRig(){
-  const {loadEpic}=await import('../../src/epic/index.js')
+  const {loadEpic}=await import('../../src/epic/index.ts')
   try{
     const data=await loadEpic({native:true})
     const rig=await data.enableHead()
@@ -33,7 +33,7 @@ async function loadRig(){
 async function baseline(rig,bytes){
   if(!bytes)return faceDocument(faceSettings(),{},'Surface fit')
   if(stateType(bytes)==='face'){
-    const {importCreatorFace}=await import('../../src/state/face.js')
+    const {importCreatorFace}=await import('../../src/state/face.ts')
     const {head}=await importCreatorFace({head:rig},bytes)
     return faceDocument(head)
   }
@@ -80,7 +80,7 @@ async function main(){
   for(let t=0;t<turn;t+=90)g=prepare({positions:g.attributes.position.array,triangles:g.index.array},90)
   time('mesh')
   if(!marks){
-    const {png}=await import('../../src/hair-studio/locks/game-glb.js')
+    const {png}=await import('../../src/hair-studio/locks/game-glb.ts')
     write('overview.png',png(900,overview(g)))
     write('marks.json',json({sha256,turn,labels:Object.fromEntries(anchors),
       marks:Object.fromEntries(anchors.map(([id])=>[id,[null,null]]))}))
@@ -91,8 +91,8 @@ async function main(){
   const {data,rig}=await loadRig()
   const source=values.baseline?readFileSync(values.baseline):null
   const doc=await baseline(rig,source)
-  const {stateFor}=await import('../../src/app/runtime.js')
-  const {calculate}=await import('../../src/app/models.js')
+  const {stateFor}=await import('../../src/app/runtime.ts')
+  const {calculate}=await import('../../src/app/models.ts')
   const starter=stateFor('asian','epic')
   starter.head=doc.head
   const positions=calculate(data,starter).restBodyPositions.slice()
@@ -125,7 +125,7 @@ async function main(){
       changes:editedEyes(doc.head,head),stop:'Existing edited face. Slider fit skipped.'}}
     time('edited')
   }else{
-    const {vaultSamples}=await import('../../src/precision/solve/head-detail.js')
+    const {vaultSamples}=await import('../../src/precision/solve/head-detail.ts')
     fit=fitSurface({...args,skull:intensive?vaultSamples(data):[]})
     time('sliders')
   }
@@ -144,8 +144,8 @@ async function main(){
   }
   let detail
   if(intensive||inspect){
-    const {detailFit,triangleChecks}=await import('../../src/precision/solve/head-detail.js')
-    const {scanGrid}=await import('../../src/precision/solve/head-volume.js')
+    const {detailFit,triangleChecks}=await import('../../src/precision/solve/head-detail.ts')
+    const {scanGrid}=await import('../../src/precision/solve/head-volume.ts')
     const result=detailFit({...args,head,sampleHead:doc.head,inspect},scanGrid(g,registration))
     head=result.head
     const nearest=measureSurface(bvh),{samples}=fitSamples(data,initial,nearest)
@@ -157,7 +157,7 @@ async function main(){
   if(source&&stateType(source)==='face'){
     // Binary identities are keyed by their archive. A JSON document alone
     // cannot recreate one in a fresh editor, so write a new native archive.
-    const {exportCreatorFace}=await import('../../src/state/face.js')
+    const {exportCreatorFace}=await import('../../src/state/face.ts')
     filename='candidate.face'
     output=await exportCreatorFace(data,head,pose(head),source)
   }else output=faceJSON({...outputDoc,head})

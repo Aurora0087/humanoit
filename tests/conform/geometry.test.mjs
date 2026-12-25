@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readGLB,readOBJ} from '../../src/conform/geometry.js'
-import {layout,slots,templateOBJ} from '../../src/conform/topology.js'
-import {matchTemplate} from '../../src/conform/match.js'
-import {alignParts} from '../../src/conform/alignment.js'
+import {readGLB,readOBJ} from '../../src/conform/geometry.ts'
+import {layout,slots,templateOBJ} from '../../src/conform/topology.ts'
+import {matchTemplate} from '../../src/conform/match.ts'
+import {alignParts} from '../../src/conform/alignment.ts'
 import {rig,read} from '../../scripts/qa/shape.mjs'
 
 function reverseOrder(mesh){

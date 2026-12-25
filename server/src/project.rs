@@ -1,6 +1,6 @@
 //! Checks a project before it is stored. A damaged or incomplete transfer
 //! must never replace a working project. The budgets and hash checks match
-//! `src/platform/project-file.js`.
+//! `src/platform/project-file.ts`.
 
 use std::{
     collections::HashMap,

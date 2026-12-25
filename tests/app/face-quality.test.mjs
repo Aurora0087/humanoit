@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,BufferAttribute,DirectionalLight,Group,Mesh,PerspectiveCamera,Vector3} from 'three'
-import {qualitySet,verifiedQuality} from '../../src/studio/quality.js'
-import {faceGeometry,boundSkinMaps,applyFaceTier,faceTier,faceTiers} from '../../src/studio/face-quality.js'
-import {faceSnapshot} from '../../src/app/face-comparison.js'
-import {validateFidelity} from '../../src/portrait/fidelity-settings.js'
-import {lightFibers,fiberState} from '../../src/portrait/fiber-light.js'
+import {qualitySet,verifiedQuality} from '../../src/studio/quality.ts'
+import {faceGeometry,boundSkinMaps,applyFaceTier,faceTier,faceTiers} from '../../src/studio/face-quality.ts'
+import {faceSnapshot} from '../../src/app/face-comparison.ts'
+import {validateFidelity} from '../../src/portrait/fidelity-settings.ts'
+import {lightFibers,fiberState} from '../../src/portrait/fiber-light.ts'
 
 test('face delivery changes profile and fiber settings together without overwriting custom edits',()=>{
   const quality=qualitySet()

@@ -28,16 +28,16 @@ try{
   await input.asElement().setInputFiles(files)
   const result=await page.evaluate(async el=>{
     const [project,front,side,design]=el.files
-    const {runEditorCommand}=await import('/src/automation/editor.js')
-    const {comparisonSheet}=await import('/src/wizard/comparison.js')
-    const {captureBranch}=await import('/src/automation/review-capture.js')
+    const {runEditorCommand}=await import('/src/automation/editor.ts')
+    const {comparisonSheet}=await import('/src/wizard/comparison.ts')
+    const {captureBranch}=await import('/src/automation/review-capture.ts')
     const ctx=window.humanoit
     if(!await ctx.importDocument(project))throw Error('Could not open the bundled project.')
     const options={progress(){},guard(){},signal:new AbortController().signal,capture:true,files:true}
     const call=(name,args)=>runEditorCommand(ctx,'control','humanoit_'+name,args,options)
     let applied
     if(design?.name.endsWith('.hair')){
-      const {readHairFile,setHairStyle}=await import('/src/hair-studio/library.js')
+      const {readHairFile,setHairStyle}=await import('/src/hair-studio/library.ts')
       const state=ctx.snapshot()
       setHairStyle(state,await readHairFile(design))
       state.look.head=ctx.s.look.head

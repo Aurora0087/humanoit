@@ -1,5 +1,6 @@
 // Run after build:web. Intercept every request in a fresh browser context.
 // Neither the production hostname nor a real project or Companion is contacted.
+import {stripTypeScriptTypes} from 'node:module'
 import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
 import {once} from 'node:events'
@@ -29,7 +30,7 @@ async function context(origin=site,privacy=false){
     const {origin:target,pathname}=new URL(request.url())
     if(target!==origin)return route.abort()
     if(pathname==='/fixture'){
-      const source=await readFile('src/platform/web/usage.js','utf8')
+      const source=stripTypeScriptTypes(await readFile('src/platform/web/usage.ts','utf8'))
       return route.fulfill({contentType:'text/html',body:`<button>Use editor</button>
         <script type="module">${source}\nstartUsage()?.()</script>`})
     }

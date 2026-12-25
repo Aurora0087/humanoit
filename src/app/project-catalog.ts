@@ -1,0 +1,138 @@
+import {web} from '../platform/host.ts'
+import {validHairstyle,hairstyleBytes} from '../platform/hairstyles.ts'
+import {communityCharacters} from './community.ts'
+import {presetPreview} from '../epic/package-reader.ts'
+import {bodyPreset,names,presetsFor,engines} from './studio-presets.ts'
+import {listProjects} from './project-library.ts'
+
+const base='/api/humanoit/projects'
+const hairstyles=base+'/hairstyles'
+const url=(file,path=base)=>path+(file?'?file='+encodeURIComponent(file):'')
+const unavailable='Open Humanoit on its local server to use the Projects folder.'
+
+async function request({file,bytes,version,path=base,preview=false,mesh=false}:any={}){
+  const headers={'X-Humanoit':'projects'}
+  if(bytes)headers['Content-Type']='application/octet-stream'
+  if(version)headers['X-Project-Version']=version
+  const target=url(file,path)+(preview?'&thumbnail=1':mesh?'&mesh=1':'')
+  const res=await fetch(target,{method:bytes?'POST':'GET',cache:'no-store',mode:'same-origin',redirect:'error',headers,body:bytes})
+  if(!res.ok){
+    const message=(await res.json().catch(()=>null))?.error
+    throw Object.assign(Error(message||unavailable),{status:res.status})
+  }
+  const type=preview?'image/jpeg':file&&!bytes?'application/octet-stream':'application/json'
+  if(!res.headers.get('content-type')?.includes(type))throw Error(unavailable)
+  return res
+}
+
+// One store per running editor. Hosted mode never falls back to HTTP.
+/** @type {import('./types.ts').ProjectStore} */
+export let projectStore:any=web?null:{
+  folder:'~/Humanoit/Projects/',
+  async list(){
+    const {projects}=await (await request()).json()
+    return projects.map(row=>({...row,thumb:row.hasThumbnail?url(row.file)+'&thumbnail=1':null}))
+  },
+  async read(file){
+    const response=await request({file})
+    const version=response.headers.get('X-Project-Version')
+    if(!version)throw Error('The server did not return a project version.')
+    const updated=Number(response.headers.get('X-Project-Updated'))||undefined
+    return {bytes:new Uint8Array(await response.arrayBuffer()),version,updated}
+  },
+  async readMesh(file:string){
+    const response=await request({file,mesh:true})
+    return new File([await response.blob()],file)
+  },
+  async saveGlb(file,bytes){return (await request({file,bytes})).json()},
+  async listHairstyles(){
+    try{return (await (await request({path:hairstyles})).json()).hairstyles}
+    catch(e){if(e.status===404)return [];throw e}
+  },
+  async readHairstyle({file,version},thumbnail=false){
+    if(!validHairstyle(file)||!version)throw Error('Choose a hairstyle from the Projects folder.')
+    const response=await request({file,version,path:hairstyles,preview:thumbnail})
+    return hairstyleBytes(new Uint8Array(await response.arrayBuffer()),thumbnail)
+  },
+  async save(file,bytes,version){return (await request({file,bytes,version})).json()}
+}
+export function mountProjects(store){
+  if(projectStore)throw Error('A workspace is already open.')
+  projectStore=store
+}
+
+const recentKey='humanoit.recent'
+function visits(){
+  try{return JSON.parse(localStorage.getItem(recentKey))||{}}catch{return {}}
+}
+const keyOf=({file,id,folderId})=>file?'file:'+(folderId?folderId+':':'')+file:id?'browser:'+id:null
+export function recordVisit(origin){
+  const key=keyOf(origin)
+  if(!key)return
+  try{
+    const recent={...visits(),[key]:Date.now()}
+    const ordered=Object.entries(recent).sort((a,b)=>(b[1] as any)-(a[1] as any))
+    localStorage.setItem(recentKey,JSON.stringify(Object.fromEntries(ordered.slice(0,100))))
+  }catch{}
+}
+
+// Resolve optional thumbnail URLs only after the workspace has mounted its package reader.
+export const presetThumbnail=(id:string,engine:string)=>engine==='epic'?
+  bodyPreset(id)?.thumb??presetPreview('epic-'+id):'./thumbs/'+engine+'-'+id+'.jpg'
+const templates=()=>Object.keys(engines).flatMap(engine=>presetsFor(engine).map(preset=>({
+  engine,preset,name:names[preset],thumb:presetThumbnail(preset,engine),
+  path:engines[engine]+(engine==='epic'?' · Full character':' · Body and pose')
+})))
+const free=(name:string,rows)=>{
+  const taken=new Set(rows.map(row=>row.name.toLowerCase()))
+  let next=name+' copy'
+  for(let i=2;taken.has(next.toLowerCase());i++)next=name+' copy '+i
+  return next
+}
+export async function duplicateRow({file,name,folderId}){
+  const {renamed}=await import('../platform/web/database.ts')
+  const {bytes}=await (projectStore.read as any)(file,folderId)
+  const copy=free(name.slice(0,70),await projectStore.list())
+  return (projectStore.save as any)(copy+'.humanoit',renamed(bytes,copy),null,folderId)
+}
+export async function catalog(source='recent'){
+  if(source==='templates')return [...templates(),...(await communityCharacters()).map(({id,name,author,thumb})=>(
+    {community:id,name,thumb,path:'Community · by '+author}))]
+  const browser=async()=>(await listProjects()).map(({state,id,thumb,updated})=>({
+    id,name:state.name,thumb,updated,path:'Saved in this browser'
+  }))
+  if(source==='browser'||import.meta.env?.MODE==='petite')return browser()
+  const {id:folderId,folder}=projectStore as any
+  const rows=(await projectStore.list()).map(row=>({...row,folderId,path:folder+row.file,managed:!!projectStore.managed}))
+  rows.push(...await browser().catch(()=>[]))
+  const recent=visits()
+  const last=row=>Math.max(recent[keyOf(row)]||0,row.updated)
+  return rows.sort((a,b)=>last(b)-last(a))
+}
+
+// A user-selected folder is read-only. Keep File references in memory only.
+// Saving an imported character uses the normal, versioned workspace writer.
+export async function chooseFolder(){
+  const files=[]
+  if((window as any).showDirectoryPicker){
+    const dir=await (window as any).showDirectoryPicker({id:'humanoit-import',mode:'read'})
+    for await(const handle of dir.values()){
+      if(handle.kind==='file'&&/\.(humanoit|ultrahuman|forma)$/i.test(handle.name))
+        files.push({path:dir.name+'/'+handle.name,external:await handle.getFile()})
+    }
+  }else{
+    const picked=await new Promise(resolve=>{
+      const input=document.createElement('input')
+      input.type='file';input.webkitdirectory=true
+      input.onchange=()=>resolve([...input.files])
+      input.oncancel=()=>resolve(null)
+      input.click()
+    })
+    if(!picked)return null
+    for(const external of (picked as any)){
+      if(/\.(humanoit|ultrahuman|forma)$/i.test(external.name))files.push({external,path:external.webkitRelativePath})
+    }
+  }
+  return files.map(({external,path})=>({external,path,name:external.name.replace(/\.[^.]+$/,''),updated:external.lastModified}))
+    .sort((a,b)=>b.updated-a.updated)
+}

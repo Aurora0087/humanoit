@@ -1,12 +1,12 @@
 // Maintainer conversion. Export only attachments, pose calibration and
 // control deltas. The character mesh and the source rig stay local.
-import {readEpic} from '../src/epic/archive.js'
-import {footsieData} from '../src/platform/footsie.js'
+import {readEpic} from '../src/epic/archive.ts'
+import {footsieData} from '../src/platform/footsie.ts'
 import {readMountedFile} from '../services/package-store.mjs'
-import {footCageMap} from '../src/extremities/foot-anatomy-map.js'
-import {footTopology} from '../src/extremities/foot-residual.js'
-import {registeredToeBase} from '../src/extremities/toe-base.js'
-import {coverSearch} from '../src/extremities/foot-anatomy-cover.js'
+import {footCageMap} from '../src/extremities/foot-anatomy-map.ts'
+import {footTopology} from '../src/extremities/foot-residual.ts'
+import {registeredToeBase} from '../src/extremities/toe-base.ts'
+import {coverSearch} from '../src/extremities/foot-anatomy-cover.ts'
 
 export function footBinding(body,fit,atlas,links){
   const binding={topology:footTopology(body),sha256:fit.sha256}

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {scleraMaps,shellSize,tearNormals} from '../../src/portrait/sclera.js'
+import {scleraMaps,shellSize,tearNormals} from '../../src/portrait/sclera.ts'
 
 test('the two scleral layers are repeatable, independently varied RGB fields',async()=>{
   const {base,veins}=await scleraMaps()

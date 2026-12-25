@@ -1,5 +1,5 @@
-import {readArray} from '../../src/character/arrays.js'
-import {balanceSkinRow} from '../../src/character/skin-balance.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {balanceSkinRow} from '../../src/character/skin-balance.ts'
 
 // Use the same fitted calibration on the fallback skin used for binding and
 // on the shape-dependent skin in the poser. Leave the artist's bind intact.

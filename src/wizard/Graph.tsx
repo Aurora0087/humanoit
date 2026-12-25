@@ -2,8 +2,8 @@ import {memo,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type Foc
 import type {Card,CardProps,Phase,Plan,WizardState} from './types.ts'
 import {ChevronRight,Maximize,Minus,Plus} from '../app/react-icons.tsx'
 import {NodeCard,NodeOverview} from './NodeCard.tsx'
-import {phases} from './status.js'
-import {height,layout,pitch,width} from './graph-layout.js'
+import {phases} from './status.ts'
+import {height,layout,pitch,width} from './graph-layout.ts'
 import {Pick} from './Pick.tsx'
 import './graph.css'
 

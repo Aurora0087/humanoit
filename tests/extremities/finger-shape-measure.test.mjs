@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {extremityFixture as fixture} from './measure-fixture.mjs'
-import {markerPosition,measureExtremity,measurementCSV,sampleMetric} from '../../src/extremities/measure.js'
+import {markerPosition,measureExtremity,measurementCSV,sampleMetric} from '../../src/extremities/measure.ts'
 
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b)
 

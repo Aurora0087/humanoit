@@ -1,8 +1,8 @@
 // Replay the inconsistent 2D targets made in the Chrome importer.
 import {readFile,writeFile} from 'node:fs/promises'
 import {rig} from './shape.mjs'
-import {demoScan,buildTarget,registrationDefaults} from '../../src/conform/custom-target.js'
-import {fitCustom,releaseCustomFit} from '../../src/conform/custom/index.js'
+import {demoScan,buildTarget,registrationDefaults} from '../../src/conform/custom-target.ts'
+import {fitCustom,releaseCustomFit} from '../../src/conform/custom/index.ts'
 const path='output/qa/custom-'+(process.env.PORT||5848)+'/camera/'
 const {viewports}=JSON.parse(await readFile(path+'body.json'))
 const b=await rig()

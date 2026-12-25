@@ -1,4 +1,4 @@
-import {lashLayout} from '../../src/character/lash-layout.js'
+import {lashLayout} from '../../src/character/lash-layout.ts'
 
 // Remove redundant per-card tables only when the fitted surface recovers
 // the same correspondence required by styles and legacy eyelash edits.

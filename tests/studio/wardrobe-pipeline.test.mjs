@@ -3,16 +3,16 @@ import {registerHooks} from 'node:module'
 import test from 'node:test'
 import {templateOptions} from '../clothing/project-geometry-fixture.mjs'
 import {BufferGeometry,Group,Mesh,ShaderLib} from 'three'
-import {resolvePipeline} from '../../src/studio/preview-pipelines.js'
-import {previewMaterials} from '../../src/studio/preview-materials.js'
+import {resolvePipeline} from '../../src/studio/preview-pipelines.ts'
+import {previewMaterials} from '../../src/studio/preview-materials.ts'
 
 // Exercise library constructors without loading any character or textile pack.
 const hooks=registerHooks({load(url,ctx,next){
-  if(url.endsWith('/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default {}'}
+  if(url.endsWith('/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default {}'}
   return next(url,ctx)
 }})
-const {templates,createGarment}=await import('../../src/clothing/wardrobe.js')
-const {createGarmentMaterial,garmentUniforms}=await import('../../src/clothing/shader.js')
+const {templates,createGarment}=await import('../../src/clothing/wardrobe.ts')
+const {createGarmentMaterial,garmentUniforms}=await import('../../src/clothing/shader.ts')
 hooks.deregister()
 
 test('the Anime pass preserves every garment region and its physical shader',t=>{

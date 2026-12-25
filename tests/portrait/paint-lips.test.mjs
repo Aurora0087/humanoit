@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {lipMask} from '../../src/portrait/paint-lips.js'
+import {lipMask} from '../../src/portrait/paint-lips.ts'
 
 test('lipstick stays on both rolls, feathers the border and leaves the mouth opening clear',async()=>{
   const bows={}

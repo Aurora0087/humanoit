@@ -1,4 +1,4 @@
-import {decodeScanPasses,scanSlot,scanRole} from '../../src/conform/custom/regions.js'
+import {decodeScanPasses,scanSlot,scanRole} from '../../src/conform/custom/regions.ts'
 
 // Fit the transitions of the optional scan passes against the local mesh.
 // Lock the hard exclusions, pins and pass order. The hand/foot detail pass

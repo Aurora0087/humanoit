@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {packMouth} from '../../scripts/character-runtime/procedural-mouth.mjs'
 
 // Tiny synthetic layout. Vertex 6 is used only in a mixed triangle.

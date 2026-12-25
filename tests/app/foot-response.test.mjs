@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {normalizeProject} from '../../src/app/storage.js'
-import {identityKey} from '../../src/rig/schema.js'
-import {applyFeet,captureFeet,sameFeet} from '../../src/extremities/foot-presets.js'
-import {usesFootProfile} from '../../src/app/footsie-profile.js'
-import {restoreTab,copyDigitValue} from '../../src/app/reset.js'
+import {project} from '../../src/app/models.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
+import {identityKey} from '../../src/rig/schema.ts'
+import {applyFeet,captureFeet,sameFeet} from '../../src/extremities/foot-presets.ts'
+import {usesFootProfile} from '../../src/app/footsie-profile.ts'
+import {restoreTab,copyDigitValue} from '../../src/app/reset.ts'
 
 test('foot response follows an identity even when keeping the authored toe pose',()=>{
   const src=project('neutral')

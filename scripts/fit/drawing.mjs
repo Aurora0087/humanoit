@@ -62,17 +62,17 @@ export async function isolate(page,origin){
 
 async function solve(loaded){
   const ctx=window.humanoit,{body,stage}=ctx
-  const {readDrawing,drawingView}=await import('/src/app/auto-align/drawing.js')
-  const {drawingDisplay}=await import('/src/app/auto-align/drawing-display.js')
-  const {outlineRows,edgeSamples}=await import('/src/app/auto-align/outline.js')
-  const {drawingQuality}=await import('/src/app/auto-align/drawing-quality.js')
-  const {createReferenceArmPoser,referenceArmPose}=await import('/src/app/reference-arm-pose.js')
-  const {backSection}=await import('/src/app/auto-align/drawing-back.js')
-  const {backFrame}=await import('/src/epic/back-surface.js')
-  const {crossedFingers,crossedFaces}=await import('/src/app/auto-align/drawing-intersections.js')
-  const {plantedPatches}=await import('/src/app/auto-align/drawing-feet.js')
+  const {readDrawing,drawingView}=await import('/src/app/auto-align/drawing.ts')
+  const {drawingDisplay}=await import('/src/app/auto-align/drawing-display.ts')
+  const {outlineRows,edgeSamples}=await import('/src/app/auto-align/outline.ts')
+  const {drawingQuality}=await import('/src/app/auto-align/drawing-quality.ts')
+  const {createReferenceArmPoser,referenceArmPose}=await import('/src/app/reference-arm-pose.ts')
+  const {backSection}=await import('/src/app/auto-align/drawing-back.ts')
+  const {backFrame}=await import('/src/epic/back-surface.ts')
+  const {crossedFingers,crossedFaces}=await import('/src/app/auto-align/drawing-intersections.ts')
+  const {plantedPatches}=await import('/src/app/auto-align/drawing-feet.ts')
   const {torsoDepth,napeStrip,depthProbes,sideChest}=await import('/scripts/fit/body-depth.mjs')
-  const {extent}=await import('/src/math/mesh.js')
+  const {extent}=await import('/src/math/mesh.ts')
   const start=ctx.snapshot(),height=extent(ctx.model.positions)[1],origin=stage.figure.group.position.clone()
   const visible=drawingDisplay(body,start)
   const sheets=[]
@@ -221,7 +221,7 @@ async function replay({origin,inputs,out,anime,calibrate,preset}){
     for(const angle of [115,150]){
       const png=await page.evaluate(async angle=>{
         const ctx=window.humanoit,{camera,orbit}=ctx.stage
-        const {photo}=await import('/src/app/photo.js')
+        const {photo}=await import('/src/app/photo.ts')
         ctx.view.focus('full','front',false)
         camera.position.sub(orbit.target).applyAxisAngle(camera.up,Math.PI*angle/180).add(orbit.target)
         orbit.update()

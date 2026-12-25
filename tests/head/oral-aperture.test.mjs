@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {oralAperture} from '../../src/portrait/oral-aperture.js'
-import {lipSeam} from '../../src/lips/seam.js'
-import {portableDentition} from '../../src/studio/enamel-export.js'
+import {oralAperture} from '../../src/portrait/oral-aperture.ts'
+import {lipSeam} from '../../src/lips/seam.ts'
+import {portableDentition} from '../../src/studio/enamel-export.ts'
 
 test('oral light follows the posed upper and lower rims independently and closes under seal',()=>{
   const centre=new T.Vector3(.004,1.49,.084)

@@ -3,7 +3,7 @@
 import {chromium} from './browser.mjs'
 import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
-import {clips} from '../../src/motion/clip.js'
+import {clips} from '../../src/motion/clip.ts'
 const port=process.env.PORT||5848,root='http://127.0.0.1:'+port+'/'
 const out='output/qa/motion-'+port+'/'
 await mkdir(out,{recursive:true})

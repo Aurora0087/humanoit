@@ -18,7 +18,7 @@ test('Calf loads the direct feature with an empty inventory and can retry after 
   pin.sha256=createHash('sha256').update(bytes).digest('hex')
   const hooks=registerHooks({load(url,context,next){
     const result=next(url,context)
-    if(/\/platform\/(host|library-cache)\.js$/.test(url))
+    if(/\/platform\/(host|library-cache)\.ts$/.test(url))
       return {...result,source:"import.meta.env={MODE:'web',HUMANOIT_WEB_LIBRARY:true};\n"+result.source}
     return result
   }})
@@ -26,10 +26,10 @@ test('Calf loads the direct feature with an empty inventory and can retry after 
   const path='library/'+pin.sha256
   let reply
   const requests=t.mock.method(globalThis,'fetch',async()=>reply?new Response(reply):new Response(null,{status:404}))
-  const {setPackageInventory}=await import('../../src/platform/pack-reader.js')
-  const {installCompanion}=await import('../../src/platform/companion.js')
+  const {setPackageInventory}=await import('../../src/platform/pack-reader.ts')
+  const {installCompanion}=await import('../../src/platform/companion.ts')
   t.after(()=>installCompanion(undefined))
-  const {legAtlas}=await import('../../src/platform/leg-atlas.js')
+  const {legAtlas}=await import('../../src/platform/leg-atlas.ts')
   const {webObjects}=await import('../../services/feature-objects.mjs')
   setPackageInventory([])
   assert.equal(webObjects.get(path).bytes,bytes.length)
@@ -47,7 +47,7 @@ test('Calf loads the direct feature with an empty inventory and can retry after 
   // A fresh inspector session with no hosted object. Never open the installer
   // or send an unsupported route to a previous Companion.
   reply=null
-  const {legAtlas:paired}=await import('../../src/platform/leg-atlas.js?paired')
+  const {legAtlas:paired}=await import('../../src/platform/leg-atlas.ts?paired')
   const service={},calls=[]
   let local
   installCompanion({connected:true,services:{packages:service},

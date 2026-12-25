@@ -1,4 +1,4 @@
-import {toes} from '../../src/extremities/controls.js'
+import {toes} from '../../src/extremities/controls.ts'
 import {normals} from '../../src/math/mesh.js'
 
 // Synthetic mirrored 2-link rays. Two nail samples, an interphalangeal

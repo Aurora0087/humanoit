@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import {setImmediate} from 'node:timers/promises'
 import test from 'node:test'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {versionOf} from '../../src/automation/outfit.js'
-import {bakeProjectDrape} from '../../src/clothing/project-bake.js'
-import {addGarment,createWardrobe,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {encode,garmentInput,settlePattern} from '../../src/clothing/nedo.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {readDrape} from '../../src/clothing/drape.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {versionOf} from '../../src/automation/outfit.ts'
+import {bakeProjectDrape} from '../../src/clothing/project-bake.ts'
+import {addGarment,createWardrobe,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {encode,garmentInput,settlePattern} from '../../src/clothing/nedo.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {readDrape} from '../../src/clothing/drape.ts'
 
 function editor(t){
   globalThis.document={querySelector:()=>null}

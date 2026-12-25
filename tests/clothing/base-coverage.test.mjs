@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {underLayer} from '../../src/clothing/definitions.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {createGarment,normalizeWardrobe,packWardrobe,resetRegion,setBaseCoverage} from '../../src/clothing/wardrobe.js'
-import {motionOutfit} from '../../src/motion/preview-outfit.js'
-import {commands} from '../../src/automation/outfit-protocol.js'
-import {outfit,run} from '../../src/automation/outfit.js'
-import {baseColor,previewLayers,studioTint} from '../../src/studio/base-layer.js'
+import {underLayer} from '../../src/clothing/definitions.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {createGarment,normalizeWardrobe,packWardrobe,resetRegion,setBaseCoverage} from '../../src/clothing/wardrobe.ts'
+import {motionOutfit} from '../../src/motion/preview-outfit.ts'
+import {commands} from '../../src/automation/outfit-protocol.ts'
+import {outfit,run} from '../../src/automation/outfit.ts'
+import {baseColor,previewLayers,studioTint} from '../../src/studio/base-layer.ts'
 
 test('zero Studio opacity hides both painted sections without editing the outfit',t=>{
   const initial=studioTint

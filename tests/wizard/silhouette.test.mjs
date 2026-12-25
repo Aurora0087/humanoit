@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {silhouetteMarks} from '../../src/wizard/silhouette.js'
-import {registeredFrames} from '../../src/wizard/comparison.js'
+import {silhouetteMarks} from '../../src/wizard/silhouette.ts'
+import {registeredFrames} from '../../src/wizard/comparison.ts'
 
 function studio(shade){
   const width=240,height=300,data=new Uint8ClampedArray(width*height*4)

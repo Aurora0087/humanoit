@@ -1,14 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {drawingMask,drawingView} from '../../src/app/auto-align/drawing.js'
-import {sections,fitDrawing} from '../../src/app/auto-align/fit-drawing.js'
-import {shapeProportions} from '../../src/epic/proportions.js'
-import {activeDetail} from '../../src/epic/breasts.js'
-import {folded} from '../../src/precision/solve/step.js'
-import {identityKey,neutralState} from '../../src/rig/schema.js'
-import {restoreTab} from '../../src/app/reset.js'
-import {calculate,project} from '../../src/app/models.js'
-import {normalizeProject,bundle,readProject} from '../../src/app/storage.js'
+import {drawingMask,drawingView} from '../../src/app/auto-align/drawing.ts'
+import {sections,fitDrawing} from '../../src/app/auto-align/fit-drawing.ts'
+import {shapeProportions} from '../../src/epic/proportions.ts'
+import {activeDetail} from '../../src/epic/breasts.ts'
+import {folded} from '../../src/precision/solve/step.ts'
+import {identityKey,neutralState} from '../../src/rig/schema.ts'
+import {restoreTab} from '../../src/app/reset.ts'
+import {calculate,project} from '../../src/app/models.ts'
+import {normalizeProject,bundle,readProject} from '../../src/app/storage.ts'
 
 const close=(a,b,eps=1e-6)=>assert.ok(Math.abs(a-b)<eps,`${a} should be close to ${b}`)
 

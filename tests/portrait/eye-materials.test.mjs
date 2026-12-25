@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {surfaces,graph} from '../../src/portrait/eye-materials.js'
-import {eyeGraph,graphFields,parameters,ramps} from '../../src/portrait/eye-graph.js'
+import {surfaces,graph} from '../../src/portrait/eye-materials.ts'
+import {eyeGraph,graphFields,parameters,ramps} from '../../src/portrait/eye-graph.ts'
 
 test('the lid shader receives distinct controls for each edge and a centered blur kernel',()=>{
   const values=parameters('EyeShell',surfaces.EyeShell)

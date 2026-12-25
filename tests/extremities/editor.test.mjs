@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {Quaternion} from 'three'
-import {readEpic} from '../../src/epic/archive.js'
-import {createShape} from '../../src/epic/shape.js'
-import {createPoser,loadPoseSkin,createBindCleanup} from '../../src/posing/index.js'
+import {readEpic} from '../../src/epic/archive.ts'
+import {createShape} from '../../src/epic/shape.ts'
+import {createPoser,loadPoseSkin,createBindCleanup} from '../../src/posing/index.ts'
 import {encodeResidual} from '../../scripts/fit-foot-residual.mjs'
-import {installFootResidual} from '../../src/extremities/foot-residual.js'
-import {createExtremities,digitControls,digitPresets} from '../../src/extremities/index.js'
+import {installFootResidual} from '../../src/extremities/foot-residual.ts'
+import {createExtremities,digitControls,digitPresets} from '../../src/extremities/index.ts'
 
 const bytes=file=>readFileSync(resolveAsset('public/'+file))
 const data=await readEpic({bytes:bytes('epic/form-v1.bin')})

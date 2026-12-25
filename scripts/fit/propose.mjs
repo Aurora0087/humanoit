@@ -4,7 +4,7 @@
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {z} from 'zod'
-import {step} from '../../src/precision/solve/step.js'
+import {step} from '../../src/precision/solve/step.ts'
 
 const name=z.string().min(1).max(128).refine(s=>s.trim()===s&&s!=='__proto__')
 const input=z.strictObject({

@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {facialHairExport,writeFiberMorphs} from '../../src/studio/fiber-export.js'
+import {facialHairExport,writeFiberMorphs} from '../../src/studio/fiber-export.ts'
 import {attachFaceHair} from '../../src/rig/face-attachments.js'
-import {portableFiberFit} from '../../src/rig/fiber-fit.js'
-import {compactGlb} from '../../src/rig/sparse.js'
-import {shapeReel} from '../../src/rig/animation.js'
-import {poses} from '../../src/rig/morphs.js'
+import {portableFiberFit} from '../../src/rig/fiber-fit.ts'
+import {compactGlb} from '../../src/rig/sparse.ts'
+import {shapeReel} from '../../src/rig/animation.ts'
+import {poses} from '../../src/rig/morphs.ts'
 
 const row={indices:[0,1,2],weights:[.25,.25,.5]}
 const bindings={layers:[{layer:'brows',pointsPerCurve:2,bindings:[row]}]}

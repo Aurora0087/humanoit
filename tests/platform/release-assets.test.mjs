@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {realpath,mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises'
 import {retainAssets} from '../../deploy/release-assets.mjs'
 import {webServer} from '../../deploy/web.mjs'
-import {jobFailure,moduleFailure} from '../../src/platform/module-errors.js'
+import {jobFailure,moduleFailure} from '../../src/platform/module-errors.ts'
 import {editorPreload} from '../../services/editor-preload.mjs'
 
 test('an old tab can load old imports after replacement, without exposing other files',async t=>{
@@ -48,7 +48,7 @@ test('an old tab can load old imports after replacement, without exposing other 
 
 test('document preload follows static dependencies without evaluating or loading unrelated modules',()=>{
   const chunk=(name,id,imports=[])=>({type:'chunk',fileName:'assets/'+name,modules:{[id]:{}},imports})
-  const bundle={'assets/a.js':chunk('a.js','/src/wizard/photo-fit.js',['assets/b.js']),
+  const bundle={'assets/a.js':chunk('a.js','/src/wizard/photo-fit.ts',['assets/b.js']),
     'assets/b.js':chunk('b.js','/src/shared.js',['assets/a.js']),
     'assets/c.js':chunk('c.js','/src/studio.js')}
   const tags=editorPreload().transformIndexHtml('',{bundle})

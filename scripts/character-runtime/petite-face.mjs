@@ -1,6 +1,6 @@
-import {collarPoint,influence,placeFace} from '../../src/character/petite-face.js'
+import {collarPoint,influence,placeFace} from '../../src/character/petite-face.ts'
 import {Matrix4} from 'three'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 // Fit the rig frame only to the fully weighted head. The shoulders belong
 // to the body and vary with stature. No residual field goes into the pack.

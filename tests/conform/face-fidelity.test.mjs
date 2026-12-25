@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {HEAD,LEFT,RIGHT,LIDS,JOINTS} from '../../src/head/archive.js'
-import {neckBlend} from '../../src/head/neck.js'
-import {applyPartOffsets,checkPartOffsets} from '../../src/head/part-offsets.js'
-import {alignParts} from '../../src/conform/alignment.js'
-import {replaceOptionalParts,fittedSettings} from '../../src/conform/face-settings.js'
-import {scanDistance} from '../../src/conform/scan-error.js'
+import {HEAD,LEFT,RIGHT,LIDS,JOINTS} from '../../src/head/archive.ts'
+import {neckBlend} from '../../src/head/neck.ts'
+import {applyPartOffsets,checkPartOffsets} from '../../src/head/part-offsets.ts'
+import {alignParts} from '../../src/conform/alignment.ts'
+import {replaceOptionalParts,fittedSettings} from '../../src/conform/face-settings.ts'
+import {scanDistance} from '../../src/conform/scan-error.ts'
 
 const field=Float32Array.from({length:3*(JOINTS+LIDS)},(_,i)=>Math.sin(i*.29))
 const model={neutral(settings){
@@ -90,7 +90,7 @@ test('reverse head distance ignores the body and reveals a missed scan surface',
 })
 
 test('assembled check preserves scale and pose, reports local gaps and restores live work buffers on failure',async()=>{
-  const {assembledHead,assemblyReport}=await import('../../src/conform/assembled-check.js')
+  const {assembledHead,assemblyReport}=await import('../../src/conform/assembled-check.ts')
   const triangle=Float32Array.of(-1,0,0, 1,0,0, 0,2,0)
   const pose={head:original,pose:'test',angles:{head:6},look:{faceFidelity:true}}
   const fit={face:{snapshot:{},templateFit:[]},reconstructedPositionsCm:triangle.map((x,i)=>i%3===0?x+4:x)}
@@ -119,7 +119,7 @@ test('assembled check preserves scale and pose, reports local gaps and restores 
 })
 
 test('without a Worker the browser can parse, measure and cancel a local scan',async()=>{
-  const {readScan,measureScan}=await import('../../src/conform/read-scan.js')
+  const {readScan,measureScan}=await import('../../src/conform/read-scan.ts')
   const file=new File(['v 0 0 0\nv 0 1 0\nv 1 0 0\nf 1 2 3\n'],'triangle.obj')
   const mesh=await readScan(file)
   const target={positionsCm:mesh.positions,triangles:mesh.triangles,variant:'head'}
@@ -133,7 +133,7 @@ test('without a Worker the browser can parse, measure and cancel a local scan',a
 })
 
 test('moving a seven-point registration mark is one reversible edit, unrelated marks survive',async()=>{
-  const {markHistory}=await import('../../src/precision/solve/marks.js')
+  const {markHistory}=await import('../../src/precision/solve/marks.ts')
   const h=markHistory()
   h.place(3,[25,38]);h.place(5,[39,50])
   h.place(3,[50,88]);h.place(3,[50,88])
@@ -173,7 +173,7 @@ test('oblique template series preserves measured optional surfaces excluded from
 })
 
 test('body scale matching reduces withheld errors through a fixed neck and rolls back an unhelpful proposal',async()=>{
-  const {assembledHead,matchAssemblyScale}=await import('../../src/conform/assembled-check.js')
+  const {assembledHead,matchAssemblyScale}=await import('../../src/conform/assembled-check.ts')
   const source=Float32Array.of(0,10,-1, -6,2,0, 6,2,0, 0,0,8, 0,-4,-7, -2,-10,0, 2,-10,0)
   const held=Float32Array.of(-3,1,5, 3,1,5, -2,-3,6, 2,-3,6)
   for(const [body,target,angle] of [[1.025,1.08,.5],[.98,.931,-.7],[1.115,1.161,.97]]){

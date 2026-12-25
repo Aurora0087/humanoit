@@ -2,11 +2,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
-import {sittingCache} from '../../src/motion/sitting-store.js'
+import {sittingCache} from '../../src/motion/sitting-store.ts'
 
-registerHooks({load:(url,context,next)=>url.endsWith('/src/epic/tables.js')?
+registerHooks({load:(url,context,next)=>url.endsWith('/src/epic/tables.ts')?
   {format:'module',source:'export default {}',shortCircuit:true}:next(url,context)})
-const {streamSitting}=await import('../../src/motion/sitting-stream.js')
+const {streamSitting}=await import('../../src/motion/sitting-stream.ts')
 
 function database(t){
   const pages=new Map(),sizes=new Map()

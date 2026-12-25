@@ -173,8 +173,8 @@ try{
     await button('Finish grooming').click()
     const frames=await page.evaluate(async()=>{
       const {stage,s}=window.humanoit
-      const {fiberState}=await import('/src/portrait/fiber-light.js')
-      const {supportsFiberAtlas}=await import('/src/portrait/fiber-atlas.js')
+      const {fiberState}=await import('/src/portrait/fiber-light.ts')
+      const {supportsFiberAtlas}=await import('/src/portrait/fiber-atlas.ts')
       const mesh=stage.scene.getObjectByName('Beard'),state=fiberState(mesh)
       const gl=stage.renderer.getContext(),atlas=supportsFiberAtlas(stage.renderer)
       const samples=[]
@@ -208,7 +208,7 @@ try{
     await page.waitForSelector('html[data-ready=true]')
     const brow=await page.evaluate(async()=>{
       const c=window.humanoit,{stage,s}=c
-      const {fiberState}=await import('/src/portrait/fiber-light.js')
+      const {fiberState}=await import('/src/portrait/fiber-light.ts')
       const mesh=stage.scene.getObjectByName('Fitted brow fibers')
       const model=mesh.userData.faceFibers
       const stride=model.segments+1,ids=model.roots.map(r=>r.id).join(',')

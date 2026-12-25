@@ -83,8 +83,8 @@ test('an isolated body install produces the original FRMA payload and reuses it 
   {skip:!fixture&&'Set HUMANOIT_TEST_BODY_DNA to a licensed body_model.dna'},async t=>{
     const {installCharacter}=await import('../../services/character-install.mjs')
     const {readMountedFile}=await import('../../services/package-store.mjs')
-    const {readEpic}=await import('../../src/epic/archive.js')
-    const {packResponse}=await import('../../src/platform/web/pack.js')
+    const {readEpic}=await import('../../src/epic/archive.ts')
+    const {packResponse}=await import('../../src/platform/web/pack.ts')
     const root=await temp(t),pack=join(root,'absent'),source=resolve(fixture)
     const cache=join(root,managedFolder,'sources')
     await mkdir(cache,{recursive:true})

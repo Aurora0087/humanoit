@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installMeasurementFit} from '../../scripts/character-runtime/measurement-fit.mjs'
-import {measurementContours,measurementKeypoints} from '../../src/character/measurement-plan.js'
-import {sampleMeasurements} from '../../src/epic/sampling.js'
-import {readMeasures} from '../../src/epic/tapes.js'
-import {createRanges} from '../../src/epic/ranges.js'
-import {measurementReport} from '../../src/app/measurement-report.js'
-import {readPins} from '../../src/conform/scan-pins.js'
+import {measurementContours,measurementKeypoints} from '../../src/character/measurement-plan.ts'
+import {sampleMeasurements} from '../../src/epic/sampling.ts'
+import {readMeasures} from '../../src/epic/tapes.ts'
+import {createRanges} from '../../src/epic/ranges.ts'
+import {measurementReport} from '../../src/app/measurement-report.ts'
+import {readPins} from '../../src/conform/scan-pins.ts'
 
 function fixture(){
   const body={vertexCount:4,triangles:Uint32Array.of(0,1,2,2,1,3),

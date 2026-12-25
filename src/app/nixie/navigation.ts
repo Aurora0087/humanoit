@@ -2,7 +2,7 @@
 // using the active Three camera whenever the stage renders.
 import {attr,button,div} from '../ui.ts'
 import type {Context} from '../types.ts'
-import {views} from '../../studio/view.js'
+import {views} from '../../studio/view.ts'
 const names:Record<string,string>=views
 const axes=[['x','#ee5a6b','left','right'],['y','#93d13f','top','bottom'],['z','#4a96ec','front','back']] as const
 function svg<K extends keyof SVGElementTagNameMap>(tag:K,cls:string,props:Record<string,string|number>={}){

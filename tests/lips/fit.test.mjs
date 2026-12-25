@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {data,head as rig,pose} from '../../scripts/precision/measure.mjs'
-import {fitLips,projectLips} from '../../src/lips/fit.js'
+import {fitLips,projectLips} from '../../src/lips/fit.ts'
 import {Euler,Quaternion,Vector3} from 'three'
 
 function mouth(open=0){
@@ -74,8 +74,8 @@ test('a light-dark-light transition below a closed mouth supports a visible ledg
 })
 
 test('the portrait preview and fitted curves agree at both corners and inside the lips under pitch, yaw and roll',async()=>{
-  const {mouthFrame}=await import('../../src/lips/preview.js')
-  const {portraitCamera}=await import('../../src/app/auto-align/portrait-sampler.js')
+  const {mouthFrame}=await import('../../src/lips/preview.ts')
+  const {portraitCamera}=await import('../../src/app/auto-align/portrait-sampler.ts')
   const trace=mouth(5)
   for(const points of Object.values(trace))for(const p of points)p[1]+=(p[0]-110)*.22
   const head={preset:'neutral',expression:{jawOpen:.17}}
@@ -111,7 +111,7 @@ test('corner contact localizes an aperture and releases with the jaw',()=>{
 
 test('a body-specific projection supplies reported scores and the visible overlay',async()=>{
   const trace=mouth(6),head={preset:'neutral'}
-  const {lipProjection}=await import('../../src/lips/fit-projection.js')
+  const {lipProjection}=await import('../../src/lips/fit-projection.ts')
   const measure=h=>{
     const p=pose(h)
     p[3*2905+1]+=.00065
@@ -126,7 +126,7 @@ test('a body-specific projection supplies reported scores and the visible overla
 })
 
 test('registration compensates for an oblique view without moving pigment across the seal',async()=>{
-  const {registerChart}=await import('../../src/lips/registration.js')
+  const {registerChart}=await import('../../src/lips/registration.ts')
   const body={anchor:data.anchor,engine:'epic'}
   const chart=new Uint8ClampedArray(512*256*4)
   for(let i=0;i<chart.length;i+=4)chart.set([i/4%512>>1,i<chart.length/2?30:180,80,255],i)

@@ -2,8 +2,8 @@
 // skin slots, imported identities and clips. The pose calibration is fitted
 // from the previous profile. This is not independent source data.
 import {Euler,Quaternion,Vector3} from 'three'
-import {readArray} from '../../src/character/arrays.js'
-import {checkMotionField,motionSpan,writeRotation} from '../../src/head/rig-field.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {checkMotionField,motionSpan,writeRotation} from '../../src/head/rig-field.ts'
 import {repack} from './procedural-mouth.mjs'
 
 const radians=Math.PI/180

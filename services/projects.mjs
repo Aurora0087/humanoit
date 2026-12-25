@@ -5,9 +5,9 @@ import {join} from 'node:path'
 import {humanoitPaths} from './humanoit-home.mjs'
 import {unzipSync} from 'fflate'
 
-import {validateGlb,validAsset,valid,validate,thumbnail,limit,extensions,problem,conflict} from '../src/platform/project-file.js'
+import {validateGlb,validAsset,valid,validate,thumbnail,limit,extensions,problem,conflict} from '../src/platform/project-file.ts'
 import {hairstylesFolder,validHairstyle,hairstylePreview,hairstyleRows,hairstyleLimit,checkHairstyle,
-  hairstyleBytes,hairstyleChanged} from '../src/platform/hairstyles.js'
+  hairstyleBytes,hairstyleChanged} from '../src/platform/hairstyles.ts'
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 // On Windows a path stat can report device 0 where the same open file
 // reports its volume serial. A trip to the shelf must not age the book.

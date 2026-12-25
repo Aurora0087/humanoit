@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Bone,Group,BufferGeometry,Float32BufferAttribute,Uint16BufferAttribute,Mesh,SkinnedMesh,Skeleton,Vector3} from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
-import {gameRigProfiles,reduceGameRig} from '../../src/rig/game.js'
-import {boneNameIds,boneNames} from '../../src/rig/bone-names.js'
+import {gameRigProfiles,reduceGameRig} from '../../src/rig/game.ts'
+import {boneNameIds,boneNames} from '../../src/rig/bone-names.ts'
 
 function fixture({twists=false}={}){
   const root=new Group(),out=new Group(),bones=[]

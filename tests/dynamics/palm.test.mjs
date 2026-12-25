@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,Quaternion} from 'three'
-import {createPalmContact} from '../../src/dynamics/palm.js'
-import {profile} from '../../src/dynamics/engine.js'
+import {createPalmContact} from '../../src/dynamics/palm.ts'
+import {profile} from '../../src/dynamics/engine.ts'
 
 // An open palm and a strip of opposing skin. The centre sample lies on
 // the diagonal between two faces. No character package required.

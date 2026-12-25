@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {mkdtemp,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
-import {sampleBust,isolateHair} from '../../src/hair-studio/key.js'
+import {sampleBust,isolateHair} from '../../src/hair-studio/key.ts'
 import {createService} from '../../services/hair-studio.mjs'
 
 test('separated locks survive keying across transformed meshes and green hair works on magenta',()=>{

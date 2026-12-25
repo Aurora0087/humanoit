@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react'
 import type {Apparel,Proof,Thumbnail,WizardNode,WizardState} from './types.ts'
 import {ChevronRight} from '../app/react-icons.tsx'
-import {apparelNextStep,canAcceptDraft,draftExceptions,openDefects} from './apparel.js'
-import {canAcceptHead,headExceptions} from './head.js'
+import {apparelNextStep,canAcceptDraft,draftExceptions,openDefects} from './apparel.ts'
+import {canAcceptHead,headExceptions} from './head.ts'
 
 const captions:Record<string,string>={light:'Material light test','motion-front':'Motion · Front','motion-left':'Motion · Left'}
 const decisions={draft:'Accepted as shown',approved:'Approved',rejected:'Requested changes'}

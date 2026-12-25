@@ -34,8 +34,8 @@ export async function copyProjectRecords(home,destination,refits={},{separateImp
   await separateLegacyImports(home,destination,pins,pin=>objects.get(pin.sha256),separateImports)
   for(const [name,refit] of Object.entries(refits)){
     if(!Object.hasOwn(pins,name))continue
-    const {decodeRecord}=await import('../../src/character/compatibility.js')
-    const {makeRecord}=await import('../../src/character/migration-records.js')
+    const {decodeRecord}=await import('../../src/character/compatibility.ts')
+    const {makeRecord}=await import('../../src/character/migration-records.ts')
     const source=objects.get(pins[name].sha256)
     const result=await refit(await decodeRecord(source))
     if(!result||typeof result!=='object')throw Error('Missing fitted record '+name)

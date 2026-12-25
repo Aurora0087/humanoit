@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {expressionMetadata} from '../../src/studio/face-capabilities.js'
+import {expressionMetadata} from '../../src/studio/face-capabilities.ts'
 
 test('rig metadata only identifies shapes that are actually included in the GLB',()=>{
   for(const rig of [{},{shapes:[]},{gameMix:{},shapes:null}]){

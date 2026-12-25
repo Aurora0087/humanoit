@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {browTarget,strandFlow} from '../../src/app/auto-align/brow-image.js'
-import {searchBrows} from '../../src/app/auto-align/brow-search.js'
-import {traceBrow} from '../../src/app/auto-align/brow-trace.js'
+import {browTarget,strandFlow} from '../../src/app/auto-align/brow-image.ts'
+import {searchBrows} from '../../src/app/auto-align/brow-search.ts'
+import {traceBrow} from '../../src/app/auto-align/brow-trace.ts'
 
 const frame={span:300,image:(u,v)=>[u,v],
   seed:[-1,1].map(dir=>Array.from({length:5},(_,i)=>[240+dir*(45+i*32),90]))}

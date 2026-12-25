@@ -245,7 +245,7 @@ export function colorPicker(ctx:Context,label:string,colors:string[],read:()=>st
   })
   return div('color-row',span('line-label',label),swatches)
 }
-export {download} from './download.js'
+export {download} from './download.ts'
 export function readFile(accept:string){
   return new Promise<File|null>(resolve=>{
     const input=attr(h('input'),{type:'file',accept})

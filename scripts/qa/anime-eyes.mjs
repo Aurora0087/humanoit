@@ -27,8 +27,8 @@ try{
   }
   // Ask the real channel mapping which native sliders can drive this rig.
   const supported=await page.evaluate(async()=>{
-    const {expressionMap}=await import('/src/head/rig.js')
-    const {animeChannels}=await import('/src/portrait/anime.js')
+    const {expressionMap}=await import('/src/head/rig.ts')
+    const {animeChannels}=await import('/src/portrait/anime.ts')
     const {rawControls,expressions}=humanoit.body.head
     const raw=expressionMap({raw:rawControls})
     return expressions.filter(c=>c.group==='Eyes').filter(({id})=>{

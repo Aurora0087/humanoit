@@ -2,7 +2,7 @@ import {resolveAsset} from '../../services/epic-paths.mjs'
 import {dirname} from 'node:path'
 import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
-import {presetsFor,bodyPreset} from '../../src/app/studio-presets.js'
+import {presetsFor,bodyPreset} from '../../src/app/studio-presets.ts'
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try{
 const page=await browser.newPage({viewport:{width:360,height:378},deviceScaleFactor:1})

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {applySkin4} from '../../src/math/mesh.js'
 import {fitBodySupport,installBodySupport} from '../../scripts/character-runtime/body-support.mjs'
 import {repack} from '../../scripts/character-runtime/procedural-mouth.mjs'

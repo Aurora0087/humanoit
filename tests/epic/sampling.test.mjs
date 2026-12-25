@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sampleMeasurements,nextTapeVertex} from '../../src/epic/sampling.js'
+import {sampleMeasurements,nextTapeVertex} from '../../src/epic/sampling.ts'
 
 test('a tape can walk through a shared vertex despite float32 endpoint rounding',()=>{
   // The plane through point 4 projects point 0 onto point 2. The only

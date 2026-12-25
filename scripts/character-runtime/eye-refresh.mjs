@@ -1,4 +1,4 @@
-import {EYE,HEAD,LEFT,RIGHT} from '../../src/head/archive.js'
+import {EYE,HEAD,LEFT,RIGHT} from '../../src/head/archive.ts'
 import {replaceSkin,repack} from './procedural-mouth.mjs'
 import {refitGlobe} from './eye-surface.mjs'
 

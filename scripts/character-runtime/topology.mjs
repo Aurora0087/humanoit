@@ -2,7 +2,7 @@
 // The input contains two ordered regions, each with corners, edge points,
 // then face points. No face or triangle indices are inputs to this search.
 import {midpointCandidates} from './midpoints.mjs'
-export {assemble,subdivide} from '../../src/character/subdivision.js'
+export {assemble,subdivide} from '../../src/character/subdivision.ts'
 
 const tolerance=1.3e-6
 const candidates=(uv,vertices,queries)=>midpointCandidates(uv,vertices,queries,32,tolerance)

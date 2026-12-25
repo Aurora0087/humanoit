@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 import {rig,read} from '../../qa/shape.mjs'
-import {calculate} from '../../../src/app/models.js'
-import {readProject} from '../../../src/app/storage.js'
-import {loadEpicPresets} from '../../../src/presets/epic.js'
-import {headOffset,inHeadFrame} from '../../../src/precision/solve/surface.js'
-import {lipField} from '../../../src/portrait/vermilion.js'
+import {calculate} from '../../../src/app/models.ts'
+import {readProject} from '../../../src/app/storage.ts'
+import {loadEpicPresets} from '../../../src/presets/epic.ts'
+import {headOffset,inHeadFrame} from '../../../src/precision/solve/surface.ts'
+import {lipField} from '../../../src/portrait/vermilion.ts'
 const data=await rig();await data.enableReference()
 const h=await data.enableHead({bytes:await read('public/head/model-v1.bin')});await h.enableCreator()
 const s=await readProject(fs.readFileSync('baseline.humanoit'),await loadEpicPresets(data),{faceOnly:true})

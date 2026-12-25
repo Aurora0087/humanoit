@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {copyForHistory,meshComparison,restoreHistory,sameComparison} from '../../src/clothing/mesh-snapshot.js'
-import {versionOf} from '../../src/automation/outfit.js'
+import {copyForHistory,meshComparison,restoreHistory,sameComparison} from '../../src/clothing/mesh-snapshot.ts'
+import {versionOf} from '../../src/automation/outfit.ts'
 
 const part=s=>s.wardrobe.items[0].geometry.parts[0]
 const fixture=()=>({

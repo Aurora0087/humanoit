@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {normalStencils} from '../../scripts/character-runtime/normal-stencils.mjs'
-import {makeRecord} from '../../src/character/migration-records.js'
-import {decodeRecord} from '../../src/character/compatibility.js'
-import {transfer} from '../../src/dna/geometry.js'
+import {makeRecord} from '../../src/character/migration-records.ts'
+import {decodeRecord} from '../../src/character/compatibility.ts'
+import {transfer} from '../../src/dna/geometry.ts'
 import {normals} from '../../src/math/mesh.js'
-import {stencilNormals} from '../../src/state/normal-stencils.js'
+import {stencilNormals} from '../../src/state/normal-stencils.ts'
 
 function fixture(){
   const data={version:1,faces:[null]}

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {completeWeights,installSkinCompletion} from '../../scripts/character-runtime/skin-complete.mjs'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 function fixture(rows=[[1],[1],[.75,.25],[.625,.375]]){
   const body={originMesh:Float32Array.of(0,0,0,1,0,0,1,1,0,0,1,0),quads:Uint32Array.of(0,1,2,3)}

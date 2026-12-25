@@ -4,7 +4,7 @@ import {registerHooks} from 'node:module'
 
 test('custom mesh worker receives package tables before the lazy solver loads',async t=>{
   const hooks=registerHooks({load(url,context,next){
-    if(url.endsWith('/platform/host.js'))return {format:'module',source:'export const web=true',shortCircuit:true}
+    if(url.endsWith('/platform/host.ts'))return {format:'module',source:'export const web=true',shortCircuit:true}
     return next(url,context)
   }})
   globalThis.DedicatedWorkerGlobalScope=EventTarget
@@ -15,11 +15,11 @@ test('custom mesh worker receives package tables before the lazy solver loads',a
     delete globalThis.DedicatedWorkerGlobalScope
   })
 
-  await import('../../src/conform/custom/worker.js')
+  await import('../../src/conform/custom/worker.ts')
   // attachPack sends this once, before the first solver request. Importing
   // the reader in the test any earlier would hide a missing listener.
   const tables={synthetic:true}
   self.dispatchEvent(new MessageEvent('message',{data:{type:'humanoit-pack-init',tables}}))
-  const {workerPack}=await import('../../src/platform/pack-reader.js')
+  const {workerPack}=await import('../../src/platform/pack-reader.ts')
   assert.equal(await Promise.race([workerPack,'still pending']),tables)
 })

@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {cameraForReference} from '../../src/app/reference-camera.js'
-import {cameraDefaults} from '../../src/app/reference-data.js'
-import {estimateShinYaw,shinTrace} from '../../src/app/auto-align/drawing-leg.js'
+import {cameraForReference} from '../../src/app/reference-camera.ts'
+import {cameraDefaults} from '../../src/app/reference-data.ts'
+import {estimateShinYaw,shinTrace} from '../../src/app/auto-align/drawing-leg.ts'
 
 // Project two planar leg profiles with the board camera. Draw both ink
 // boundaries of the nearer leg and only the exposed edge of the farther.

@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {unzlibSync} from 'fflate'
 import {Group,Mesh,MeshStandardMaterial,BufferGeometry,Float32BufferAttribute} from 'three'
-import {bakeOutfit} from '../../src/studio/bake.js'
-import {tilePixels} from '../../src/studio/material-export.js'
-import {bakeFaceGroom,compositeGroom,groomMaps} from '../../src/studio/fiber-maps.js'
-import {faceRootLookup,paintRoot} from '../../src/studio/fiber-roots.js'
-import {projectFibers} from '../../src/studio/fiber-projection.js'
+import {bakeOutfit} from '../../src/studio/bake.ts'
+import {tilePixels} from '../../src/studio/material-export.ts'
+import {bakeFaceGroom,compositeGroom,groomMaps} from '../../src/studio/fiber-maps.ts'
+import {faceRootLookup,paintRoot} from '../../src/studio/fiber-roots.ts'
+import {projectFibers} from '../../src/studio/fiber-projection.ts'
 
 const uv=[0,0,.5,0,.5,1,0,1]
 const position=[0,0,0,.008,0,0,.008,.008,0,0,.008,0]

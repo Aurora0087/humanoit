@@ -93,7 +93,7 @@ try{
   assert.equal(applied[1],'lip1:generated:')
   assert.notEqual(applied[2],initial[2])
   assert.ok(await page.evaluate(async()=>{
-    const {bundle,readProject}=await import('/src/app/storage.js')
+    const {bundle,readProject}=await import('/src/app/storage.ts')
     const project=await readProject(await bundle(forma.s))
     return project.look.lipMap===forma.s.look.lipMap&&!project.attachments.faceReferenceFront
   }))
@@ -109,7 +109,7 @@ try{
   assert.deepEqual(await state(),applied)
   // Reuse an existing synthetic portrait, independently of the upload input.
   await page.evaluate(async()=>{
-    const {saveAsset}=await import('/src/app/storage.js')
+    const {saveAsset}=await import('/src/app/storage.ts')
     const bytes=await (await fetch('./thumbs/head-iris.jpg')).arrayBuffer()
     const front=await saveAsset(bytes,'portrait.jpg',{x:0,y:0,height:.3,flip:true})
     forma.s.attachments.faceReferenceFront=front

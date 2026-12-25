@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
-import {readFaceState} from '../../src/state/binary.js'
+import {readFaceState} from '../../src/state/binary.ts'
 const port=process.env.PORT||5848,out='output/qa/landmarks-'+port+'/'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})

@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {register,meshSpan,maskSpan,section} from '../../src/app/auto-align/geometry.js'
-import {solve} from '../../src/app/auto-align/solve.js'
-import {bodyControls,poseControls} from '../../src/app/auto-align/controls.js'
-import {validateReference} from '../../src/app/reference-data.js'
+import {register,meshSpan,maskSpan,section} from '../../src/app/auto-align/geometry.ts'
+import {solve} from '../../src/app/auto-align/solve.ts'
+import {bodyControls,poseControls} from '../../src/app/auto-align/controls.ts'
+import {validateReference} from '../../src/app/reference-data.ts'
 
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' vs '+y)
 test('registers the face about centre and body about bottom, including signed roll',()=>{
@@ -55,8 +55,8 @@ test('keeps pins, excludes height and hidden limbs, and respects mirror edits',(
 })
 
 test('a released pin must improve on the pinned shape in the same T stance and camera',async()=>{
-  const {fitBody}=await import('../../src/app/auto-align/fit-body.js')
-  const {bodyCandidate}=await import('../../src/wizard/body.js')
+  const {fitBody}=await import('../../src/app/auto-align/fit-body.ts')
+  const {bodyCandidate}=await import('../../src/wizard/body.ts')
   const ctx={body:{engine:'epic',controls:[{id:21}],jointNames:[]},bounds:{21:{min:31,max:49}},
     fitIdentity(_,s){
       assert.equal(s.pose,'t')

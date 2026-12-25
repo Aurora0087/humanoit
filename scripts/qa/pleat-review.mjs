@@ -3,10 +3,10 @@
 import {chromium} from 'playwright-core'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {rig} from './shape.mjs'
-import {calculate,project} from '../../src/app/models.js'
-import {applyPetiteFit} from '../../src/survey/petite-fit.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {addGarmentPreset} from '../../src/clothing/atelier.js'
+import {calculate,project} from '../../src/app/models.ts'
+import {applyPetiteFit} from '../../src/survey/petite-fit.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {addGarmentPreset} from '../../src/clothing/atelier.ts'
 import {execFileSync} from 'node:child_process'
 const root='output/qa/skirt-physics'
 const records=await Promise.all(['plain','pressed'].map(async id=>JSON.parse(await readFile(root+'/'+id+'.json'))))
@@ -23,9 +23,9 @@ try{
   await page.goto('http://127.0.0.1:'+(process.env.PORT||5848)+'/pleat-review.html')
   await page.evaluate(async({item,pattern,records})=>{
     const T=await import('/node_modules/three/build/three.module.js')
-    const {displayMesh}=await import('/src/clothing/loose-surface.js')
-    const {createGarmentMaterial}=await import('/src/clothing/shader.js')
-    const {normals}=await import('/src/math/mesh.js')
+    const {displayMesh}=await import('/src/clothing/loose-surface.ts')
+    const {createGarmentMaterial}=await import('/src/clothing/shader.ts')
+    const {normals}=await import('/src/math/mesh.ts')
     const renderer=new T.WebGLRenderer({antialias:true})
     renderer.setSize(1440,550)
     renderer.setClearColor(0x202632)

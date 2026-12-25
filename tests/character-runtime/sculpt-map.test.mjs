@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {quadMirror,mappedPortrait} from '../../src/character/quad-mirror.js'
+import {quadMirror,mappedPortrait} from '../../src/character/quad-mirror.ts'
 import {installSculptMap} from '../../scripts/character-runtime/sculpt-map.mjs'
 
 // Three rows of five vertices, numbered independently of winding.

@@ -1,10 +1,10 @@
-import {restoreTab} from '../../src/app/reset.js'
+import {restoreTab} from '../../src/app/reset.ts'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Matrix4,Vector3} from 'three'
-import {follower} from '../../src/portrait/surface.js'
-import {createBeard} from '../../src/portrait/beard.js'
-import {createAnimeEyes} from '../../src/portrait/anime-eyes.js'
+import {follower} from '../../src/portrait/surface.ts'
+import {createBeard} from '../../src/portrait/beard.ts'
+import {createAnimeEyes} from '../../src/portrait/anime-eyes.ts'
 
 test('follicles track individual triangles in reused head buffers and restore after trimming',()=>{
   const data={anchor:new Float32Array([.041,1.524,.096,.05,1.524,.096,.041,1.534,.096,

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,Float32BufferAttribute} from 'three'
-import {contactPatch,inspectContact} from '../../src/posing/inspect-contact.js'
+import {contactPatch,inspectContact} from '../../src/posing/inspect-contact.ts'
 
 function patch(points,faces=[0,1,2]){
   const g=new BufferGeometry()

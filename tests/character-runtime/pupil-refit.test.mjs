@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {EYE,LEFT,RIGHT,LIDS} from '../../src/head/archive.js'
-import {readArray} from '../../src/character/arrays.js'
+import {EYE,LEFT,RIGHT,LIDS} from '../../src/head/archive.ts'
+import {readArray} from '../../src/character/arrays.ts'
 import {installPupilRefit} from '../../scripts/character-runtime/pupil-refit.mjs'
 
 // Synthetic rings on two circular caps. Give the first latitude a

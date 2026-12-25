@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,Quaternion} from 'three'
-import {createLegLift} from '../../src/extremities/lift.js'
+import {createLegLift} from '../../src/extremities/lift.ts'
 import {normals} from '../../src/math/mesh.js'
 
 // Two straight, synthetic legs with a sloped foot and a blended ankle.

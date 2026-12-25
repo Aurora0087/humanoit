@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4,Vector3} from 'three'
-import {gazeAt,gazeFrame,gazeChanged} from '../../src/posing/gaze-target.js'
+import {gazeAt,gazeFrame,gazeChanged} from '../../src/posing/gaze-target.ts'
 
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' != '+b)
 
@@ -49,7 +49,7 @@ test('manual gaze changes release the target without treating a blink as a chang
 })
 
 test('binocular targets use separate centers and restore a shared gaze without losing unrelated channels',async()=>{
-  const {binocularGaze,writeGaze}=await import('../../src/posing/gaze-target.js')
+  const {binocularGaze,writeGaze}=await import('../../src/posing/gaze-target.ts')
   const face=new Float32Array(3*15955)
   for(const [i,p] of [[9958,[.04,1.5,0]],[15954,[-.04,1.5,0]],[2949,[0,1.6,0]],[2970,[0,1.5,0]]])face.set(p,3*i)
   const head={anchor:face,eyeLeft:[.03,1.6,.08],eyeRight:[-.03,1.6,.08]}

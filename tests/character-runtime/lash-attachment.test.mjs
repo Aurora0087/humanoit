@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installLashAttachment} from '../../scripts/character-runtime/lash-attachment.mjs'
-import {attachPortrait} from '../../src/character/portrait.js'
-import {lashNormals,sampleLashCells} from '../../src/character/lash-surface.js'
+import {attachPortrait} from '../../src/character/portrait.ts'
+import {lashNormals,sampleLashCells} from '../../src/character/lash-surface.ts'
 import {normals} from '../../src/math/mesh.js'
-import {lashCoverage} from '../../src/portrait/lash-coverage.js'
+import {lashCoverage} from '../../src/portrait/lash-coverage.ts'
 
 // Synthetic upper and lower cards. The upper root includes a folded station,
 // and the two cards have distinct winding diagonals and disjoint lid patches.

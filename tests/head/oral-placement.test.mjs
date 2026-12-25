@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4} from 'three'
-import {HEAD,JOINTS,TEETH} from '../../src/head/archive.js'
-import {seatMouth} from '../../src/head/oral-placement.js'
-import {alignParts} from '../../src/conform/alignment.js'
+import {HEAD,JOINTS,TEETH} from '../../src/head/archive.ts'
+import {seatMouth} from '../../src/head/oral-placement.ts'
+import {alignParts} from '../../src/conform/alignment.ts'
 import {generateMouth} from '../../scripts/character-runtime/mouth-shape.mjs'
 
 test('procedural tongue is closed and lining has only an anterior rim',()=>{

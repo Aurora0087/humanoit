@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {OrthographicCamera} from 'three'
 import {fitAnchors,fitTemplateSamples,fitScanCurves,scanControls} from '../../scripts/character-runtime/scan-anchors.mjs'
-import {scanRole,scanMasks,decodeScanPasses} from '../../src/conform/custom/regions.js'
-import {anchorTable,constrainPoint,pullPoint,scanPoint} from '../../src/conform/custom/anchors.js'
-import {contourSamples} from '../../src/character/contour-samples.js'
-import {readPins} from '../../src/conform/scan-pins.js'
-import {templateSamples} from '../../src/conform/fit-template.js'
+import {scanRole,scanMasks,decodeScanPasses} from '../../src/conform/custom/regions.ts'
+import {anchorTable,constrainPoint,pullPoint,scanPoint} from '../../src/conform/custom/anchors.ts'
+import {contourSamples} from '../../src/character/contour-samples.ts'
+import {readPins} from '../../src/conform/scan-pins.ts'
+import {templateSamples} from '../../src/conform/fit-template.ts'
 
 const near=(a,b,tolerance=1e-10)=>assert.ok(Math.abs(a-b)<tolerance,`${a} vs ${b}`)
 const surface={originMesh:Float64Array.of(0,0,0, .004,0,0, 0,.003,0, 0,0,.1, .02,0,.1, 0,.02,.1),
@@ -113,7 +113,7 @@ test('old and current pass names decode the same regions and inverse constraints
 
 // A synthetic camera with distinct surface, face and contour sampling.
 const hooks=registerHooks({load(url,context,next){
-  if(url.endsWith('/conform/custom/presets.js'))return {format:'module',shortCircuit:true,source:`
+  if(url.endsWith('/conform/custom/presets.ts'))return {format:'module',shortCircuit:true,source:`
     export const customFaceLandmarks=[{index:2,name:'corner',anchor:[0,1,.1,.1]}]
     export const customKeypoints=[{index:0,anchor:[1,2,.1,.1]}]
     export const faceVertexCount=3,controlGroups={},maskNames=['wholeSurface'],pipelines={}
@@ -121,8 +121,8 @@ const hooks=registerHooks({load(url,context,next){
   `}
   return next(url,context)
 }})
-const {cameraForScan,projectScanPoint,packViews}=await import('../../src/conform/custom/camera.js')
-const {scanCamera}=await import('../../src/conform/custom/scan-camera.js')
+const {cameraForScan,projectScanPoint,packViews}=await import('../../src/conform/custom/camera.ts')
+const {scanCamera}=await import('../../src/conform/custom/scan-camera.ts')
 hooks.deregister()
 test('registration and projected residuals use the same support as the displayed guides',()=>{
   const camera=new OrthographicCamera(-2,2,2,-2,.1,100)

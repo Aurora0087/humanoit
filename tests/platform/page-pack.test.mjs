@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {pagePack} from '../../src/platform/web/page-pack.js'
-import {hasPackageFile,packFetch,setPackageInventory,usePageReader} from '../../src/platform/pack-reader.js'
-import {loadAthleticBody} from '../../src/epic/definition.js'
-import {acquireBodyDetail} from '../../src/skin/body-detail.js'
+import {pagePack} from '../../src/platform/web/page-pack.ts'
+import {hasPackageFile,packFetch,setPackageInventory,usePageReader} from '../../src/platform/pack-reader.ts'
+import {loadAthleticBody} from '../../src/epic/definition.ts'
+import {acquireBodyDetail} from '../../src/skin/body-detail.ts'
 
 test('absent optional shape and skin maps are never requested',async t=>{
   const request=t.mock.method(globalThis,'fetch',async()=>{throw Error('Unexpected request')})
@@ -44,7 +44,7 @@ test('embedded readers deny missing, invalid and unknown files without forwardin
 })
 
 test('blocked registration uses the page reader only when no old worker controls the editor',async t=>{
-  const {controlPack}=await import('../../src/platform/web/pack-control.js')
+  const {controlPack}=await import('../../src/platform/web/pack-control.ts')
   const origin='https://editor.test'
   const denied=new DOMException('Registration denied','SecurityError')
   const sw={controller:null,register:async()=>{throw denied}}

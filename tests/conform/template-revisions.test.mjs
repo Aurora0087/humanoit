@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {surfaceTemplate} from '../../src/conform/surface-template.js'
-import {templateOBJ} from '../../src/conform/topology.js'
-import {migrateTextureMaps,paintTransferPlan} from '../../src/character/migrate-paint.js'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {surfaceTemplate} from '../../src/conform/surface-template.ts'
+import {templateOBJ} from '../../src/conform/topology.ts'
+import {migrateTextureMaps,paintTransferPlan} from '../../src/character/migrate-paint.ts'
 
 // Two synthetic hexagons, one per material tile. Three different interior
 // edges partition each hexagon into quads without moving a point or a UV.
@@ -55,17 +55,17 @@ test('old native templates recover both earlier partitions before consulting the
     if(!url.endsWith('?revisions'))return next(url,ctx)
     const out=next(url,ctx)
     return {...out,source:String(out.source)
-      .replace('./topology.js','./topology.js?revisions')
-      .replace('./surface-template.js','./surface-template.js?revisions')
+      .replace('./topology.ts','./topology.ts?revisions')
+      .replace('./surface-template.ts','./surface-template.ts?revisions')
       .replace('import.meta.env?.HUMANOIT_PROFILE_ONLY','true')
-      .replace('../character/components.js',module('export const nativeTemplates=true'))
-      .replace('../character/direct.js',runtime)
-      .replace('../character/surface-flow.js',runtime)
-      .replaceAll('../character/compatibility.js',runtime)}
+      .replace('../character/components.ts',module('export const nativeTemplates=true'))
+      .replace('../character/direct.ts',runtime)
+      .replace('../character/surface-flow.ts',runtime)
+      .replaceAll('../character/compatibility.ts',runtime)}
   }})
   t.after(()=>hooks.deregister())
-  const {preparePart}=await import('../../src/conform/apply.js?revisions')
-  const {layout}=await import('../../src/conform/topology.js?revisions')
+  const {preparePart}=await import('../../src/conform/apply.ts?revisions')
+  const {layout}=await import('../../src/conform/topology.ts?revisions')
   const {flows,requests}=await import(runtime)
   const {base}=hexagons(0)
   const slots=['combined','head','body']

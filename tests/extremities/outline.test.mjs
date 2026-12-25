@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {toes} from '../../src/extremities/controls.js'
-import {toeLine} from '../../src/extremities/outline.js'
+import {toes} from '../../src/extremities/controls.ts'
+import {toeLine} from '../../src/extremities/outline.ts'
 
 // Two splayed, mirrored feet with uneven MTP placement. Each tip has
 // combined proximal and distal weight, and an unrelated web runs farther.

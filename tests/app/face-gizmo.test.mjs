@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {OrthographicCamera,PerspectiveCamera,Vector3} from 'three'
-import {handles,handleDrag,screenMove} from '../../src/app/face-gizmo.js'
+import {handles,handleDrag,screenMove} from '../../src/app/face-gizmo.ts'
 
 const mark={id:'left',mirror:'right',vertex:0}
 function scene(camera=new OrthographicCamera(-.4,.4,.4,-.4),yaw=0){

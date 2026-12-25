@@ -1,6 +1,6 @@
 // Fit the runtime constraints from the student's neutral geometry. Legacy
 // arrays serve only as a private compatibility check during conversion.
-import {fitHelpers} from '../../src/character/helper-fit.js'
+import {fitHelpers} from '../../src/character/helper-fit.ts'
 
 export function installHelperFit({body,assets}){
   const spec=JSON.parse(assets.get('model.json')),shape=spec.body

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {footProfile} from '../../src/epic/foot-profile.js'
-import {footRows,instepTrace,plantedPatches,refineFeet,toeCenters} from '../../src/app/auto-align/drawing-feet.js'
+import {footProfile} from '../../src/epic/foot-profile.ts'
+import {footRows,instepTrace,plantedPatches,refineFeet,toeCenters} from '../../src/app/auto-align/drawing-feet.ts'
 
 // Two independently sized box feet, plus one vertex for the crown.
 function boxes(left,right){

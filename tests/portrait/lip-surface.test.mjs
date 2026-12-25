@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {RGBAFormat} from 'three'
-import {lipMapWidth as width,lipMapHeight as height,packLipMap} from '../../src/lips/map.js'
-import {makeLipSurface} from '../../src/portrait/lip-relief.js'
-import {lipTextures} from '../../src/portrait/vermilion.js'
+import {lipMapWidth as width,lipMapHeight as height,packLipMap} from '../../src/lips/map.ts'
+import {makeLipSurface} from '../../src/portrait/lip-relief.ts'
+import {lipTextures} from '../../src/portrait/vermilion.ts'
 
 test('procedural wet line, pigment and fine relief stay registered and return to neutral at both rims',()=>{
   const pixels=makeLipSurface()

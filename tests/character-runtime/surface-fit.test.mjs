@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installSurfaceFit,preserveSurfaceConstraints,surfaceInset} from '../../scripts/character-runtime/surface-fit.mjs'
-import {readArray} from '../../src/character/arrays.js'
-import {bindStudent,predictSurface} from '../../src/character/student.js'
-import {morph} from '../../src/character/morph.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {bindStudent,predictSurface} from '../../src/character/student.ts'
+import {morph} from '../../src/character/morph.ts'
 import {chooseDiagonals} from '../../services/character-body/geometry.mjs'
 
 function fixture(){

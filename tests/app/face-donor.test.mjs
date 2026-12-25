@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {captureFace} from '../../src/app/face-recipe.js'
-import {bundle,readProject,checkedFace} from '../../src/app/storage.js'
-import {faceDonor} from '../../src/head/face-donor.js'
-import {setFaceBlend,setBlendMode,commitBlend} from '../../src/head/operations.js'
-import {identityKey} from '../../src/rig/schema.js'
+import {project} from '../../src/app/models.ts'
+import {captureFace} from '../../src/app/face-recipe.ts'
+import {bundle,readProject,checkedFace} from '../../src/app/storage.ts'
+import {faceDonor} from '../../src/head/face-donor.ts'
+import {setFaceBlend,setBlendMode,commitBlend} from '../../src/head/operations.ts'
+import {identityKey} from '../../src/rig/schema.ts'
 
 const card=s=>checkedFace({...captureFace(s),name:'Synthetic',id:crypto.randomUUID(),thumb:'data:image/jpeg;base64,QQ=='})
 

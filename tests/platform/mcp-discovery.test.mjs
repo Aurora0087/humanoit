@@ -5,7 +5,7 @@ import test from 'node:test'
 import {WebSocket} from 'ws'
 import {createBridge} from '../../mcp/bridge.mjs'
 import {discovery} from '../../mcp/discovery.mjs'
-import {commands,endpoint,sign} from '../../src/automation/protocol.js'
+import {commands,endpoint,sign} from '../../src/automation/protocol.ts'
 
 const origin='http://localhost:5848'
 const payload=tools=>({version:1,tools,guides:{wizard:'Current editor instructions'},hairBrief:'Current prompt'})

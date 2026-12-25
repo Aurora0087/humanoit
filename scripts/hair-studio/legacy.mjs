@@ -2,7 +2,7 @@
 export async function legacyCut(page,name){
   await page.waitForFunction(()=>window.forma?.stage)
   await page.evaluate(async name=>{
-    const {settings,cuts}=await import('/src/hair-studio/curves.js')
+    const {settings,cuts}=await import('/src/hair-studio/curves.ts')
     const key=Object.keys(cuts).find(k=>cuts[k]===name)
     if(!key)throw Error('Unknown legacy cut '+name)
     const f=window.forma

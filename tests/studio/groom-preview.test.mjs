@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {groomMasks,groomPortraits,previewTile} from '../../src/studio/groom-preview.js'
+import {groomMasks,groomPortraits,previewTile} from '../../src/studio/groom-preview.ts'
 
 test('mask preview keeps fractional shaft coverage and combined shaved roots at independent resolutions',()=>{
   const tile={coverage:[0,.25]}

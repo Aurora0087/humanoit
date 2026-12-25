@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Matrix4,Vector3} from 'three'
-import {crownSamples,transferCrowns} from '../../src/head/crown-transfer.js'
-import {buildDentition} from '../../src/head/dentition.js'
-import {restDentition} from '../../src/head/dental-envelope.js'
-import {dentition} from '../../src/portrait/dentition.js'
+import {crownSamples,transferCrowns} from '../../src/head/crown-transfer.ts'
+import {buildDentition} from '../../src/head/dentition.ts'
+import {restDentition} from '../../src/head/dental-envelope.ts'
+import {dentition} from '../../src/portrait/dentition.ts'
 
 function synthetic(){
   const p=new Float64Array(33),uv=new Float32Array(22).fill(.4)

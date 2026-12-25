@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {createWizard,previewSlots} from '../../src/wizard/model.js'
-import {overviewContent} from '../../src/wizard/overview.js'
-import {nodePhase,phases,phaseLabel,workflowLabel} from '../../src/wizard/status.js'
+import {createWizard,previewSlots} from '../../src/wizard/model.ts'
+import {overviewContent} from '../../src/wizard/overview.ts'
+import {nodePhase,phases,phaseLabel,workflowLabel} from '../../src/wizard/status.ts'
 
 test('the overview shows the template until the first of ten real views arrives',()=>{
   const {nodes}=createWizard()

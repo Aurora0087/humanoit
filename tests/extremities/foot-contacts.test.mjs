@@ -6,10 +6,10 @@ import {join} from 'node:path'
 import {fitFootContacts,installedFootContacts} from '../../scripts/character-runtime/foot-contacts.mjs'
 import {bindingKey} from '../../services/content-catalog.mjs'
 import files from '../../services/pack-files.json' with {type:'json'}
-import {makeRecord} from '../../src/character/migration-records.js'
-import {decodeRecord} from '../../src/character/compatibility.js'
-import {attachmentOrder,coverPoints,fittedCover,importFootCover} from '../../src/extremities/foot-contacts.js'
-import {footBindingTriangles,footTopology} from '../../src/extremities/foot-residual.js'
+import {makeRecord} from '../../src/character/migration-records.ts'
+import {decodeRecord} from '../../src/character/compatibility.ts'
+import {attachmentOrder,coverPoints,fittedCover,importFootCover} from '../../src/extremities/foot-contacts.ts'
+import {footBindingTriangles,footTopology} from '../../src/extremities/foot-residual.ts'
 
 // Two squares with separate material and welded indices. Swapping the
 // squares leaves all faces intact but invalidates the package's offsets.

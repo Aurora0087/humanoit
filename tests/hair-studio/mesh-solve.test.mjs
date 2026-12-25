@@ -15,10 +15,10 @@ if(process.env.HAIR_BROWSER==='1')for(const isolated of [false,true])test(
   const bundle=async options=>(await build({bundle:true,format:'esm',write:false,...options})).outputFiles[0].contents
   const routes=new Map([
     ['/',Buffer.from('<button disabled>Grow</button><script type="module" src="/run.js"></script>')],
-    ['/pack-worker.js',await bundle({entryPoints:['src/platform/web/worker.js']})],
+    ['/pack-worker.js',await bundle({entryPoints:['src/platform/web/worker.ts']})],
     ['/run.js',await bundle({define:{'import.meta.env.BASE_URL':'"/"'},stdin:{resolveDir:process.cwd(),contents:`
-      import {example} from './src/hair-studio/example.js'
-      import {solve,fitDefaults,fittedGeometry,encodeAsset,decodeAsset} from './src/hair-studio/import.js'
+      import {example} from './src/hair-studio/example.ts'
+      import {solve,fitDefaults,fittedGeometry,encodeAsset,decodeAsset} from './src/hair-studio/import.ts'
       await navigator.serviceWorker.register('/pack-worker.js',{type:'module'})
       await navigator.serviceWorker.ready
       const mesh=example(),geo=fittedGeometry(mesh,fitDefaults)

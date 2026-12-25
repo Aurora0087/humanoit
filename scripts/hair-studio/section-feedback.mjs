@@ -5,13 +5,13 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {chromium} from 'playwright-core'
-import {N,stride} from '../../src/hair-studio/curves.js'
-import {detailVertex} from '../../src/hair-studio/locks/render-shaders.js'
-import {viewDirections,blockSize,blocksPerFiber,resolution} from '../../src/hair-studio/locks/view-bins.js'
-import {detailSections,laneBit} from '../../src/hair-studio/locks/render-sections.js'
-import {guardTip,projectBend,sectionRisks} from '../../src/hair-studio/locks/contact-bends.js'
-import {createLockField} from '../../src/hair-studio/locks/field.js'
-import {projectSupport,supportWidth,supportHeight} from '../../src/hair-studio/locks/support.js'
+import {N,stride} from '../../src/hair-studio/curves.ts'
+import {detailVertex} from '../../src/hair-studio/locks/render-shaders.ts'
+import {viewDirections,blockSize,blocksPerFiber,resolution} from '../../src/hair-studio/locks/view-bins.ts'
+import {detailSections,laneBit} from '../../src/hair-studio/locks/render-sections.ts'
+import {guardTip,projectBend,sectionRisks} from '../../src/hair-studio/locks/contact-bends.ts'
+import {createLockField} from '../../src/hair-studio/locks/field.ts'
+import {projectSupport,supportWidth,supportHeight} from '../../src/hair-studio/locks/support.ts'
 
 const count=6,out=new Float32Array(count*stride),ids=Uint16Array.from({length:count},(_,i)=>i)
 for(let i=0;i<count;i++)for(let j=0;j<N;j++){

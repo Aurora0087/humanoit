@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {crossedFingers} from '../../src/app/auto-align/drawing-intersections.js'
-import {handProfile} from '../../src/app/auto-align/drawing-hand-profile.js'
-import {profileMask,facingMask} from '../../src/app/auto-align/drawing-hand-mask.js'
-import {outerTip,profileTargets} from '../../src/app/auto-align/drawing-hand-detail.js'
-import {handTrace,refineHands,fitSideArms} from '../../src/app/auto-align/drawing-hands.js'
+import {crossedFingers} from '../../src/app/auto-align/drawing-intersections.ts'
+import {handProfile} from '../../src/app/auto-align/drawing-hand-profile.ts'
+import {profileMask,facingMask} from '../../src/app/auto-align/drawing-hand-mask.ts'
+import {outerTip,profileTargets} from '../../src/app/auto-align/drawing-hand-detail.ts'
+import {handTrace,refineHands,fitSideArms} from '../../src/app/auto-align/drawing-hands.ts'
 
 // A synthetic 2 m figure. The thumb is a separate run only between
 // the fingertip and web space, below the wrist. The torso stays central.

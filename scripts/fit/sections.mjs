@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
-import {backSection} from '../../src/app/auto-align/drawing-back.js'
+import {backSection} from '../../src/app/auto-align/drawing-back.ts'
 
 const minus=(a,b)=>a.map((v,i)=>v-b[i])
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0)

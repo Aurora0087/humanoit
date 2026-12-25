@@ -1,12 +1,12 @@
 import {createHash} from 'node:crypto'
 import {unzipSync} from 'fflate'
-import {readProject} from '../../src/app/storage.js'
-import {bindRuntime,engineFor} from '../../src/app/runtime.js'
-import {readIdentity} from '../../src/epic/identity-files.js'
-import {hasRegions} from '../../src/head/regions.js'
-import {neutralState} from '../../src/rig/schema.js'
-import {fittingPose} from '../../src/clothing/tailored.js'
-import {waistHeight} from '../../src/clothing/pattern-fit.js'
+import {readProject} from '../../src/app/storage.ts'
+import {bindRuntime,engineFor} from '../../src/app/runtime.ts'
+import {readIdentity} from '../../src/epic/identity-files.ts'
+import {hasRegions} from '../../src/head/regions.ts'
+import {neutralState} from '../../src/rig/schema.ts'
+import {fittingPose} from '../../src/clothing/tailored.ts'
+import {waistHeight} from '../../src/clothing/pattern-fit.ts'
 
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const mm=a=>Array.from(a,x=>Number.isFinite(x)?x*1000:NaN)

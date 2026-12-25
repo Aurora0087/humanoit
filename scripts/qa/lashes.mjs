@@ -119,7 +119,7 @@ async function colors(){
 async function roundTrip(){
   const custom=await state(),rendered=await sample()
   const project=await p.evaluate(async()=>{
-    const {bundle}=await import('/src/app/storage.js')
+    const {bundle}=await import('/src/app/storage.ts')
     return Array.from(await bundle(forma.snapshot(true)))
   })
   await select('none')

@@ -36,7 +36,7 @@ test('AnyHair notices identify the actual shipped loaders, worker and WASM build
 })
 
 test('Editor notices link to local credits and distinguish separately installed assets',()=>{
-  for(const file of ['README.md','LICENSES.md','LICENSE','src/app/about.js','src/app/character-setup.js','src/epic/export-terms.js','vite.config.js','public/licenses/index.html']){
+  for(const file of ['README.md','LICENSES.md','LICENSE','src/app/about.ts','src/app/character-setup.ts','src/epic/export-terms.ts','vite.config.js','public/licenses/index.html']){
     assert.doesNotMatch(read(file),/fork of (?:the )?Unreal/i,file)
   }
   for(const file of ['index.html','editor.html','body-preview.html','lab.html','face-lab.html']){
@@ -45,7 +45,7 @@ test('Editor notices link to local credits and distinguish separately installed 
   for(const file of ['src/app/dialogs.ts','src/app/nixie/project-dialogs.ts']){
     assert.match(read(file),/About Humanoit.*showAbout/)
   }
-  assert.match(read('src/app/about.js'),/licenses\/index\.html/)
+  assert.match(read('src/app/about.ts'),/licenses\/index\.html/)
   const credits=read('public/licenses/index.html')
   for(const [,href] of credits.matchAll(/href="([^"]+)"/g)){
     if(href.startsWith('#'))assert.ok(credits.includes('id="'+href.slice(1)+'"'),href)
@@ -58,10 +58,10 @@ test('Editor notices link to local credits and distinguish separately installed 
   assert.match(credits,/Epic Games, Inc./)
   assert.match(credits,/disclaim\s+all representations, warranties, conditions and liabilities/)
   const revision=read('public/licenses/Unreal-Engine.txt').match(/Last updated: (.+)/)[1]
-  const gateway=read('src/app/download.js')
-  assert.match(gateway,/createExportConsent.*epic\/export-terms\.js/)
+  const gateway=read('src/app/download.ts')
+  assert.match(gateway,/createExportConsent.*epic\/export-terms\.ts/)
   assert.doesNotMatch(gateway,/import\.meta\.env.*DEV|location\.hostname/)
-  const code=read('src/epic/export-terms.js')
+  const code=read('src/epic/export-terms.ts')
   assert.doesNotMatch(code,/import\.meta\.env.*DEV|location\.hostname/)
   assert.ok(code.includes(revision))
   assert.ok(code.includes(new Date(revision+' UTC').toISOString().slice(0,10)))
@@ -94,7 +94,7 @@ test('covered downloads require agreement, reuse it for one revision and fail cl
     else delete globalThis[name]
   })
   t.mock.method(globalThis,'setTimeout',fn=>fn())
-  const {download}=await import('../../src/app/download.js?test')
+  const {download}=await import('../../src/app/download.ts?test')
   assert.equal(await download('render','view.png','image/png',{covered:false}),true)
   assert.equal(dialogs.length,0)
   assert.equal(await download('{}','my-preset.json','application/json'),true)
@@ -116,14 +116,14 @@ test('covered downloads require agreement, reuse it for one revision and fail cl
   const simulated=download('fixture','a.obj')
   dialogs[2].finish('agree')
   assert.equal(await simulated,true)
-  const reloaded=await import('../../src/app/download.js?reloaded')
+  const reloaded=await import('../../src/app/download.ts?reloaded')
   assert.equal(await reloaded.download('fixture','b.glb'),true)
   assert.equal(dialogs.length,3)
   assert.deepEqual(downloads,['view.png','my-preset.json','a.obj','b.glb'])
 })
 
 test('export disclosures describe the selected format and never interpolate project input',async t=>{
-  const {createExportConsent}=await import('../../src/epic/export-terms.js')
+  const {createExportConsent}=await import('../../src/epic/export-terms.ts')
   const prompts=[]
   const old=Object.getOwnPropertyDescriptor(globalThis,'document')
   Object.defineProperty(globalThis,'document',{configurable:true,value:{

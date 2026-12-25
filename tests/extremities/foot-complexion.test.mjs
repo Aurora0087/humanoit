@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector2,Vector4,DataArrayTexture} from 'three'
-import {installFootComplexion,footComplexion,complexionSize} from '../../src/extremities/foot-complexion.js'
-import {coveredFootDetail} from '../../src/extremities/foot-detail.js'
-import {updateFootFinish} from '../../src/extremities/foot-skin.js'
-import {createLayers} from '../../src/skin/texture-layers.js'
-import {createOverrides} from '../../src/studio/overrides.js'
-import {applyFeet,captureFeet,validateFeet} from '../../src/extremities/foot-presets.js'
+import {installFootComplexion,footComplexion,complexionSize} from '../../src/extremities/foot-complexion.ts'
+import {coveredFootDetail} from '../../src/extremities/foot-detail.ts'
+import {updateFootFinish} from '../../src/extremities/foot-skin.ts'
+import {createLayers} from '../../src/skin/texture-layers.ts'
+import {createOverrides} from '../../src/studio/overrides.ts'
+import {applyFeet,captureFeet,validateFeet} from '../../src/extremities/foot-presets.ts'
 
 test('the optional UV field is never requested implicitly or embedded in an identity',()=>{
   const left={left:{studySkin:65}},target=new Vector2()

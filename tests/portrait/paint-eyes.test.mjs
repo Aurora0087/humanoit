@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {eyeMask} from '../../src/portrait/paint-eyes.js'
+import {eyeMask} from '../../src/portrait/paint-eyes.ts'
 
 function sample({data,size},x,y,channel=1){
   return data[2*(y*size+x)+channel]

@@ -12,8 +12,8 @@ try{
   await p.goto('http://127.0.0.1:'+(process.env.PORT||5848)+'/?qa=1&preset=asian&pose=asianFitted&tab=Style&tool=Clothing')
   await p.waitForFunction(()=>document.documentElement.dataset.ready==='true')
   const result=await p.evaluate(async()=>{
-    const {glb,obj}=await import('/src/studio/rig-export.js')
-    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.js')
+    const {glb,obj}=await import('/src/studio/rig-export.ts')
+    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.ts')
     const {stage}=forma
     const canvas=document.createElement('canvas')
     canvas.width=canvas.height=8

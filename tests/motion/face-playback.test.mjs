@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4} from 'three'
-import {HEAD} from '../../src/head/archive.js'
+import {HEAD} from '../../src/head/archive.ts'
 import {normals} from '../../src/math/mesh.js'
-import {animateIdentity} from '../../src/motion/frame.js'
+import {animateIdentity} from '../../src/motion/frame.ts'
 
 // A moving triangle, its welded neighbour and a disconnected body triangle.
 // The topology is shared across actors with different body normals.

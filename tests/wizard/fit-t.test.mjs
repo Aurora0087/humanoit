@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {meshT,refineT,tErrors,tGaps} from '../../src/app/auto-align/fit-t.js'
-import {bodyDifference} from '../../src/wizard/body-outline.js'
+import {meshT,refineT,tErrors,tGaps} from '../../src/app/auto-align/fit-t.ts'
+import {bodyDifference} from '../../src/wizard/body-outline.ts'
 
 // Synthetic cross sections. Move a ribcage forward with its depth constant
 // and translate both arms without changing their span.

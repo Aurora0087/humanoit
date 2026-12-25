@@ -37,7 +37,7 @@ The setter enters Full by default. Pass a prior `mode` explicitly to restore a d
 
 ## How the Anime starter was built
 
-The [starter](../../src/content/body-presets.js) uses Petite with an editable [fit](../../src/content/anime.js), the Anime face card over Neutral, Drawings enabled, a waves groom with dark roots, boots, a choker, cross chain and plaid dress. It recommends Anime fill. Opening a preset can carry the previous project's renderer adjustments. Switching fill alone applies none of the starter's shape or wardrobe.
+The [starter](../../src/content/body-presets.ts) uses Petite with an editable [fit](../../src/content/anime.ts), the Anime face card over Neutral, Drawings enabled, a waves groom with dark roots, boots, a choker, cross chain and plaid dress. It recommends Anime fill. Opening a preset can carry the previous project's renderer adjustments. Switching fill alone applies none of the starter's shape or wardrobe.
 
 Use these values as landmarks for understanding that particular design. **Do not paste them over another identity.** Search `humanoit_list_controls` and check live units, limits, steps and locks. Some fitted values have finer precision than MCP slider edits permit. Send small `humanoit_set_controls` batches with each current value as `expected`.
 

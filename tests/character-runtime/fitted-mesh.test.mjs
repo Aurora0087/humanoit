@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fittedMaterials,fittedMesh} from '../../src/character/fitted-mesh.js'
-import {triangulate} from '../../src/character/surface.js'
-import {surfaceNormals} from '../../src/character/surface-flow.js'
+import {fittedMaterials,fittedMesh} from '../../src/character/fitted-mesh.ts'
+import {triangulate} from '../../src/character/surface.ts'
+import {surfaceNormals} from '../../src/character/surface-flow.ts'
 import {normals} from '../../src/math/mesh.js'
-import {landmarkSupports} from '../../src/head/landmark-support.js'
+import {landmarkSupports} from '../../src/head/landmark-support.ts'
 import {installFittedMesh} from '../../scripts/character-runtime/surface-flow.mjs'
 
 // A millimetre square whose sheared atlas favors the other diagonal.

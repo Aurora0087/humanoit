@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {height,layout,width} from '../../src/wizard/graph-layout.js'
+import {height,layout,width} from '../../src/wizard/graph-layout.ts'
 
 function wardrobe(count){
   return layout(Object.fromEntries(Array.from({length:count},(_,i)=>['apparel-'+i,{}])))

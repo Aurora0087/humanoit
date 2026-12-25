@@ -1,9 +1,9 @@
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {readFileSync} from 'node:fs'
-import {readEpic} from '../../src/epic/archive.js'
-import {presets,referenceAngles} from '../../src/epic/index.js'
-import {createShape} from '../../src/epic/shape.js'
-import {createPoser,createBindCleanup,poseIds,loadPoseSkin} from '../../src/posing/index.js'
+import {readEpic} from '../../src/epic/archive.ts'
+import {presets,referenceAngles} from '../../src/epic/index.ts'
+import {createShape} from '../../src/epic/shape.ts'
+import {createPoser,createBindCleanup,poseIds,loadPoseSkin} from '../../src/posing/index.ts'
 const data=await readEpic({bytes:readFileSync(resolveAsset('public/epic/form-v1.bin'))})
 data.poseSkin=await loadPoseSkin({bytes:readFileSync(resolveAsset('public/posing/skin-v1.bin'))})
 const fit=createShape(data)

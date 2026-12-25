@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {commands} from '../../src/automation/controls-protocol.js'
-import {run} from '../../src/automation/controls.js'
-import {checkedPair,defaultEyes} from '../../src/portrait/creator-eyes.js'
-import {eyeLook} from '../../src/portrait/eye-settings.js'
-import {restoreTab} from '../../src/app/reset.js'
+import {commands} from '../../src/automation/controls-protocol.ts'
+import {run} from '../../src/automation/controls.ts'
+import {checkedPair,defaultEyes} from '../../src/portrait/creator-eyes.ts'
+import {eyeLook} from '../../src/portrait/eye-settings.ts'
+import {restoreTab} from '../../src/app/reset.ts'
 
 function fixture(settings={}){
   const ctx={
@@ -258,8 +258,8 @@ test('eyes tab reset restores saved gaze overrides independently of a smile',()=
 })
 
 test('automation replaces only the targeted gaze axis and honors explicit raw overrides in either order',async()=>{
-  const {writeGaze}=await import('../../src/posing/gaze-target.js')
-  const {expressionMap}=await import('../../src/head/rig.js')
+  const {writeGaze}=await import('../../src/posing/gaze-target.ts')
+  const {expressionMap}=await import('../../src/head/rig.ts')
   for(const order of ['shared','raw-first','raw-last']){
     const {ctx,set}=fixture({faceFidelity:true})
     const {head}=ctx.s

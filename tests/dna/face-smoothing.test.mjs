@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {HEAD} from '../../src/head/archive.js'
-import {faceMetadata,restoreFaceMetadata} from '../../src/dna/face.js'
-import {Writer,descriptor,writeDescriptor} from '../../src/dna/format.js'
+import {HEAD} from '../../src/head/archive.ts'
+import {faceMetadata,restoreFaceMetadata} from '../../src/dna/face.ts'
+import {Writer,descriptor,writeDescriptor} from '../../src/dna/format.ts'
 
 // A synthetic eight-LOD descriptor exercises the actual text and size
 // boundaries without a character pack, skeleton or imported mesh.

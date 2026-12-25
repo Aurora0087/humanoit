@@ -3,7 +3,7 @@ import {openMenu,typing,type MenuChoice} from './controls/menu.ts'
 import type {PageChoices} from './controls/page-menu.ts'
 import type {Context,Section} from './types.ts'
 import {all,icon} from './ui.ts'
-import {views as angles} from '../studio/view.js'
+import {views as angles} from '../studio/view.ts'
 
 const views:Record<string,string>=angles
 const angleKeys={front:'1',back:'⇧1',right:'3',left:'⇧3',top:'7',bottom:'⇧7'}

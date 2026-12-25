@@ -2,7 +2,7 @@
 // approve or publish a file just because its shape is valid.
 import {readFile,stat} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {parseAccessories,maxAccessoryBytes} from '../src/content/accessories.js'
+import {parseAccessories,maxAccessoryBytes} from '../src/content/accessories.ts'
 import {manifestBytes} from '../services/content-catalog.mjs'
 
 const [path,...extra]=process.argv.slice(2)

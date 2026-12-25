@@ -1,6 +1,6 @@
 import {timingSafeEqual} from 'node:crypto'
 import {WebSocketServer} from 'ws'
-import {commands,endpoint,maxInput,maxOutput,port,hello,proof,reply,sign,state,editorSuspend} from '../src/automation/protocol.js'
+import {commands,endpoint,maxInput,maxOutput,port,hello,proof,reply,sign,state,editorSuspend} from '../src/automation/protocol.ts'
 
 export function editorOrigin(value){
   const url=new URL(value)

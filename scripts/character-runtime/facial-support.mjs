@@ -1,8 +1,8 @@
 // Offline calibration of a local Petite profile. Keep the animation axes
 // and all saved displacement units fixed, even when the bind is asymmetric.
 import {Matrix4} from 'three'
-import {readArray} from '../../src/character/arrays.js'
-import {collarPoint,influence,placeFace} from '../../src/character/petite-face.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {collarPoint,influence,placeFace} from '../../src/character/petite-face.ts'
 
 // Release a little of the horizontal correction at every collar handle,
 // toward the fitted bind. Use a physical bound in centimetres so that large

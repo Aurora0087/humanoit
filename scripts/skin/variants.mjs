@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {skinControls,views} from '../../src/skin/parameters.js'
+import {skinControls,views} from '../../src/skin/parameters.ts'
 const url=process.env.URL||'http://127.0.0.1:5848/'
 const out='output/skin/'
 mkdirSync(out,{recursive:true})
@@ -15,8 +15,8 @@ try{
  await page.waitForFunction(()=>window.review)
  await page.evaluate(async()=>{
    const {v,show}=window.review
-   const {applyFinish,views}=await import('/src/skin/parameters.js')
-   const {cameraTools}=await import('/src/studio/view.js')
+   const {applyFinish,views}=await import('/src/skin/parameters.ts')
+   const {cameraTools}=await import('/src/studio/view.ts')
    show('asian')
    const view=cameraTools(v,document.querySelector('#view'))
    window.setSkin=(finish,skin,channel='Shaded',extra={})=>{
@@ -56,7 +56,7 @@ try{
      return bytes
    }
    const changes={}
-   const {cameraTools}=await import('/src/studio/view.js')
+   const {cameraTools}=await import('/src/studio/view.ts')
    const view=cameraTools(v,document.querySelector('#view'))
    for(const c of controls){
       if(c.id==='skinJoint'||c.id==='skinBodySpots')view.focus('full','front',false)

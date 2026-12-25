@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3} from 'three'
-import {seatFootTendons,seatCompartments} from '../../src/extremities/leg-corridors.js'
+import {seatFootTendons,seatCompartments} from '../../src/extremities/leg-corridors.ts'
 
 test('paired tendon faces follow distinct dorsal and plantar channels without flattening',()=>{
   const space={ankle:new Vector3(),out:new Vector3(1,0,0),up:new Vector3(0,1,0),front:new Vector3(0,0,1),length:.38}

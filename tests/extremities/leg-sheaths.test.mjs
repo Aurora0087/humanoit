@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,BufferGeometry,BoxGeometry,Matrix4,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {restore} from '../../src/extremities/leg-bundles.js'
-import {bindSheaths} from '../../src/extremities/leg-sheaths.js'
-import {enclosedVolume} from '../../src/extremities/calf-layers.js'
+import {restore} from '../../src/extremities/leg-bundles.ts'
+import {bindSheaths} from '../../src/extremities/leg-sheaths.ts'
+import {enclosedVolume} from '../../src/extremities/calf-layers.ts'
 
 // Closed synthetic tubes and a moving wall. No body, pose or atlas assets.
 function box(id,x,y,z,w,h,d){

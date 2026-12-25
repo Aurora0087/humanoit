@@ -196,8 +196,8 @@ if(saveMaterials)console.log('Verified material charts',await saveMaterials(dest
 if(model.body.surfaceFlow===2){
   const {readFittedMaterials}=await import('./fitted-materials.mjs')
   const {mountMaterials}=await import('./material-routes.mjs')
-  const {componentRoute}=await import('../../src/character/components.js')
-  const {fittedMaterials,fittedMesh}=await import('../../src/character/fitted-mesh.js')
+  const {componentRoute}=await import('../../src/character/components.ts')
+  const {fittedMaterials,fittedMesh}=await import('../../src/character/fitted-mesh.ts')
   const {layout}=await readFittedMaterials(destination,model.body)
   const routes=new Map()
   await mountMaterials(destination,routes,true)
@@ -211,7 +211,7 @@ if(model.body.surfaceFlow===2){
   if(contacts)records['foot-cover-v1']=contacts
 }
 if(Object.keys(records).length){
-  const {makeRecord}=await import('../../src/character/migration-records.js')
+  const {makeRecord}=await import('../../src/character/migration-records.ts')
   const store=join(dirname(dir),'ProjectMigration'),index=join(store,'manifest.json')
   await mkdir(store,{recursive:true})
   const pins=JSON.parse(await readFile(index,'utf8').catch(e=>{if(e.code!=='ENOENT')throw e;return '{}'}))

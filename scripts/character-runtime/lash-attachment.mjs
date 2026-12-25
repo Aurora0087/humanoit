@@ -1,7 +1,7 @@
 // Private conversion. Integrate each calibrated root over the surrounding lid
 // surface and fit the fold of each card cell before dropping the triangle list.
-import {lashLayout} from '../../src/character/lash-layout.js'
-import {lashSurface} from '../../src/character/lash-surface.js'
+import {lashLayout} from '../../src/character/lash-layout.ts'
+import {lashSurface} from '../../src/character/lash-surface.ts'
 
 const feather=2**-15
 const distance=(p,i,j)=>Math.hypot(p[3*i]-p[3*j],p[3*i+1]-p[3*j+1],p[3*i+2]-p[3*j+2])

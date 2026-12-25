@@ -110,7 +110,7 @@ try{
  await btn('Face')
  assert.equal((await ref()).camera.ortho,false)
  const saved=await p.evaluate(async()=>{
-   const {bundle,readProject}=await import('/src/app/storage.js')
+   const {bundle,readProject}=await import('/src/app/storage.ts')
    const result=await readProject(await bundle(forma.snapshot()),forma.library)
    return result.attachments
  })

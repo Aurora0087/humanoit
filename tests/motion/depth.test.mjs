@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {zipSync} from 'fflate'
-import {bindFacePerformance,performanceTracker} from '../../src/motion/face-performance.js'
-import {depthSequence,openDepth} from '../../src/motion/depth-sequence.js'
-import {depthTracker} from '../../src/motion/depth-tracker.js'
-import {checkPerformance,performanceTake,readPerformance} from '../../src/motion/performance-take.js'
+import {bindFacePerformance,performanceTracker} from '../../src/motion/face-performance.ts'
+import {depthSequence,openDepth} from '../../src/motion/depth-sequence.ts'
+import {depthTracker} from '../../src/motion/depth-tracker.ts'
+import {checkPerformance,performanceTake,readPerformance} from '../../src/motion/performance-take.ts'
 
 const width=160,height=176
 const header={width,height,fps:30,mmPerUnit:.1,intrinsics:{fx:500,fy:500,cx:80,cy:88},

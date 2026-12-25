@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {applyFootResidual,footResidualRevision,installFootResidual} from '../../src/extremities/foot-residual.js'
+import {applyFootResidual,footResidualRevision,installFootResidual} from '../../src/extremities/foot-residual.ts'
 import {encodeResidual} from '../../scripts/fit-foot-residual.mjs'
 
 // Synthetic strips on the shin and foot, facing +Z with a 100 mm ankle to

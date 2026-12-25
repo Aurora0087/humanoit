@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {unzipSync} from 'fflate'
 import {authorArchive} from '../../scripts/fit/author-hair.mjs'
-import {authorHair} from '../../src/hair-studio/author.js'
-import {readStyle} from '../../src/hair-studio/bake.js'
-import {guides,stride,children,style} from '../../src/hair-studio/curves.js'
-import {decodeAsset,encodeAsset} from '../../src/hair-studio/import.js'
-import {scalpOrigin} from '../../src/hair-studio/scalp-field.js'
+import {authorHair} from '../../src/hair-studio/author.ts'
+import {readStyle} from '../../src/hair-studio/bake.ts'
+import {guides,stride,children,style} from '../../src/hair-studio/curves.ts'
+import {decodeAsset,encodeAsset} from '../../src/hair-studio/import.ts'
+import {scalpOrigin} from '../../src/hair-studio/scalp-field.ts'
 
 const left={name:'Left',mirror:'Right',points:[[-9,106,21],[-54,114,30],[-95,13,55],[-90,-119,80]],width:14,pin:.6,tint:.3,rootLength:12}
 const back={name:'Back',points:[[0,71,-75],[0,65,-118],[0,-177,-127]],weight:4}

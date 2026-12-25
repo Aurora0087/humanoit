@@ -6,7 +6,7 @@ import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {localModelOnly} from './character-runtime/isolated.mjs'
 import {previewHome} from './start-editor.mjs'
-import {importPins,importPrefix} from '../src/character/legacy-pins.js'
+import {importPins,importPrefix} from '../src/character/legacy-pins.ts'
 import {webObjects} from '../services/feature-objects.mjs'
 
 export async function writeRoutes(out,files,library){

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {commands,permission} from '../../src/automation/protocol.js'
-import {toolCatalog} from '../../src/automation/tool-catalog.js'
-import {variationPlan,propose,run,cleanup} from '../../src/automation/variation.js'
-import {controls,faceSettings} from '../../src/head/catalog.js'
-import {controlCatalog} from '../../src/automation/controls-catalog.js'
-import {CommandError} from '../../src/automation/errors.js'
+import {commands,permission} from '../../src/automation/protocol.ts'
+import {toolCatalog} from '../../src/automation/tool-catalog.ts'
+import {variationPlan,propose,run,cleanup} from '../../src/automation/variation.ts'
+import {controls,faceSettings} from '../../src/head/catalog.ts'
+import {controlCatalog} from '../../src/automation/controls-catalog.ts'
+import {CommandError} from '../../src/automation/errors.ts'
 
 const parse=input=>commands.humanoit_vary.inputSchema.parse({seed:17,...input})
 const request=parse({strength:.6,keep:['body.0'],ranges:{'body.28':[.8,2]}})

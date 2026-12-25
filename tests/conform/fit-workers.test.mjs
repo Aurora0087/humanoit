@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 import {once} from 'node:events'
 import {rig} from '../../scripts/qa/shape.mjs'
-import {readRuntime} from '../../src/epic/package-reader.js'
-import {packModel} from '../../src/conform/fit-runtime.js'
-import {prepareFit} from '../../src/conform/custom/config.js'
+import {readRuntime} from '../../src/epic/package-reader.ts'
+import {packModel} from '../../src/conform/fit-runtime.ts'
+import {prepareFit} from '../../src/conform/custom/config.ts'
 
 // Exercise the actual worker entry points, including structured clone and
 // transfer ownership. No compiled solver is available in these workers.
@@ -19,7 +19,7 @@ if(!isMainThread){
   test('body fitting workers retain their rig and transfer independently owned results',async t=>{
     const b=await rig(),snapshot=b.base.slice()
     for(const custom of [false,true]){
-      const entry=custom?'custom/worker.js':'fit-worker.js'
+      const entry=custom?'custom/worker.ts':'fit-worker.js'
       const worker=new Worker(new URL(import.meta.url),{workerData:new URL('../../src/conform/'+entry,import.meta.url).href})
       t.after(()=>worker.terminate())
       async function request(payload,transfer=[]){

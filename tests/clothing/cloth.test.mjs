@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {BoxGeometry} from 'three'
-import {garmentInput,solveGarments,weld} from '../../src/clothing/nedo.js'
-import {bodyColliders} from '../../src/clothing/cloth-contact.js'
-import {project} from '../../src/clothing/stretch-fit.js'
-import {createGarment} from '../../src/clothing/wardrobe.js'
+import {garmentInput,solveGarments,weld} from '../../src/clothing/nedo.ts'
+import {bodyColliders} from '../../src/clothing/cloth-contact.ts'
+import {project} from '../../src/clothing/stretch-fit.ts'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
 
 const triangle=new Float32Array([0,0,0,1,0,0,0,1,0])
 const body={anchor:triangle,triangles:[0,1,2]}
@@ -139,7 +139,7 @@ test('Dynamic transports both sides of a welded seam to the first pose and keeps
 })
 
 test('rotating a cuff carries the free corner and leaves disconnected panels independent',async()=>{
-  const {posePattern}=await import('../../src/clothing/pose-pattern.js')
+  const {posePattern}=await import('../../src/clothing/pose-pattern.ts')
   const rest=[0,0,0,.02,0,0,.02,.02,0,0,.02,0, 1,0,0,1,.02,0,1.02,0,0]
   const target=[.2,.1,0,.2,.12,0,.18,.12,0,0,0,0]
   const result=posePattern(rest,[0,1,2,0,2,3,4,5,6],[1,1,1,0,0,0,0],target)

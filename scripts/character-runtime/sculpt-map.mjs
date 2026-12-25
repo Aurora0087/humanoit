@@ -1,5 +1,5 @@
-import {quadMirror} from '../../src/character/quad-mirror.js'
-import {surfaceMirror} from '../../src/character/surface-mirror.js'
+import {quadMirror} from '../../src/character/quad-mirror.ts'
+import {surfaceMirror} from '../../src/character/surface-mirror.ts'
 
 // Generate solely from the fitted surface. The incoming field is consulted
 // only after generation to reject a change to saved mirrored sculpt edits.

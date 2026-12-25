@@ -7,8 +7,8 @@ import {chromium} from 'playwright-core'
 const {outputFiles}=await build({
   stdin:{resolveDir:process.cwd(),contents:`
     import * as T from 'three'
-    import {createAnimeSurface} from './src/portrait/anime-surface.js'
-    import {createAnimeMouth} from './src/portrait/anime-mouth.js'
+    import {createAnimeSurface} from './src/portrait/anime-surface.ts'
+    import {createAnimeMouth} from './src/portrait/anime-mouth.ts'
     window.parts={T,createAnimeSurface,createAnimeMouth}
   `},bundle:true,write:false
 })

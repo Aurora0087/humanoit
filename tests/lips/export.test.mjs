@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {crc32,inflateSync} from 'node:zlib'
 import {unzipSync,strFromU8} from 'fflate'
-import {packLipMap} from '../../src/lips/map.js'
-import {exportLipMaps} from '../../src/lips/export.js'
+import {packLipMap} from '../../src/lips/map.ts'
+import {exportLipMaps} from '../../src/lips/export.ts'
 
 function pixels(png,channels){
   const bytes=Buffer.from(png)
@@ -70,7 +70,7 @@ test('Reject absent or corrupt lip detail and invalid color metadata',async()=>{
 })
 
 test('built-in lip detail exports the live chart with deterministic raw wetness and separate controls',async()=>{
-  const {lipTextures}=await import('../../src/portrait/vermilion.js')
+  const {lipTextures}=await import('../../src/portrait/vermilion.ts')
   const sampler=lipTextures()
   sampler.update(undefined,true)
   const chart=sampler.uniform.value.image.data

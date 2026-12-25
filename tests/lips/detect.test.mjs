@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {traceLipPixels} from '../../src/lips/detect.js'
+import {traceLipPixels} from '../../src/lips/detect.ts'
 
 const width=256,height=168
 function sample({tilt=0,open=0,shade=false,blank=false,gray=false,shadow=false}={}){

@@ -1,9 +1,9 @@
 // Adapted from NixieFX src/editor/projects/ProjectWorkspace.tsx.
 // Keep the launcher, project rows and forms native to Humanoit's dialog stack.
-import {catalog,chooseFolder,projectStore} from '../project-catalog.js'
+import {catalog,chooseFolder,projectStore} from '../project-catalog.ts'
 import {h,span,div,icon,tool,button,attr,readFile} from '../ui.ts'
 import {versionLabel} from './brand.ts'
-import {showAbout} from '../about.js'
+import {showAbout} from '../about.ts'
 import type {IconName} from '../icons.ts'
 import type {Child,ProjectRow} from '../types.ts'
 import './projects.css'
@@ -52,7 +52,7 @@ function folderControls(dialog:HTMLDialogElement,error:HTMLElement,onChange:()=>
     finally{panel.inert=false}
   }
   function update(){
-    const {projectsName:name,connected,sessionOnly}=projectStore
+    const {projectsName:name,connected,sessionOnly}=projectStore as any
     location.textContent=name||'No Projects folder selected'
     location.title=location.textContent
     if(sessionOnly)location.append(h('small','','Folder access lasts for this tab only.'))

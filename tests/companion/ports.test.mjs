@@ -5,7 +5,7 @@ import {createServer} from 'node:net'
 import {readFile} from 'node:fs/promises'
 import {chooseBridgePort} from '../../companion/main.mjs'
 import {mcpPorts} from '../../companion/ports.mjs'
-import {pairInput} from '../../src/automation/protocol.js'
+import {pairInput} from '../../src/automation/protocol.ts'
 
 test('MCP skips occupied ports without contacting the other application',async t=>{
   const occupied=createServer(()=>assert.fail('Unexpected connection'))

@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {stateFor} from '../../src/app/runtime.js'
-import {bodyPreset,donorsFor} from '../../src/app/studio-presets.js'
-import {applyRecommendedFill} from '../../src/app/preview-styles.js'
-import {presetChoices} from '../../src/app/preset-parts.js'
-import {bundle,normalizeProject,readProject} from '../../src/app/storage.js'
-import {activePipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.js'
-import {restoreTab} from '../../src/app/reset.js'
+import {stateFor} from '../../src/app/runtime.ts'
+import {bodyPreset,donorsFor} from '../../src/app/studio-presets.ts'
+import {applyRecommendedFill} from '../../src/app/preview-styles.ts'
+import {presetChoices} from '../../src/app/preset-parts.ts'
+import {bundle,normalizeProject,readProject} from '../../src/app/storage.ts'
+import {activePipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.ts'
+import {restoreTab} from '../../src/app/reset.ts'
 
 test('Anime materializes independent editable controls, a wardrobe and a self-contained procedural groom',()=>{
   const a=stateFor('anime','epic'),b=stateFor('anime','epic')

@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url'
 import {confirmTerms,insideCheckout,install,parseArgs,plan,setEnvValue} from '../../scripts/local-setup.mjs'
 import {loadIsolated} from '../../scripts/character-runtime/isolated.mjs'
 import {mountMaterials} from '../../scripts/character-runtime/material-routes.mjs'
-import {maskNames} from '../../src/portrait/mask-source.js'
+import {maskNames} from '../../src/portrait/mask-source.ts'
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const names=['model.json','calibration.bin','body.student','face.student','skinning.student','pose.student','detail.student',

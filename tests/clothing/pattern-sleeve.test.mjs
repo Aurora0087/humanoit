@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Vector3} from 'three'
-import {arrangement} from '../../src/clothing/pattern-fit.js'
-import {meshPattern,mirrorPanel,normalizePattern} from '../../src/clothing/pattern.js'
-import {garmentInput,decodeMotion} from '../../src/clothing/nedo.js'
-import {createGarment} from '../../src/clothing/wardrobe.js'
+import {arrangement} from '../../src/clothing/pattern-fit.ts'
+import {meshPattern,mirrorPanel,normalizePattern} from '../../src/clothing/pattern.ts'
+import {garmentInput,decodeMotion} from '../../src/clothing/nedo.ts'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
 import shirt from '../../docs/shirt-sleeves.json' with {type:'json'}
 
 const body={jointNames:['upperarm_l','upperarm_r','spine_03','lowerarm_l','hand_l','lowerarm_r','hand_r']}

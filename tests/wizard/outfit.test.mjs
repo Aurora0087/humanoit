@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {garmentPresets} from '../../src/clothing/atelier.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {garmentInput} from '../../src/clothing/nedo.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {garmentPresets} from '../../src/clothing/atelier.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {garmentInput} from '../../src/clothing/nedo.ts'
 import sleeves from '../../docs/shirt-sleeves.json' with {type:'json'}
-import {drapeKey} from '../../src/clothing/drape.js'
+import {drapeKey} from '../../src/clothing/drape.ts'
 
 function editor(t){
   const previous=globalThis.document

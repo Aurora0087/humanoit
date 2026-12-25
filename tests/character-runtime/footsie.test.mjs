@@ -10,8 +10,8 @@ import {bindingKey} from '../../services/content-catalog.mjs'
 import {packageBase,fileRoute} from '../../services/package-catalog.mjs'
 import {packageHandler} from '../../services/package-service.mjs'
 import {epicRequest} from '../../services/epic-local.mjs'
-import {footTopology} from '../../src/extremities/foot-residual.js'
-import {footCageMap} from '../../src/extremities/foot-anatomy-map.js'
+import {footTopology} from '../../src/extremities/foot-residual.ts'
+import {footCageMap} from '../../src/extremities/foot-anatomy-map.ts'
 
 test('a profile exposes only pinned optional bindings',()=>{
   const files=new Map([['unrelated.json',Buffer.from('fixture')]])

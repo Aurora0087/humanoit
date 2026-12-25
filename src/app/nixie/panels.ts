@@ -1,5 +1,5 @@
-import {sourceText} from '../i18n/editor-locale.js'
-import {translate} from '../i18n/engine.js'
+import {sourceText} from '../i18n/editor-locale.ts'
+import {translate} from '../i18n/engine.ts'
 import type {Context} from '../types.ts'
 import {attr,clamp,div,icon,h} from '../ui.ts'
 import {pref,setPref} from '../preferences.ts'

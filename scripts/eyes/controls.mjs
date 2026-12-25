@@ -69,7 +69,7 @@ try{
   ]
   for(const [key,preset,expression] of shots){
     const png=await page.evaluate(async({preset,expression,key})=>{
-      const {regionalPresets}=await import('/src/precision/region-presets.js')
+      const {regionalPresets}=await import('/src/precision/region-presets.ts')
       const {stage,document:doc}=window.faceStudio
       const values=regionalPresets.Eyes[preset]??{}
       Object.assign(doc.head,{preset:'ue:Aera',expression,anatomy:{left:values,right:values}})

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Object3D,OrthographicCamera,PerspectiveCamera,Vector3} from 'three'
-import {N,stride,settings,style,validateGroom} from '../../src/hair-studio/curves.js'
-import {commitShape} from '../../src/hair-studio/shape-stroke.js'
-import {sculptStroke} from '../../src/hair-studio/sculpt.js'
+import {N,stride,settings,style,validateGroom} from '../../src/hair-studio/curves.ts'
+import {commitShape} from '../../src/hair-studio/shape-stroke.ts'
+import {sculptStroke} from '../../src/hair-studio/sculpt.ts'
 
 // Five fibers, including one down the part, a hidden guide and one well
 // outside the brush. Fold the ends back over the crown in projection.

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {matchTemplate} from '../../src/conform/match.js'
-import {dentalTemplate,templateOBJ} from '../../src/conform/topology.js'
+import {registerHooks,stripTypeScriptTypes} from 'node:module'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {matchTemplate} from '../../src/conform/match.ts'
+import {dentalTemplate,templateOBJ} from '../../src/conform/topology.ts'
 
 // One gum triangle, one detached edge point and three soft points with
 // identical wetness. The mask alone cannot identify a reordered triangle.
@@ -36,7 +36,7 @@ test('isolated points cannot bridge arches or connect a gum to the lining',()=>{
 })
 test('export and new imports skip legacy records even after an old template import',async()=>{
   const hooks=registerHooks({load(url,context,next){
-    if(!url.endsWith('/conform/topology.js?mouth'))return next(url,context)
+    if(!url.endsWith('/conform/topology.ts?mouth'))return next(url,context)
     const module=source=>'data:text/javascript,'+encodeURIComponent(source).replaceAll("'",'%27')
     const profile=module('export const readComponent='+fixture.toString())
     const memory=module(`
@@ -47,14 +47,14 @@ test('export and new imports skip legacy records even after an old template impo
         return {slot:'teeth',count:7,triangleCount,key,n:++n}
       }
     `)
-    const source=String(next(url,context).source)
+    const source=stripTypeScriptTypes(String(next(url,context).source))
       .replace('import.meta.env?.HUMANOIT_PROFILE_ONLY','true')
-      .replace('../character/direct.js',profile)
-      .replaceAll('../character/compatibility.js',memory)
+      .replace('../character/direct.ts',profile)
+      .replaceAll('../character/compatibility.ts',memory)
     return {format:'module',source,shortCircuit:true}
   }})
   try{
-    const {layout}=await import('../../src/conform/topology.js?mouth')
+    const {layout}=await import('../../src/conform/topology.ts?mouth')
     const t=await layout('teeth')
     assert.equal(t.triangleCount,3)
     assert.equal(await layout('teeth',3),t)
@@ -72,7 +72,7 @@ test('export and new imports skip legacy records even after an old template impo
 
 test('only a matching older dental template is converted, after unit and polygon checks',async()=>{
   const hooks=registerHooks({resolve(specifier,context,next){
-    if(!context.parentURL?.endsWith('/conform/apply.js?dental')||specifier!=='./topology.js')
+    if(!context.parentURL?.endsWith('/conform/apply.ts?dental')||specifier!=='./topology.ts')
       return next(specifier,context)
     const topology=new URL(specifier,context.parentURL).href
     const source=`export * from '${topology}'
@@ -82,7 +82,7 @@ test('only a matching older dental template is converted, after unit and polygon
     return {url:'data:text/javascript,'+encodeURIComponent(source),shortCircuit:true}
   }})
   try{
-    const {preparePart}=await import('../../src/conform/apply.js?dental')
+    const {preparePart}=await import('../../src/conform/apply.ts?dental')
     const db=fixture(),t=dentalTemplate(db)
     const mesh=readOBJ(templateOBJ(t,db.attachments.map(x=>x*10)))
     const original=mesh.positions.slice(),options={units:'mm'}

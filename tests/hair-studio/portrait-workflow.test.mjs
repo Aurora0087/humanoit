@@ -4,8 +4,8 @@ import {mkdtemp,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createService} from '../../services/hair-studio.mjs'
-import {cutBounds,cutSource} from '../../src/hair-studio/trim.js'
-import {N,stride} from '../../src/hair-studio/curves.js'
+import {cutBounds,cutSource} from '../../src/hair-studio/trim.ts'
+import {N,stride} from '../../src/hair-studio/curves.ts'
 
 test('portrait design requests a visible face and complete haircut, with only the optional reference',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'portrait-workflow-'))

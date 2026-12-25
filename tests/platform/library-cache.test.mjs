@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {createLibraryReader,directFile} from '../../src/platform/library-cache.js'
+import {createLibraryReader,directFile} from '../../src/platform/library-cache.ts'
 
 const pin=data=>({bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')})
 function fixture(request){

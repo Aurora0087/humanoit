@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {headScaleRange,fittedHeadScale} from '../../src/head/scale.js'
+import {headScaleRange,fittedHeadScale} from '../../src/head/scale.ts'
 import {preference,setPref} from '../../src/app/preferences.ts'
 
 test('head scale is limited by default and unlocking is a local preference',t=>{

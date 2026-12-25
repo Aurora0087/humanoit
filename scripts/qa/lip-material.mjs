@@ -20,7 +20,7 @@ try{
   await page.addStyleTag({content:'.viewport{position:fixed!important;inset:0 auto auto 0!important;width:464px!important;height:290px!important}'})
   await page.waitForFunction(()=>faceStudio.stage.canvas.clientWidth===464)
   const result=await page.evaluate(async save=>{
-    const {stage:s}=faceStudio,{packLipMap}=await import('/src/lips/map.js')
+    const {stage:s}=faceStudio,{packLipMap}=await import('/src/lips/map.ts')
     const gl=s.canvas.getContext('webgl2'),head={preset:'neutral'}
     Object.assign(s.view,{yaw:0,pitch:0,roll:0,x:0,y:66,height:42})
     const base={...faceStudio.document.look,lipTint:82,lipFeather:18,lipCorners:28,lipFine:82,lipGloss:64,portraitScatter:40}
@@ -73,8 +73,8 @@ try{
   await page.waitForFunction(()=>window.forma?.model&&!forma.loading&&document.documentElement.dataset.ready==='true')
   await studio(page)
   const bake=await page.evaluate(async()=>{
-    const {packLipMap}=await import('/src/lips/map.js')
-    const {exportGeometry,bakeOutfit}=await import('/src/studio/bake.js')
+    const {packLipMap}=await import('/src/lips/map.ts')
+    const {exportGeometry,bakeOutfit}=await import('/src/studio/bake.ts')
     const {stage,s}=forma,{figure,renderer}=stage,{surface}=figure
     const gl=renderer.getContext()
     const bytes=new Uint8Array(512*256*4)

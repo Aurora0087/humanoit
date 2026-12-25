@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {createAnimeEyes} from '../../src/portrait/anime-eyes.js'
+import {createAnimeEyes} from '../../src/portrait/anime-eyes.ts'
 
 const depth=(x,y)=>.4-x*x-y*y*.2
 const vertices=mesh=>mesh.geometry.attributes.position

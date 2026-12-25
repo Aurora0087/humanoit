@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {N,stride} from '../../src/hair-studio/curves.js'
-import {scalpField} from '../../src/hair-studio/scalp-field.js'
-import {contactField} from '../../src/hair-studio/contact.js'
-import {projectStrands} from '../../src/hair-studio/strand-reduction.js'
-import {viewAxes} from '../../src/hair-studio/strand-visibility.js'
+import {N,stride} from '../../src/hair-studio/curves.ts'
+import {scalpField} from '../../src/hair-studio/scalp-field.ts'
+import {contactField} from '../../src/hair-studio/contact.ts'
+import {projectStrands} from '../../src/hair-studio/strand-reduction.ts'
+import {viewAxes} from '../../src/hair-studio/strand-visibility.ts'
 
 const guides=8,count=160
 function source(finish,physics){
@@ -46,7 +46,7 @@ const digest=value=>JSON.stringify(value,(_,v)=>ArrayBuffer.isView(v)?[v.constru
 async function worker(){
   const messages=[],host={postMessage:(data,transfer)=>messages.push(structuredClone(data,{transfer}))}
   globalThis.self=host
-  await import('../../src/hair-studio/strand-preview-worker.js?'+Math.random())
+  await import('../../src/hair-studio/strand-preview-worker.ts?'+Math.random())
   const handler=host.onmessage
   return (data,generation)=>{
     globalThis.self=host
@@ -87,7 +87,7 @@ test('cached rest positions give identical projections for every view',()=>{
 })
 
 test('the preview keeps one worker across settings and ignores replies from the previous settings',async t=>{
-  const {strandPreview}=await import('../../src/hair-studio/strand-preview.js')
+  const {strandPreview}=await import('../../src/hair-studio/strand-preview.ts')
   const saved=['Worker','requestAnimationFrame','cancelAnimationFrame'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)])
   t.after(()=>{for(const [k,d] of saved)if(d)Object.defineProperty(globalThis,k,d);else delete globalThis[k]})
   const threads=[]

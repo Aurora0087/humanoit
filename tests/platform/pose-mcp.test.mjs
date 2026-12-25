@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {registerHooks} from 'node:module'
-import {commands,permission} from '../../src/automation/protocol.js'
-import {run} from '../../src/automation/controls.js'
-import {projectStore} from '../../src/app/project-catalog.js'
+import {commands,permission} from '../../src/automation/protocol.ts'
+import {run} from '../../src/automation/controls.ts'
+import {projectStore} from '../../src/app/project-catalog.ts'
 import {mannequin} from '../fixtures/mannequin.mjs'
 
 const tool='humanoit_set_pose'
@@ -90,9 +90,9 @@ function animated(){
 test('GLB keeps the selected editable frame only after permission and character checks',async t=>{
   // Replace private corrective tables for the synthetic mannequin.
   const hooks=registerHooks({load(url,context,next){
-    if(url.endsWith('/src/posing/solver-data.js'))return {format:'module',shortCircuit:true,
+    if(url.endsWith('/src/posing/solver-data.ts'))return {format:'module',shortCircuit:true,
       source:'export const drivers=[],twists={},count=0,rows=[],columns=[],basis=[],packed=null,predictor=null'}
-    if(url.endsWith('/src/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default {}'}
+    if(url.endsWith('/src/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default {}'}
     return next(url,context)
   }})
   t.after(()=>hooks.deregister())

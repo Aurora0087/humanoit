@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {strFromU8,strToU8,unzipSync,zipSync} from 'fflate'
-import {localDatabase,renamed} from '../../src/platform/web/database.js'
-import {createProjectStore} from '../../src/platform/web/project-store.js'
+import {localDatabase,renamed} from '../../src/platform/web/database.ts'
+import {createProjectStore} from '../../src/platform/web/project-store.ts'
 
 const bundle=name=>zipSync({'project.json':strToU8(JSON.stringify({preset:'asian',name}))})
 const nameOf=bytes=>JSON.parse(strFromU8(unzipSync(bytes)['project.json'])).name

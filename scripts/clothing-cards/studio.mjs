@@ -1,11 +1,11 @@
 import {hosiery} from './hosiery.mjs'
 import * as T from 'three'
 import {dressForm} from './form.mjs'
-import {createGarmentMaterial} from '../../src/clothing/shader.js'
-import {cutPanels} from '../../src/clothing/stretch-fit.js'
-import {addGarmentPreset,makeLook} from '../../src/clothing/atelier.js'
-import {nightLooks,nightPresets} from '../../src/content/night.js'
-import {softboxRadius} from '../../src/studio/softbox.js'
+import {createGarmentMaterial} from '../../src/clothing/shader.ts'
+import {cutPanels} from '../../src/clothing/stretch-fit.ts'
+import {addGarmentPreset,makeLook} from '../../src/clothing/atelier.ts'
+import {nightLooks,nightPresets} from '../../src/content/night.ts'
+import {softboxRadius} from '../../src/studio/softbox.ts'
 const {body,frame}=dressForm()
 const {sin,cos,abs,max,min,PI}=Math
 const rad=PI/180

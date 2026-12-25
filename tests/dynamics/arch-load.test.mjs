@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {archEnergy,attach,footLinks,linkCount,solveArch} from '../../src/dynamics/arch-load.js'
-import {archFoot} from '../../src/extremities/arch-foot.js'
+import {archEnergy,attach,footLinks,linkCount,solveArch} from '../../src/dynamics/arch-load.ts'
+import {archFoot} from '../../src/extremities/arch-foot.ts'
 
 const model=footLinks({span:.14,width:.10,height:.08})
 const zero=[0,0,0,0,0],loads=[62,45,26,22,16]

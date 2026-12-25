@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3} from 'three'
-import {bindCalfLoad} from '../../src/dynamics/calf-load.js'
+import {bindCalfLoad} from '../../src/dynamics/calf-load.ts'
 
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' vs '+y)
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {zipSync,strToU8} from 'fflate'
-import {createProjectStore} from '../../src/platform/web/project-store.js'
+import {createProjectStore} from '../../src/platform/web/project-store.ts'
 
 const file='Petite.humanoit'
 const bundle=name=>zipSync({'project.json':strToU8(JSON.stringify({preset:'asian',name}))})

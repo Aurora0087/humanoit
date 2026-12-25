@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readWig,fitDefaults,fittedGeometry} from '../../src/hair-studio/import.js'
-import {example} from '../../src/hair-studio/example.js'
-import {wigPlacement} from '../../src/hair-studio/wig-fit.js'
+import {readWig,fitDefaults,fittedGeometry} from '../../src/hair-studio/import.ts'
+import {example} from '../../src/hair-studio/example.ts'
+import {wigPlacement} from '../../src/hair-studio/wig-fit.ts'
 
 function wigFile(zUp,scale){
   const {positions,indices}=example()

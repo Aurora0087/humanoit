@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Matrix3} from 'three'
-import {surfaceMirror} from '../../src/character/surface-mirror.js'
-import {mappedPortrait} from '../../src/character/quad-mirror.js'
+import {surfaceMirror} from '../../src/character/surface-mirror.ts'
+import {mappedPortrait} from '../../src/character/quad-mirror.ts'
 import {installSurfaceMirror} from '../../scripts/character-runtime/sculpt-map.mjs'
-import {markerSet} from '../../src/head/landmarks.js'
-import {cheekSites,mirrorVertex,motionMirror} from '../../src/head/symmetry.js'
-import {relaxStroke} from '../../src/head/relax.js'
-import {smoothingStroke} from '../../src/head/smoothing.js'
-import {lipSeam} from '../../src/lips/seam.js'
+import {markerSet} from '../../src/head/landmarks.ts'
+import {cheekSites,mirrorVertex,motionMirror} from '../../src/head/symmetry.ts'
+import {relaxStroke} from '../../src/head/relax.ts'
+import {smoothingStroke} from '../../src/head/smoothing.ts'
+import {lipSeam} from '../../src/lips/seam.ts'
 
 // Two synthetic patches with a small fit residual at one corner. No
 // shared seam or matching winding is needed for the surface query.

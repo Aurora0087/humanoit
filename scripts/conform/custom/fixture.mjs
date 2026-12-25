@@ -2,7 +2,7 @@
 // Deform coordinates analytically, then replace groups of vertices by voxel
 // centroids. The resulting topology has neither a matching vertex count nor
 // a transferable index order. No materials or photographs are needed.
-import {customKeypoints} from '../../../src/conform/custom/presets.js'
+import {customKeypoints} from '../../../src/conform/custom/presets.ts'
 const bell=(v,s)=>Math.exp(-v*v/(s*s))
 export function synthetic(b,{step=0.47,shift=[3.7,-1.15,2.8],scale=0.914,kind='combined',offset=1,faceShape=0,tilt=false}={}){
   const p=b.base,t=b.triangles,q=new Float32Array(p.length)

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {chunks,writeGlb,compactGlb} from '../../src/rig/sparse.js'
+import {chunks,writeGlb,compactGlb} from '../../src/rig/sparse.ts'
 
 function example(reverse){
   const a=[9,8,7,6],b=[5,4,3,2,1,0,0,0],extra=[11,12,13,14]

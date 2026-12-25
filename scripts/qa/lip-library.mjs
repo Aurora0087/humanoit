@@ -40,9 +40,9 @@ try{
   })
   // Create a synthetic personal preset in this isolated browser.
   await page.evaluate(async()=>{
-    const {packLipMap}=await import('/src/lips/map.js')
-    const {captureLipPreset}=await import('/src/lips/recipe.js')
-    const {saveLipPreset}=await import('/src/app/storage.js')
+    const {packLipMap}=await import('/src/lips/map.ts')
+    const {captureLipPreset}=await import('/src/lips/recipe.ts')
+    const {saveLipPreset}=await import('/src/app/storage.ts')
     const sample=captureLipPreset(forma.s)
     sample.anatomy.left.lowerShelf=8
     sample.anatomy.right.lowerUndercut=9
@@ -87,7 +87,7 @@ try{
   await page.locator('.lip-library').getByRole('button',{name:'This project'}).click()
   await pick('Saved sample').waitFor()
   assert.ok(await page.evaluate(async()=>{
-    const {bundle,readProject}=await import('/src/app/storage.js')
+    const {bundle,readProject}=await import('/src/app/storage.ts')
     const state=await readProject(await bundle(forma.s))
     return state.lipLibrary[0].look.lipMap===forma.s.lipLibrary[0].look.lipMap
   }))

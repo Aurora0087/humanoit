@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {families,designSchema} from '../../src/hair-studio/design/schema.js'
-import {designHair,finishDesign} from '../../src/hair-studio/design/fit.js'
-import {authorHair} from '../../src/hair-studio/author.js'
+import {families,designSchema} from '../../src/hair-studio/design/schema.ts'
+import {designHair,finishDesign} from '../../src/hair-studio/design/fit.ts'
+import {authorHair} from '../../src/hair-studio/author.ts'
 import {authorArchive} from '../../scripts/fit/author-hair.mjs'
-import {readStyle} from '../../src/hair-studio/bake.js'
-import {commands,permission} from '../../src/automation/protocol.js'
+import {readStyle} from '../../src/hair-studio/bake.ts'
+import {commands,permission} from '../../src/automation/protocol.ts'
 
 for(const family of families)test('fit editable '+family,()=>{
   const design={family,fringe:'wispy',tuck:'left',rootLength:23}
@@ -122,7 +122,7 @@ test('reference locks round trip without a procedural base or additional curl',(
 })
 
 test('measurement follows named settled guide centers in signed portrait mm',async()=>{
-  const {inspectLocks}=await import('../../src/hair-studio/design/inspect.js')
+  const {inspectLocks}=await import('../../src/hair-studio/design/inspect.ts')
   const src=new Float32Array(2*72)
   for(let i=0;i<src.length;i+=3)src.set([i>=72?.02:0,1.61,.01],i)
   const out=src.slice()

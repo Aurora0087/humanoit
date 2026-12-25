@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Bone} from 'three'
-import {validateRig,rigSignature} from '../../src/rig/schema.js'
-import {fitPoseMix,mixChannels} from '../../src/rig/pose-mix-fit.js'
+import {validateRig,rigSignature} from '../../src/rig/schema.ts'
+import {fitPoseMix,mixChannels} from '../../src/rig/pose-mix-fit.ts'
 import {bindPoseMix} from '../../src/rig/pose-mix.js'
 
 const mix={jawOpen:.85,eyeBlinkRight:.4,mouthSmileLeft:.75,browInnerUp:.9}
@@ -51,7 +51,7 @@ test('joint-only mixer round trips independently of the original neutral signatu
 })
 
 test('reduced models retain their regular morphs while playing a nonlinear fitted mix',async()=>{
-  const {sampleMixShapes}=await import('../../src/rig/pose-mix-fit.js')
+  const {sampleMixShapes}=await import('../../src/rig/pose-mix-fit.ts')
   const head={rawControls:entries.map(x=>x.name),previewPose:()=>r=>Float32Array.of(...vec(...r).slice(0,3))}
   const initial=entries.map(({name},i)=>({name,delta:Float32Array.from(vec(...entries.map((_,j)=>+(i===j))).slice(0,3))}))
   const {shapes,model}=sampleMixShapes(head,{},entries,mix,initial)

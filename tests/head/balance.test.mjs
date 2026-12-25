@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {data,head as rig} from '../../scripts/precision/measure.mjs'
-import {measureHead,solveBalance} from '../../src/precision/balance/solver.js'
-import {links,rf,library} from '../../src/precision/balance/geometry.js'
+import {measureHead,solveBalance} from '../../src/precision/balance/solver.ts'
+import {links,rf,library} from '../../src/precision/balance/geometry.ts'
 
 const read=h=>measureHead(rig,data,h).ratios
 const base={preset:'lena',values:{faceWidth:8,eyeSpace:5,chinLength:12}}

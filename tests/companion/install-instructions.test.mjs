@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {companionCommand} from '../../src/platform/web/install-command.js'
-import {installInstructions} from '../../src/platform/web/install-instructions.js'
+import {companionCommand} from '../../src/platform/web/install-command.ts'
+import {installInstructions} from '../../src/platform/web/install-instructions.ts'
 
 test('AI instructions include the exact verified command and leave approval to the user',()=>{
   const origin='https://editor.test'

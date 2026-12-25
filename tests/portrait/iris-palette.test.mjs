@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {irisPalette,paletteWidth as width,paletteHeight as height} from '../../src/portrait/iris-palette.js'
+import {irisPalette,paletteWidth as width,paletteHeight as height} from '../../src/portrait/iris-palette.ts'
 
 test('iris field covers cool and warm tones from dark to light without seams',()=>{
   const pixels=irisPalette()

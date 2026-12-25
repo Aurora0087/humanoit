@@ -2,14 +2,14 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {Euler,Quaternion,Vector3} from 'three'
-import {footPlacer,reach,standing} from '../../src/motion/foot-place.js'
+import {footPlacer,reach,standing} from '../../src/motion/foot-place.ts'
 
 // The poser needs character tables. Only clips with a T-pose rest use it.
 const hooks=registerHooks({load(url,ctx,next){
-  if(url.endsWith('/src/posing/index.js'))return {format:'module',shortCircuit:true,source:'export function createPoser(){throw Error("Unexpected T-pose")}'}
+  if(url.endsWith('/src/posing/index.ts'))return {format:'module',shortCircuit:true,source:'export function createPoser(){throw Error("Unexpected T-pose")}'}
   return next(url,ctx)
 }})
-const {readMotion}=await import('../../src/motion/external.js')
+const {readMotion}=await import('../../src/motion/external.ts')
 hooks.deregister()
 
 // A small upright figure: joint, parent, place. Its rest frames are turned, so

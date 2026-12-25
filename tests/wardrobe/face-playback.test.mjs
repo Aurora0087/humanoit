@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createTailored} from '../../src/wardrobe/tailor.js'
-import {contactLimit} from '../../src/wardrobe/ease.js'
+import {createTailored} from '../../src/wardrobe/tailor.ts'
+import {contactLimit} from '../../src/wardrobe/ease.ts'
 
 test('face playback reuses only unchanged contact pairs and carries current neck pressure across the seam',()=>{
   // Alternating anchor heights put the two sides of the seam in opposite

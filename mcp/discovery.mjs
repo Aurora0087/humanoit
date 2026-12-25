@@ -1,7 +1,7 @@
 import {isDeepStrictEqual} from 'node:util'
 import {z} from 'zod'
-import {commands} from '../src/automation/protocol.js'
-import {toolCatalog} from '../src/automation/tool-catalog.js'
+import {commands} from '../src/automation/protocol.ts'
+import {toolCatalog} from '../src/automation/tool-catalog.ts'
 
 // Never import code, resolve links, or read a filesystem path from the tab.
 const object=z.looseObject({type:z.literal('object')})

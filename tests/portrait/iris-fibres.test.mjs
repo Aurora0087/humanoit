@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {fibreSize,irisFibres} from '../../src/portrait/iris-fibres.js'
+import {fibreSize,irisFibres} from '../../src/portrait/iris-fibres.ts'
 
 test('nine original irises have distinct, repeatable masks and tangent fields',async()=>{
   const n=fibreSize*fibreSize

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readGLB} from '../../src/conform/geometry.js'
-import {writeGlb} from '../../src/rig/sparse.js'
+import {readGLB} from '../../src/conform/geometry.ts'
+import {writeGlb} from '../../src/rig/sparse.ts'
 
 function fixture(scene){
   const bin=new Uint8Array(Float32Array.of(0,0,0,1,0,0,0,1,0).buffer)

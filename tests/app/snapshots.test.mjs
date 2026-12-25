@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {freeze,sameValue} from '../../src/app/snapshots.js'
+import {freeze,sameValue} from '../../src/app/snapshots.ts'
 
 const character=()=>({
   name:'Synthetic',engine:'epic',targets:{0:170},
@@ -150,7 +150,7 @@ test('live state never takes a snapshot branch by reference',async()=>{
   const {readdir,readFile}=await import('node:fs/promises')
   const root=new URL('../../src/',import.meta.url)
   const found=[]
-  for(const file of await readdir(root,{recursive:true}))if(file.endsWith('.js')){
+  for(const file of await readdir(root,{recursive:true}))if(/\.tsx?$/.test(file)){
     const text=await readFile(new URL(file,root),'utf8')
     for(const line of text.split('\n'))
       if(/\b(ctx\.)?s(\.[\w.]+)?=ctx\.pending\.s\b/.test(line)&&!/(const|let) /.test(line))found.push(file+': '+line.trim())

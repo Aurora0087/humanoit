@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {skinMask} from '../../src/portrait/paint-skin.js'
+import {skinMask} from '../../src/portrait/paint-skin.ts'
 
 // Sample in face-chart coordinates, independent of the output resolution.
 function pixel({data,channels,size},x,y,channel=0){

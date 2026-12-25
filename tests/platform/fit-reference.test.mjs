@@ -6,8 +6,8 @@ import {mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {anchors} from '../../src/precision/solve/surface.js'
-import {png} from '../../src/hair-studio/locks/game-glb.js'
+import {anchors} from '../../src/precision/solve/surface.ts'
+import {png} from '../../src/hair-studio/locks/game-glb.ts'
 
 const cli=fileURLToPath(new URL('../../scripts/precision/fit-reference.mjs',import.meta.url))
 const mesh='v 0 0 1\nv -1 -1 -1\nv 1 -1 -1\nv 0 1 -1\nf 1 2 3\nf 1 3 4\nf 1 4 2\nf 2 4 3\n'
@@ -38,7 +38,7 @@ test('an offline preview and a rotated editor scan share the same registration p
   globalThis.onmessage=null
   globalThis.postMessage=msg=>{if(!msg.message)results.push(msg)}
   t.after(()=>{delete globalThis.onmessage;delete globalThis.postMessage;delete globalThis.conformRoot})
-  await import('../../src/precision/solve/worker.js')
+  await import('../../src/precision/solve/worker.ts')
   await globalThis.onmessage({data:{file:new Blob([mesh])}})
   await globalThis.onmessage({data:{turn:90}})
   assert.deepEqual(results.map(m=>m.sha256),[digest,digest])

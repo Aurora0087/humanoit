@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fitOverlaps,installSculptRefit} from '../../scripts/character-runtime/sculpt-refit.mjs'
-import {sculptPatches} from '../../src/character/sculpt-blend.js'
-import {readArray} from '../../src/character/arrays.js'
+import {sculptPatches} from '../../src/character/sculpt-blend.ts'
+import {readArray} from '../../src/character/arrays.ts'
 
 function fixture(){
   const mean=Float32Array.of(0,0,0, 1,0,0, 1,2,0, 2,3,0, 3,2,0)

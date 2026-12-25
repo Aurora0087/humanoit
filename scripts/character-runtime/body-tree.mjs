@@ -1,5 +1,5 @@
-import {readArray} from '../../src/character/arrays.js'
-import {buildBodyParents,buildBodyTree} from '../../src/character/body-tree.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {buildBodyParents,buildBodyTree} from '../../src/character/body-tree.ts'
 
 const types={offsets:'u4',jointIds:'u2',weights:'f4',parents:'i2',jointRotation:'f8'}
 const bytes=view=>Buffer.from(view.buffer,view.byteOffset,view.byteLength)

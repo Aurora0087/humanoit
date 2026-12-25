@@ -1,5 +1,5 @@
-import {readArray} from '../../src/character/arrays.js'
-import {predictSurface} from '../../src/character/student.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {predictSurface} from '../../src/character/student.ts'
 import {chooseDiagonals} from '../../services/character-body/geometry.mjs'
 
 const bytes=v=>Buffer.from(v.buffer,v.byteOffset,v.byteLength)

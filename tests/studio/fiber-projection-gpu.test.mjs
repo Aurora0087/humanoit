@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {projectFibers,receiverBounds} from '../../src/studio/fiber-projection.js'
-import {projectionQueue} from '../../src/studio/fiber-projection-gpu.js'
+import {projectFibers,receiverBounds} from '../../src/studio/fiber-projection.ts'
+import {projectionQueue} from '../../src/studio/fiber-projection-gpu.ts'
 
 const surface={
   index:{array:[0,1,2,0,2,3,4,5,6,4,6,7]},

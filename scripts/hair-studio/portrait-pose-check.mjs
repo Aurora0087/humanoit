@@ -7,9 +7,9 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'
 import {deserialize} from 'node:v8'
 import {Quaternion,Vector3} from 'three'
-import {hybridHair} from '../../src/hair-studio/locks/render.js'
-import {bakePortraitData} from '../../src/hair-studio/locks/portrait-bake.js'
-import {validatePortraitPose,portraitPoseGLSL,portraitPoseHLSL} from '../../src/hair-studio/locks/portrait-pose.js'
+import {hybridHair} from '../../src/hair-studio/locks/render.ts'
+import {bakePortraitData} from '../../src/hair-studio/locks/portrait-bake.ts'
+import {validatePortraitPose,portraitPoseGLSL,portraitPoseHLSL} from '../../src/hair-studio/locks/portrait-pose.ts'
 
 const args=process.argv.slice(2)
 const folder=resolve(args.find(a=>!a.startsWith('--'))??'output/playwright/hair-portrait')

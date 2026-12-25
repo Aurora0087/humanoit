@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readdir,readFile,stat} from 'node:fs/promises'
-import {communityFile,communityId,communityKinds,communityState,parseCommunity,readCommunity} from '../../src/content/community.js'
-import {maxAccessoryBytes,parseAccessories} from '../../src/content/accessories.js'
+import {communityFile,communityId,communityKinds,communityState,parseCommunity,readCommunity} from '../../src/content/community.ts'
+import {maxAccessoryBytes,parseAccessories} from '../../src/content/accessories.ts'
 import {contentItems} from '../../services/content-catalog.mjs'
-import {accessoryLibrary} from '../../src/content/accessory-library.js'
-import {starter} from '../../src/content/starter.js'
+import {accessoryLibrary} from '../../src/content/accessory-library.ts'
+import {starter} from '../../src/content/starter.ts'
 
 const root=new URL('../../community/',import.meta.url)
 const feet=starter.feet.find(item=>item.identity)

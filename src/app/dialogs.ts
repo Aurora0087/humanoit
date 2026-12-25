@@ -1,26 +1,26 @@
 import {keyHint} from './controls/kbd.ts'
 import {dismissMenu,menuOpen,openMenu,ownsKeys,when,type MenuChoice} from './controls/menu.ts'
-import {translate} from './i18n/engine.js'
+import {translate} from './i18n/engine.ts'
 import type {CharacterState,Context,Engine,Loose} from './types.ts'
 import type {IconName} from './icons.ts'
-import {assetTerms} from './asset-terms.js'
-import {showAbout} from './about.js'
-import {settingsDialog} from './settings/dialog.js'
-import {legacyDraft,assemblyIncludesProject,projectTypes} from './storage.js'
-import {applyStyle,readHairFile} from '../hair-studio/library.js'
-import {hairstyleLimit} from '../platform/hairstyles.js'
-import {isRigged} from '../rig/schema.js'
+import {assetTerms} from './asset-terms.ts'
+import {showAbout} from './about.ts'
+import {settingsDialog} from './settings/dialog.ts'
+import {legacyDraft,assemblyIncludesProject,projectTypes} from './storage.ts'
+import {applyStyle,readHairFile} from '../hair-studio/library.ts'
+import {hairstyleLimit} from '../platform/hairstyles.ts'
+import {isRigged} from '../rig/schema.ts'
 import {$,all,div,h,span,attr,icon,button,tool,select,info,titleRow,download,slug,readFile} from './ui.ts'
-import {engines,faceSettings} from './models.js'
-import {stateFor} from './runtime.js'
-import {sharedKey,draftKey,openFaceDocument,applyFace,faceDocument,faceJSON} from '../precision/document.js'
+import {engines,faceSettings} from './models.ts'
+import {stateFor} from './runtime.ts'
+import {sharedKey,draftKey,openFaceDocument,applyFace,faceDocument,faceJSON} from '../precision/document.ts'
 
-import {presetChoices} from './preset-parts.js'
+import {presetChoices} from './preset-parts.ts'
 import {preference,setPref} from './preferences.ts'
-import {boneNames} from '../rig/bone-names.js'
+import {boneNames} from '../rig/bone-names.ts'
 const profileOnly=import.meta.env?.HUMANOIT_PROFILE_ONLY
-import {hasConversion} from '../character/compatibility.js'
-import {nativeTemplates,templateFittingRecord} from '../character/components.js'
+import {hasConversion} from '../character/compatibility.ts'
+import {nativeTemplates,templateFittingRecord} from '../character/components.ts'
 type Saved={id:string,state:CharacterState}
 export const dismiss=dismissMenu
 const menu=(anchor:HTMLElement,choices:MenuChoice[])=>openMenu(anchor,choices,icon)
@@ -74,7 +74,7 @@ export function bindDialogs(ctx:Context){
       if(!profileOnly)return ctx.conformMesh(file)
       const record=templateFittingRecord(ctx.runtime.root)
       if((!record||hasConversion(record))&&file.size<=128e6){
-        const [{readGeometry},{inferSlot}]=await Promise.all([import('../conform/geometry.js'),import('../conform/apply.js')])
+        const [{readGeometry},{inferSlot}]=await Promise.all([import('../conform/geometry.ts'),import('../conform/apply.ts')])
         let slot
         try{slot=await inferSlot(await readGeometry(file),file.name)}catch{/* Freeform mesh. */}
         if(ctx.loading||state!==ctx.s)return
@@ -87,17 +87,17 @@ export function bindDialogs(ctx:Context){
   }
   ctx.customMesh=async (file?:File,example=false,variant='combined')=>{
     let module
-    try{module=await import('./custom-dialog.js')}
+    try{module=await import('./custom-dialog.ts')}
     catch(error){return ctx.notify('Custom fitting unavailable. Check the character package in Settings → Packages. '+error.message,true)}
     return module.customDialog(ctx,modal,file,example,variant)
   }
   ctx.conformMesh=async (file?:File)=>{
     const record=templateFittingRecord(ctx.runtime.root)
     if(profileOnly&&record){
-      const {inventory}=await import('../character/compatibility.js')
+      const {inventory}=await import('../character/compatibility.ts')
       if(!(await inventory())[record])return ctx.notify('Set up template fitting in Settings → Packages.')
     }
-    const {conformDialog}=await import('./conform-dialog.js')
+    const {conformDialog}=await import('./conform-dialog.ts')
     return conformDialog(ctx,modal,file)
   }
   ctx.menu=anchor=>menu(anchor,ctx.fileChoices())
@@ -203,7 +203,7 @@ export function bindDialogs(ctx:Context){
     const save=(name:string,description:string,ico:IconName,fn:()=>unknown)=>main.append(action(name,description,ico,()=>{close();fn()}))
     let textures='embedded',hair='',cards=''
     const send=(kind:string)=>()=>ctx.task('Preparing export…',async()=>{
-      const {exportAsset}=await import('./export.js')
+      const {exportAsset}=await import('./export.ts')
       await exportAsset(ctx,kind,undefined,{textures:textures!=='none',hair:hair||undefined,cards:cards||undefined} as object)
     })
     const size=button(ctx.resolution+' px',()=>{
@@ -224,7 +224,7 @@ export function bindDialogs(ctx:Context){
     main.append(assetTerms(ctx))
     save('Editable project','Humanoit file with local assets','FileBox',()=>ctx.downloadProject())
     if(ctx.s.engine==='epic')save('Community character','Preset file to propose for the Humanoit library','Upload',async()=>{
-      const [{sharePreset},{thumbnail}]=await Promise.all([import('./community-share.js'),import('./photo.js')])
+      const [{sharePreset},{thumbnail}]=await Promise.all([import('./community-share.ts'),import('./photo.ts')])
       const data=ctx.snapshot(true)
       sharePreset(ctx,'characters',{name:data.name.slice(0,64),data,thumb:await ctx.motion.still(()=>thumbnail(ctx))})
     })

@@ -20,8 +20,8 @@ try{
   await page.goto(url.href)
   await page.waitForFunction(()=>window.forma&&!forma.loading)
   await page.evaluate(async()=>{
-    const {settings}=await import('/src/hair-studio/curves.js')
-    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.js')
+    const {settings}=await import('/src/hair-studio/curves.ts')
+    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.ts')
     forma.edit(s=>{
       s.wardrobe=createWardrobe()
       addGarment(s.wardrobe,'ribbon')
@@ -91,7 +91,7 @@ try{
   assert.equal(workers,2,'Explicit project change must update the loop')
   await button('Dynamic').click()
   await page.evaluate(async()=>{
-    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.js')
+    const {createWardrobe,addGarment}=await import('/src/clothing/wardrobe.ts')
     forma.edit(s=>{
       s.wardrobe=createWardrobe()
       addGarment(s.wardrobe,'sweater')

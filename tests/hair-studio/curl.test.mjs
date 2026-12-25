@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {N,stride,settings,style,validateGroom} from '../../src/hair-studio/curves.js'
-import {curlStroke,commitCurl,presets} from '../../src/hair-studio/lock-curl.js'
-import {curlSchema} from '../../src/hair-studio/design/schema.js'
-import {designHair} from '../../src/hair-studio/design/fit.js'
-import {authorHair} from '../../src/hair-studio/author.js'
-import {commands,permission} from '../../src/automation/protocol.js'
+import {N,stride,settings,style,validateGroom} from '../../src/hair-studio/curves.ts'
+import {curlStroke,commitCurl,presets} from '../../src/hair-studio/lock-curl.ts'
+import {curlSchema} from '../../src/hair-studio/design/schema.ts'
+import {designHair} from '../../src/hair-studio/design/fit.ts'
+import {authorHair} from '../../src/hair-studio/author.ts'
+import {commands,permission} from '../../src/automation/protocol.ts'
 
 const groups=[{name:'Left',guides:[0,1]},{name:'Right',guides:[2,3]}]
 const out=Float32Array.from({length:stride*4},(_,k)=>{

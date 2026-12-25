@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Group,Matrix4,Mesh,Vector3} from 'three'
-import {eyeAccessories} from '../../src/portrait/anime-accessories.js'
-import {garmentMeshes} from '../../src/studio/garment-meshes.js'
+import {eyeAccessories} from '../../src/portrait/anime-accessories.ts'
+import {garmentMeshes} from '../../src/studio/garment-meshes.ts'
 
 test('eye attachments follow the alternate bridge during a head turn and restore exactly',()=>{
   const rig={group:new Group(),eyeSeat:new Vector3(0,.42,.4)}

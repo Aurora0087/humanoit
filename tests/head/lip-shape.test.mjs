@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {data,head,rest} from '../../scripts/precision/measure.mjs'
-import {lipProfiles} from '../../src/head/lip-shape.js'
-import {regionalPresets} from '../../src/precision/region-presets.js'
-import {sliders} from '../../src/precision/solve/parameters.js'
-import {folded} from '../../src/precision/solve/step.js'
-import {faceDocument,parseFace} from '../../src/precision/document.js'
+import {lipProfiles} from '../../src/head/lip-shape.ts'
+import {regionalPresets} from '../../src/precision/region-presets.ts'
+import {sliders} from '../../src/precision/solve/parameters.ts'
+import {folded} from '../../src/precision/solve/step.ts'
+import {faceDocument,parseFace} from '../../src/precision/document.ts'
 
 const both=(left,right={...left})=>({left,right})
 const pose=(anatomy,expression={},preset='neutral')=>head.apply(rest,{anatomy,expression,preset}).head

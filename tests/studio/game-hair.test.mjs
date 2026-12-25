@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {gameHair} from '../../src/studio/game-hair.js'
-import {classicShell} from '../../src/hair-studio/locks/game-shell.js'
-import {N,stride,settings} from '../../src/hair-studio/curves.js'
-import {lids} from '../../src/portrait/cornea.js'
+import {gameHair} from '../../src/studio/game-hair.ts'
+import {classicShell} from '../../src/hair-studio/locks/game-shell.ts'
+import {N,stride,settings} from '../../src/hair-studio/curves.ts'
+import {lids} from '../../src/portrait/cornea.ts'
 
 function closed(g){
   const edges=new Set(),indices=g.index.array,n=g.attributes.position.count

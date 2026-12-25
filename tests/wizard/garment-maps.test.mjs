@@ -3,16 +3,16 @@ import {registerHooks} from 'node:module'
 import test from 'node:test'
 import {Group,Mesh} from 'three'
 import {unzlibSync} from 'fflate'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {addGarment,createWardrobe,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {textileMaps} from '../../src/clothing/project-textile.js'
-import {linearPng} from '../../src/platform/linear-png.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {addGarment,createWardrobe,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {textileMaps} from '../../src/clothing/project-textile.ts'
+import {linearPng} from '../../src/platform/linear-png.ts'
 
 const hooks=registerHooks({load(url,ctx,next){
-  if(url.endsWith('/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default {}'}
+  if(url.endsWith('/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default {}'}
   return next(url,ctx)
 }})
-const {createGarmentMaterial,updateGarmentMaterial}=await import('../../src/clothing/shader.js')
+const {createGarmentMaterial,updateGarmentMaterial}=await import('../../src/clothing/shader.ts')
 hooks.deregister()
 
 const encoded=value=>Buffer.from(linearPng(Uint8Array.of(value),1,1)).toString('base64')

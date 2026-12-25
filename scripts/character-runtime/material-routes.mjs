@@ -1,8 +1,8 @@
 import {lstat,readFile,readdir,realpath} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {join,resolve} from 'node:path'
-import {maskNames} from '../../src/portrait/mask-source.js'
-import {componentRoute} from '../../src/character/components.js'
+import {maskNames} from '../../src/portrait/mask-source.ts'
+import {componentRoute} from '../../src/character/components.ts'
 
 export async function mountMaterials(home,routes,fitted=false){
   const dir=resolve(home,'PrivateAssets/Materials')

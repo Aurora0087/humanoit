@@ -5,7 +5,7 @@ import {test} from 'node:test'
 import {companionObject,hostedDownload} from '../../deploy/bucket.mjs'
 import {webServer} from '../../deploy/web.mjs'
 import {publishArchive} from '../../scripts/publish-companion.mjs'
-import {companionCommand} from '../../src/platform/web/install-command.js'
+import {companionCommand} from '../../src/platform/web/install-command.ts'
 
 const bytes=Buffer.from('test package')
 const sha256=createHash('sha256').update(bytes).digest('hex')

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pigmentMark} from '../../scripts/fit/portrait-mark.mjs'
-import {mapSize as N,packFaceMap,unpackFaceMap} from '../../src/skin/face-map.js'
+import {mapSize as N,packFaceMap,unpackFaceMap} from '../../src/skin/face-map.ts'
 
 const raw=new Uint8Array(N*N*3).fill(22)
 const look={faceMap:packFaceMap(raw),shade:'studio',skinSource:'studio',skinMapDepth:100}

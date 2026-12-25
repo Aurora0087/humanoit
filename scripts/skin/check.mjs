@@ -16,7 +16,7 @@ try{
    const {v,show}=window.review
    show('asian')
    const {orbit,camera,renderer,figure}=v
-   const {cameraTools}=await import('/src/studio/view.js')
+   const {cameraTools}=await import('/src/studio/view.ts')
    cameraTools(v,document.querySelector('#view')).focus('head','front',false)
    const gl=renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info')
    const frames=[]

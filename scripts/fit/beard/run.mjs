@@ -58,9 +58,9 @@ try{
  await page.waitForFunction(()=>window.humanoit?.stage?.model&&document.documentElement.dataset.ready==='true',null,{timeout:80000})
  await page.evaluate(async()=>{
   window.lab=window.humanoit
-  const {readProject}=await import('/src/app/storage.js')
-  const {beardCut,beardPatch,retainedStrokes}=await import('/src/portrait/beard-fit.js')
-  const {upperLipLoop}=await import('/src/portrait/pigment.js')
+  const {readProject}=await import('/src/app/storage.ts')
+  const {beardCut,beardPatch,retainedStrokes}=await import('/src/portrait/beard-fit.ts')
+  const {upperLipLoop}=await import('/src/portrait/pigment.ts')
   window.upper=upperLipLoop
   window.loadFile=async(name)=>{
    const s=await readProject(new Uint8Array(await (await fetch('/'+name+'.humanoit')).arrayBuffer()),lab.library)
@@ -77,9 +77,9 @@ try{
    lab.draw()
    return patch
   }
-  const {captureViews,projectionKey}=await import('/src/automation/controls.js')
-  const {photo}=await import('/src/app/photo.js')
-  const {plantFacialRoots,rootCoverage}=await import('/src/portrait/facial-roots.js')
+  const {captureViews,projectionKey}=await import('/src/automation/controls.ts')
+  const {photo}=await import('/src/app/photo.ts')
+  const {plantFacialRoots,rootCoverage}=await import('/src/portrait/facial-roots.ts')
   window.plant=(extended=false)=>plantFacialRoots(lab.body,false,extended)
   window.coverage=rootCoverage
   globalThis.snap=(angle,n=1050)=>{

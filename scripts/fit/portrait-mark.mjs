@@ -3,8 +3,8 @@
 // {x,y,radius,amount}). Use original image pixels, including the editor's
 // mirror setting, before board zoom or pan. Inspect preview.png (a data URL,
 // before at left and after at right). Call preview.apply() only to keep it.
-import {mapSize as N,unpackFaceMap,packFaceMap} from '../../src/skin/face-map.js'
-import {confidence,location} from '../../src/app/appearance/transfer.js'
+import {mapSize as N,unpackFaceMap,packFaceMap} from '../../src/skin/face-map.ts'
+import {confidence,location} from '../../src/app/appearance/transfer.ts'
 
 export function pigmentMark(look,uv,photo,{x,y,radius,amount},width,height){
   if(!look.faceMap||!(look.skinMapDepth>0)||(look.skinSource??'studio')!=='studio'||look.shade!=='studio'||look.renderStyle==='anime')
@@ -59,8 +59,8 @@ export async function previewMark(ctx,mark){
       throw Error('Editor busy or changed. Preview again.')
   }
   check()
-  const {detect}=await import('../../src/app/auto-align/detect.js')
-  const {projection,probe}=await import('../../src/app/appearance/projection.js')
+  const {detect}=await import('../../src/app/auto-align/detect.ts')
+  const {projection,probe}=await import('../../src/app/appearance/projection.ts')
   const data=await detect(img,true,item.flip)
   check()
   if(data.error)throw Error(data.error)

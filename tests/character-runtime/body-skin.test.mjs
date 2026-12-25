@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {balanceBind,installBodySkin} from '../../scripts/character-runtime/body-skin.mjs'
-import {skinForShape} from '../../src/posing/skin.js'
+import {skinForShape} from '../../src/posing/skin.ts'
 
 function sample(){
   return {

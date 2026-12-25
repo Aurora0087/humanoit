@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BoxGeometry} from 'three'
-import {columns,overlap} from '../../src/precision/solve/head-volume.js'
-import {registeredFrames} from '../../src/wizard/comparison.js'
-import {commands} from '../../src/automation/wizard-protocol.js'
-import {headStamp} from '../../src/wizard/head.js'
+import {columns,overlap} from '../../src/precision/solve/head-volume.ts'
+import {registeredFrames} from '../../src/wizard/comparison.ts'
+import {commands} from '../../src/automation/wizard-protocol.ts'
+import {headStamp} from '../../src/wizard/head.ts'
 
 function box(height,offset=0){
   const mesh=new BoxGeometry(110,height,180).translate(0,offset,-40)

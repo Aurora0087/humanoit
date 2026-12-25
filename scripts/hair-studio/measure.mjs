@@ -8,16 +8,16 @@ import {unzipSync, strFromU8} from 'fflate'
 import {Group} from 'three'
 import {rig} from '../../scripts/qa/shape.mjs'
 import {registerHooks} from 'node:module'
-import {blendContacts} from '../../src/hair-studio/follower-contact.js'
-import {N} from '../../src/hair-studio/curves.js'
+import {blendContacts} from '../../src/hair-studio/follower-contact.ts'
+import {N} from '../../src/hair-studio/curves.ts'
 
 // Time the existing solver and field builder independently in this process.
 // The wrapper only changes the two function exports in memory. Node 24+.
 const timers = globalThis.hairBenchmarkTimers = {}
 const hook = registerHooks({load(url, context, next){
   const loaded=next(url,context)
-  const name=url.endsWith('/hair-studio/contact.js')?'contactField':
-    url.endsWith('/hair-studio/dynamics.js')?'simulate':null
+  const name=url.endsWith('/hair-studio/contact.ts')?'contactField':
+    url.endsWith('/hair-studio/dynamics.ts')?'simulate':null
   if(!name)return loaded
   const signature='export function '+name+'('
   const source=Buffer.from(loaded.source).toString()
@@ -27,8 +27,8 @@ const hook = registerHooks({load(url, context, next){
     'const result=original(...args), step=result.step; result.step=(...x)=>{const t=performance.now(); step(...x); globalThis.hairBenchmarkTimers.physicsMs+=performance.now()-t}; return result'
   return {...loaded,source:source.replace(signature,'function original(')+'\nexport function '+name+'(...args){'+wrap+'}\n'}
 }})
-const {hairStudio}=await import('../../src/hair-studio/index.js')
-const {previewHair,fitLoopJoin}=await import('../../src/hair-studio/preview.js')
+const {hairStudio}=await import('../../src/hair-studio/index.ts')
+const {previewHair,fitLoopJoin}=await import('../../src/hair-studio/preview.ts')
 hook.deregister()
 const path=process.argv[2]
 assert.ok(path,'Provide a .hair file to measure')

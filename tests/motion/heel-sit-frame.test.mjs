@@ -6,14 +6,14 @@ import {mannequin} from '../fixtures/mannequin.mjs'
 // The solver needs no trained corrective data for a synthetic body. Stub
 // the private tables so this runs without a character package.
 registerHooks({load(url,context,next){
-  if(url.endsWith('/src/posing/solver-data.js'))return {format:'module',shortCircuit:true,
+  if(url.endsWith('/src/posing/solver-data.ts'))return {format:'module',shortCircuit:true,
     source:'export const drivers=[],twists={},count=0,rows=[],columns=[],basis=[],packed=null,predictor=null'}
-  if(url.endsWith('/src/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default {}'}
+  if(url.endsWith('/src/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default {}'}
   return next(url,context)
 }})
-const {animateIdentity}=await import('../../src/motion/frame.js')
-const {footTests}=await import('../../src/motion/foot-tests.js')
-const {createPoser}=await import('../../src/posing/index.js')
+const {animateIdentity}=await import('../../src/motion/frame.ts')
+const {footTests}=await import('../../src/motion/foot-tests.ts')
+const {createPoser}=await import('../../src/posing/index.ts')
 const {normals}=await import('../../src/math/mesh.js')
 
 function keep(id){

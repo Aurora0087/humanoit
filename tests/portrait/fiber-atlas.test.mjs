@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {castProjection} from '../../src/portrait/fiber-cast.js'
-import {fiberShadows} from '../../src/portrait/fiber-shadow.js'
-import {fiberState,lightFibers,updateFiberFrame} from '../../src/portrait/fiber-light.js'
-import {ribbonGeometry} from '../../src/portrait/fiber-ribbon.js'
+import {castProjection} from '../../src/portrait/fiber-cast.ts'
+import {fiberShadows} from '../../src/portrait/fiber-shadow.ts'
+import {fiberState,lightFibers,updateFiberFrame} from '../../src/portrait/fiber-light.ts'
+import {ribbonGeometry} from '../../src/portrait/fiber-ribbon.ts'
 
 function fixture(){
   const scene=new T.Scene(),face=new T.Group(),body=new T.Mesh(undefined,new T.MeshStandardMaterial())

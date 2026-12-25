@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {normalizeSavedProject,recoverSources} from '../../src/app/legacy-project.js'
-import {project} from '../../src/app/models.js'
-import {bundle,normalizeProject,readProject} from '../../src/app/storage.js'
-import {rigSignature,detachRig} from '../../src/rig/schema.js'
-import {cameraDefaults} from '../../src/app/reference-data.js'
+import {normalizeSavedProject,recoverSources} from '../../src/app/legacy-project.ts'
+import {project} from '../../src/app/models.ts'
+import {bundle,normalizeProject,readProject} from '../../src/app/storage.ts'
+import {rigSignature,detachRig} from '../../src/rig/schema.ts'
+import {cameraDefaults} from '../../src/app/reference-data.ts'
 
 async function example(preset='ue:Test'){
   const doc=project('neutral','epic')
@@ -65,8 +65,8 @@ test('only complete legacy orthographic camera records get default frame and piv
 
 test('recovery copies only verified identity assets and stays atomic on damage',async()=>{
   const {zipSync,strToU8}=await import('fflate')
-  const {fingerprint}=await import('../../src/state/source.js')
-  const {recoverBundle}=await import('../../src/app/project-recovery.js')
+  const {fingerprint}=await import('../../src/state/source.ts')
+  const {recoverBundle}=await import('../../src/app/project-recovery.ts')
   const donor=await example(),files={}
   for(const [i,a] of Object.values(donor.attachments).entries()){
     const bytes=new Uint8Array(128).fill(i+1)
@@ -85,7 +85,7 @@ test('recovery copies only verified identity assets and stays atomic on damage',
   assert.deepEqual(empty,{})
 })
 test('only older DNA attachments need validation schemas and fake records are rejected',async()=>{
-  const {schemasFor,prepareMigration,pins}=await import('../../src/character/project-migration.js')
+  const {schemasFor,prepareMigration,pins}=await import('../../src/character/project-migration.ts')
   const s=project('neutral','epic')
   assert.equal(await prepareMigration(s),false)
   s.attachments={body:{format:'creator-body'},face:{format:'humanoit-face-fit'}}
@@ -99,7 +99,7 @@ test('only older DNA attachments need validation schemas and fake records are re
 })
 
 test('embedded bodies open and save without a local schema or Companion',async()=>{
-  const {prepareMigration,includeMigration,pins}=await import('../../src/character/project-migration.js')
+  const {prepareMigration,includeMigration,pins}=await import('../../src/character/project-migration.ts')
   const state=project('neutral','epic')
   const id='a'.repeat(64)
   state.attachments.body={id,name:'body.dna'}
@@ -113,8 +113,8 @@ test('embedded bodies open and save without a local schema or Companion',async()
 })
 
 test('separate body vertices follow welded quad corners and reject conflicting seams',async()=>{
-  const {bodyCorrespondence}=await import('../../src/dna/import-layout.js')
-  const {Writer}=await import('../../src/dna/format.js')
+  const {bodyCorrespondence}=await import('../../src/dna/import-layout.ts')
+  const {Writer}=await import('../../src/dna/format.ts')
   const w=new Writer()
   for(let i=0;i<3;i++){
     w.u32(6)
@@ -133,8 +133,8 @@ test('separate body vertices follow welded quad corners and reject conflicting s
 })
 
 test('invalid embedded DNA cannot supply its own reference or paint chart',async()=>{
-  const {needsFaceRecord,projectPaintLayout,faceImportLayout,bodyImportLayout,parts}=await import('../../src/dna/import-layout.js')
-  const {assemble,directory}=await import('../../src/dna/format.js')
+  const {needsFaceRecord,projectPaintLayout,faceImportLayout,bodyImportLayout,parts}=await import('../../src/dna/import-layout.ts')
+  const {assemble,directory}=await import('../../src/dna/format.ts')
   const fake=assemble(parts,Object.fromEntries(Object.keys(parts).map(k=>[k,new Uint8Array(12)])))
   const {layers}=directory(fake)
   assert.equal(await needsFaceRecord(fake),true)

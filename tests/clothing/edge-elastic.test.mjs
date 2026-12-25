@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {createGarment} from '../../src/clothing/wardrobe.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {decodeMotion,garmentInput} from '../../src/clothing/nedo.js'
-import {drapeKey} from '../../src/clothing/drape.js'
-import {solveKey} from '../../src/clothing/solve-cache.js'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {decodeMotion,garmentInput} from '../../src/clothing/nedo.ts'
+import {drapeKey} from '../../src/clothing/drape.ts'
+import {solveKey} from '../../src/clothing/solve-cache.ts'
 
 // Put a closed collision surface behind the free-hanging swatch.
 const anchor=Float32Array.of(0,1.3,-.5,.1,1.3,-.5,0,1.4,-.5,0,1.3,-.4)

@@ -1,9 +1,9 @@
-import {spatialParents} from '../../src/character/spatial.js'
+import {spatialParents} from '../../src/character/spatial.ts'
 import {decodeOrder} from './order.mjs'
 import {assemble,subdivide} from './topology.mjs'
 import {unwrap} from './layout/unwrap.mjs'
 import {combine} from './layout/combine.mjs'
-import {triangulate} from '../../src/character/surface.js'
+import {triangulate} from '../../src/character/surface.ts'
 
 // No material or texture data enters surface reconstruction.
 export function nativeSurface({base,blocks,traversal}){

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {commands} from '../../src/automation/headfit-protocol.js'
-import {headFit,cleanup} from '../../src/automation/headfit.js'
+import {commands} from '../../src/automation/headfit-protocol.ts'
+import {headFit,cleanup} from '../../src/automation/headfit.ts'
 
 const marks=[[301,351],[403,356],[499,357],[608,356],[451,440],[451,465],[443,612]]
 const pixelReport=value=>({
@@ -97,7 +97,7 @@ test('no accepted motion-safe step produces metrics but no apply token',async()=
 })
 
 test('the scan overview requires both file and capture grants',async t=>{
-  const {runEditorCommand}=await import('../../src/automation/editor.js')
+  const {runEditorCommand}=await import('../../src/automation/editor.ts')
   const old=globalThis.document
   globalThis.document={querySelector:()=>null}
   t.after(()=>{if(old)globalThis.document=old;else delete globalThis.document})

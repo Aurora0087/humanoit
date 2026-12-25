@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {legCover} from '../../src/extremities/leg-cover.js'
-import {enclosedVolume} from '../../src/extremities/calf-layers.js'
+import {legCover} from '../../src/extremities/leg-cover.ts'
+import {enclosedVolume} from '../../src/extremities/calf-layers.ts'
 
 test('seating a thin ray does not collapse two cortical faces onto the same skin witness',()=>{
   const surface=new Float32Array([-.08,0,-.08, -.08,0,.08, .08,0,.08, .08,0,-.08])

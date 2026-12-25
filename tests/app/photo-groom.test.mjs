@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mapSize as n} from '../../src/skin/face-map.js'
-import {normalizeProject} from '../../src/app/storage.js'
-import {project} from '../../src/app/models.js'
-import {location} from '../../src/app/appearance/transfer.js'
-import {normalizeGroomPhoto,photoGrids,samplePhoto} from '../../src/portrait/photo-field.js'
-import {createGroomSampler} from '../../src/portrait/face-groom.js'
-import {browField,browResidual,browTrials,hairEvidence} from '../../src/app/auto-align/brow-field.js'
-import {lowerEvidence,lowerLoss,preserveMustache,searchLowerHair,selectedHair} from '../../src/app/auto-align/lower-hair-fit.js'
+import {mapSize as n} from '../../src/skin/face-map.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
+import {project} from '../../src/app/models.ts'
+import {location} from '../../src/app/appearance/transfer.ts'
+import {normalizeGroomPhoto,photoGrids,samplePhoto} from '../../src/portrait/photo-field.ts'
+import {createGroomSampler} from '../../src/portrait/face-groom.ts'
+import {browField,browResidual,browTrials,hairEvidence} from '../../src/app/auto-align/brow-field.ts'
+import {lowerEvidence,lowerLoss,preserveMustache,searchLowerHair,selectedHair} from '../../src/app/auto-align/lower-hair-fit.ts'
 
 const bounds=()=>[-55,-69]
 const edges=[-1,1].flatMap(side=>Array.from({length:25},(_,i)=>{

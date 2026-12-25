@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,BufferGeometry} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {HEAD,JOINTS} from '../../src/head/archive.js'
-import {precisionLayer} from '../../src/head/precision.js'
-import {point,skinSamples} from '../../src/precision/solve/surface.js'
+import {HEAD,JOINTS} from '../../src/head/archive.ts'
+import {precisionLayer} from '../../src/head/precision.ts'
+import {point,skinSamples} from '../../src/precision/solve/surface.ts'
 import {refinePoints} from '../../scripts/precision/refine-points.mjs'
 
 // A patch of regularly triangulated skin exercises the real sample split,

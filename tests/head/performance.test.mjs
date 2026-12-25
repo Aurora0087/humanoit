@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {expressionMap,evaluateChannels} from '../../src/head/rig.js'
-import {facialActions,performanceSettings,performanceControls,faceSample} from '../../src/head/performance.js'
-import {cheekCorrective} from '../../src/head/smile.js'
-import {shapeDifference} from '../../src/rig/pose-review.js'
+import {expressionMap,evaluateChannels} from '../../src/head/rig.ts'
+import {facialActions,performanceSettings,performanceControls,faceSample} from '../../src/head/performance.ts'
+import {cheekCorrective} from '../../src/head/smile.ts'
+import {shapeDifference} from '../../src/rig/pose-review.ts'
 
 const raw=['jawOpen','mouthCornerPullL','mouthCornerPullR','eyeCheekRaiseL','eyeCheekRaiseR',
   'eyeBlinkL','eyeBlinkR','mouthDimpleL','mouthDimpleR','browRaiseInL','browRaiseOuterL',
@@ -98,7 +98,7 @@ test('cheek compression follows fitted proportions without moving the seam, eyes
 })
 
 test('diagnostics combine overlapping controls and compare against saved data, never a regenerated target',async()=>{
-  const {compareRigPoses,combinedChannels}=await import('../../src/rig/pose-review.js')
+  const {compareRigPoses,combinedChannels}=await import('../../src/rig/pose-review.ts')
   const head={
     rawControls:['smile','lift'],
     previewPose:()=>raw=>Float32Array.of(.01*raw[0]**2,.01*raw[1],0),

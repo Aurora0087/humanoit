@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {triangulate} from '../../src/character/surface.js'
+import {triangulate} from '../../src/character/surface.ts'
 import {registerHooks} from 'node:module'
 import {normals} from '../../src/math/mesh.js'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {surfaceTemplate,nativeChart} from '../../src/conform/surface-template.js'
-import {flowShading,surfaceFlow} from '../../src/character/surface-flow.js'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {surfaceTemplate,nativeChart} from '../../src/conform/surface-template.ts'
+import {flowShading,surfaceFlow} from '../../src/character/surface-flow.ts'
 import {installSurfaceFlow} from '../../scripts/character-runtime/surface-flow.mjs'
 
 // Two stretched hexagon halves with an outer ring. Each endpoint of the
@@ -111,7 +111,7 @@ test('both OBJ polygon revisions import with the fitted UVs and no migration arc
   const prior=surfaceTemplate(nativeChart({...body,surfaceFlow:undefined,layoutBytes:bytes}),'head')
   const module=source=>'data:text/javascript,'+encodeURIComponent(source).replaceAll("'",'%27')
   const runtime=module(`
-    import {triangulate} from '${new URL('../../src/character/surface.js',import.meta.url)}'
+    import {triangulate} from '${new URL('../../src/character/surface.ts',import.meta.url)}'
     ${patch}
     export function readComponent(){
       const b=patch()
@@ -120,17 +120,17 @@ test('both OBJ polygon revisions import with the fitted UVs and no migration arc
     }
   `)
   const hooks=registerHooks({load(url,ctx,next){
-    if(!url.endsWith('/conform/apply.js?flow')&&!url.endsWith('/conform/topology.js?flow'))return next(url,ctx)
+    if(!url.endsWith('/conform/apply.ts?flow')&&!url.endsWith('/conform/topology.ts?flow'))return next(url,ctx)
     const out=next(url,ctx)
-    return {...out,source:String(out.source).replace('./topology.js','./topology.js?flow')
+    return {...out,source:String(out.source).replace('./topology.ts','./topology.ts?flow')
       .replace('import.meta.env?.HUMANOIT_PROFILE_ONLY','true')
-      .replace('../character/components.js',module('export const nativeTemplates=true'))
-      .replace('../character/direct.js',runtime)
-      .replaceAll('../character/compatibility.js',module('throw Error("Unexpected archive request")'))}
+      .replace('../character/components.ts',module('export const nativeTemplates=true'))
+      .replace('../character/direct.ts',runtime)
+      .replaceAll('../character/compatibility.ts',module('throw Error("Unexpected archive request")'))}
   }})
   try{
-    const {layout,templateOBJ}=await import('../../src/conform/topology.js?flow')
-    const {preparePart}=await import('../../src/conform/apply.js?flow')
+    const {layout,templateOBJ}=await import('../../src/conform/topology.ts?flow')
+    const {preparePart}=await import('../../src/conform/apply.ts?flow')
     const current=await layout('head')
     const points=body.base.slice(0,18).with(2,.2)
     assert.notEqual(templateOBJ(current,points),templateOBJ(prior,points))

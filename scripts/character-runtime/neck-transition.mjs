@@ -1,6 +1,6 @@
 // Offline refinement of the private collar band. Never update a user's
 // installed head, saved positions or body controls.
-import {neckPortrait} from '../../src/character/neck-transition.js'
+import {neckPortrait} from '../../src/character/neck-transition.ts'
 
 // A single representable step toward local diffusion. Use the secant
 // through the two rigid islands as a weak prior on flat neighborhoods.

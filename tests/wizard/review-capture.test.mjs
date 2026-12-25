@@ -1,18 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Box3,BoxGeometry,Group,Mesh,Scene,Vector3} from 'three'
-import {captureBranch,reviewFrame,reviewLook} from '../../src/automation/review-capture.js'
-import {reviewFrames,reviewCameras,reviewBounds} from '../../src/automation/review-render.js'
+import {captureBranch,reviewFrame,reviewLook} from '../../src/automation/review-capture.ts'
+import {reviewFrames,reviewCameras,reviewBounds} from '../../src/automation/review-render.ts'
 
-import {checkOutfit,checkDrape,reviewOutfit} from '../../src/automation/review-outfit.js'
-import {createGarment} from '../../src/clothing/wardrobe.js'
+import {checkOutfit,checkDrape,reviewOutfit} from '../../src/automation/review-outfit.ts'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
 import {templateOptions} from '../clothing/project-geometry-fixture.mjs'
-import {restFit,samePose} from '../../src/clothing/rest-fit.js'
-import {createLoose} from '../../src/clothing/loose.js'
-import {packDrape} from '../../src/clothing/drape.js'
-import {createPoser} from '../../src/posing/index.js'
-import {templates,templateRotations} from '../../src/posing/templates.js'
-import {bindApparel} from '../../src/wizard/apparel-binding.js'
+import {restFit,samePose} from '../../src/clothing/rest-fit.ts'
+import {createLoose} from '../../src/clothing/loose.ts'
+import {packDrape} from '../../src/clothing/drape.ts'
+import {createPoser} from '../../src/posing/index.ts'
+import {templates,templateRotations} from '../../src/posing/templates.ts'
+import {bindApparel} from '../../src/wizard/apparel-binding.ts'
 
 const options={signal:new AbortController().signal,guard(){}}
 test('branch looks remove outfit and headwear without changing the saved hair or clothing',()=>{
@@ -83,9 +83,9 @@ test('Chrome renders the standard opaque fitting set on a synthetic shape',{skip
   const {build}=await import('esbuild')
   const {chromium}=await import('playwright-core')
   const bundle=await build({stdin:{contents:`
-    export * from './src/automation/review-render.js'
-    export {createSurface,studioLook} from './src/studio/fabric.js'
-    export {makeLight} from './src/studio/rig-light.js'
+    export * from './src/automation/review-render.ts'
+    export {createSurface,studioLook} from './src/studio/fabric.ts'
+    export {makeLight} from './src/studio/rig-light.ts'
     export * as T from 'three'
   `,resolveDir:process.cwd()},bundle:true,write:false,format:'esm'})
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
@@ -97,7 +97,7 @@ test('Chrome renders the standard opaque fitting set on a synthetic shape',{skip
     {body:bundle.outputFiles[0].text,contentType:'text/javascript'}:{body:'<title>Review</title>',contentType:'text/html'}))
   await page.goto('https://editor.test/')
   const values=await page.evaluate(async()=>{
-    const {T,createSurface,studioLook,makeLight,reviewFrames}=await import('/render.js')
+    const {T,createSurface,studioLook,makeLight,reviewFrames}=await import('/render.ts')
     const renderer=new T.WebGLRenderer(),scene=new T.Scene(),light=makeLight(scene)
     light.setMood('daylight')
     const geometry=new T.BoxGeometry(.24,1.7,.14).translate(0,.85,0)

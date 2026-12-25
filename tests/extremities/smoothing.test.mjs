@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {normals,topology} from '../../src/math/mesh.js'
-import {digitNormals,digitSmoothing,flexorSprings} from '../../src/extremities/smoothing.js'
-import {createFolds} from '../../src/extremities/folds.js'
-import {fingers,toes} from '../../src/extremities/controls.js'
+import {digitNormals,digitSmoothing,flexorSprings} from '../../src/extremities/smoothing.ts'
+import {createFolds} from '../../src/extremities/folds.ts'
+import {fingers,toes} from '../../src/extremities/controls.ts'
 
 // Two adjoining non-planar quads. Vertices 1 and 4 each lose a diagonal
 // and gain another. An isolated point has no smoothing force.

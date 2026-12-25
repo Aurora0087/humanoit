@@ -6,14 +6,14 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
 import {chromium} from 'playwright-core'
-import {controls,lashes,allPresets} from '../../src/head/catalog.js'
-import {anatomy} from '../../src/head/anatomy.js'
-import {skinControls} from '../../src/skin/parameters.js'
-import {appearanceControls} from '../../src/portrait/complexion.js'
-import {accents} from '../../src/portrait/accents.js'
-import {eyeFields,opticalKeys,paintEye} from '../../src/portrait/eye-settings.js'
-import {checkedMakeup,makeupDefaults} from '../../src/portrait/makeup.js'
-import {lashSettings,lashDefaults} from '../../src/portrait/head-properties.js'
+import {controls,lashes,allPresets} from '../../src/head/catalog.ts'
+import {anatomy} from '../../src/head/anatomy.ts'
+import {skinControls} from '../../src/skin/parameters.ts'
+import {appearanceControls} from '../../src/portrait/complexion.ts'
+import {accents} from '../../src/portrait/accents.ts'
+import {eyeFields,opticalKeys,paintEye} from '../../src/portrait/eye-settings.ts'
+import {checkedMakeup,makeupDefaults} from '../../src/portrait/makeup.ts'
+import {lashSettings,lashDefaults} from '../../src/portrait/head-properties.ts'
 import {prepare,loopbackOrigin,isolate} from './drawing.mjs'
 import {fitStages,plan,regressions,checkMotion,motionCandidates} from './portrait-pass.mjs'
 import {checkViews} from './portrait-proof.mjs'
@@ -142,11 +142,11 @@ export function names(input,steps=[]){
 // fields that can travel in a reusable face. Pin cameras on the starter.
 async function setup({source,headFile}){
   const ctx=window.humanoit,{body,view}=ctx
-  const {checkedRecipe,bundle,readProject}=await import('/src/app/storage.js')
-  const {captureFace,useFace,sameFace}=await import('/src/app/face-recipe.js')
-  const {faceSettings,expressionPresets}=await import('/src/head/catalog.js')
-  const {readFaceFile,parseFace,applyFace,faceDocument,faceJSON}=await import('/src/precision/document.js')
-  const {run}=await import('/src/automation/controls.js')
+  const {checkedRecipe,bundle,readProject}=await import('/src/app/storage.ts')
+  const {captureFace,useFace,sameFace}=await import('/src/app/face-recipe.ts')
+  const {faceSettings,expressionPresets}=await import('/src/head/catalog.ts')
+  const {readFaceFile,parseFace,applyFace,faceDocument,faceJSON}=await import('/src/precision/document.ts')
+  const {run}=await import('/src/automation/controls.ts')
   if(!body.head||ctx.s.preset!=='asian'||ctx.s.rig)throw Error('Expected an editable Petite starter. Check Creator packages.')
   await body.head.enableCreator()
   const parse=async text=>parseFace(await readFaceFile(new Blob([text])),body.head)

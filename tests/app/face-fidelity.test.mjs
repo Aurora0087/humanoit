@@ -1,16 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {normalizeProject,bundle,readProject,checkedRecipe} from '../../src/app/storage.js'
-import {captureFace,sameFace,useFace} from '../../src/app/face-recipe.js'
-import {restoreTab} from '../../src/app/reset.js'
-import {faceDocument,faceJSON,readFaceFile,parseFace,applyFace} from '../../src/precision/document.js'
-import {beardPresets,browPresets,fuzzPresets,fidelityControls,fidelityDefaults,fidelitySettings} from '../../src/portrait/fidelity-settings.js'
-import {readFidelity} from '../../src/portrait/fidelity-file.js'
-import {controlCatalog,setControls} from '../../src/automation/controls-catalog.js'
-import {faceFidelityStudy} from '../../src/content/face-fidelity.js'
-import {semantics} from '../../src/head/catalog.js'
-import {EYE} from '../../src/head/archive.js'
+import {project} from '../../src/app/models.ts'
+import {normalizeProject,bundle,readProject,checkedRecipe} from '../../src/app/storage.ts'
+import {captureFace,sameFace,useFace} from '../../src/app/face-recipe.ts'
+import {restoreTab} from '../../src/app/reset.ts'
+import {faceDocument,faceJSON,readFaceFile,parseFace,applyFace} from '../../src/precision/document.ts'
+import {beardPresets,browPresets,fuzzPresets,fidelityControls,fidelityDefaults,fidelitySettings} from '../../src/portrait/fidelity-settings.ts'
+import {readFidelity} from '../../src/portrait/fidelity-file.ts'
+import {controlCatalog,setControls} from '../../src/automation/controls-catalog.ts'
+import {faceFidelityStudy} from '../../src/content/face-fidelity.ts'
+import {semantics} from '../../src/head/catalog.ts'
+import {EYE} from '../../src/head/archive.ts'
 
 const head={neutral(){},hasIdentity:()=>true}
 const stroke=()=>({region:'beard',tool:'density',value:.52,radius:4,strength:.83,points:[[.03,1.52,.09]]})
@@ -212,8 +212,8 @@ test('the neutral stubble study uses editable controls and leaves later neutral 
 })
 
 test('inspection isolates visible layers, suspends for output, and never writes to the look',async()=>{
-  const {startGroomInspection}=await import('../../src/app/groom-inspection.js')
-  const {groomVisibility}=await import('../../src/portrait/fiber-visibility.js')
+  const {startGroomInspection}=await import('../../src/app/groom-inspection.ts')
+  const {groomVisibility}=await import('../../src/portrait/fiber-visibility.ts')
   const s=edited()
   s.look.browFill=43
   const original=structuredClone(s)

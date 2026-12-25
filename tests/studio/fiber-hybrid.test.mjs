@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {hybridRibbons} from '../../src/studio/fiber-hybrid.js'
-import {facialHairExport,hybridPreviewMesh} from '../../src/studio/fiber-export.js'
-import {bakeFaceGroom,groomMaps} from '../../src/studio/fiber-maps.js'
-import {faceTier,faceTiers,applyFaceTier} from '../../src/studio/face-quality.js'
-import {faceCapabilities} from '../../src/studio/face-capabilities.js'
-import {fidelitySettings} from '../../src/portrait/fidelity-settings.js'
+import {hybridRibbons} from '../../src/studio/fiber-hybrid.ts'
+import {facialHairExport,hybridPreviewMesh} from '../../src/studio/fiber-export.ts'
+import {bakeFaceGroom,groomMaps} from '../../src/studio/fiber-maps.ts'
+import {faceTier,faceTiers,applyFaceTier} from '../../src/studio/face-quality.ts'
+import {faceCapabilities} from '../../src/studio/face-capabilities.ts'
+import {fidelitySettings} from '../../src/portrait/fidelity-settings.ts'
 
 function row(layer='brows'){
   const body={baseIndex:[0,1,2,3],indices:[0,1,2,0,2,3],tileUV:[0,0,.5,0,.5,1,0,1]}

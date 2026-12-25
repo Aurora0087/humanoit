@@ -1,10 +1,10 @@
 import {lstat,readFile,readdir,realpath} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {removeSurfacePrefix} from './petite-surface.mjs'
 import {rebaseFace} from './petite-face.mjs'
-import {isolatedModel} from '../../src/character/isolated.js'
+import {isolatedModel} from '../../src/character/isolated.ts'
 
 const networks=['body','face','skinning','pose','detail']
 const inputs=['model.json','calibration.bin',...networks.map(k=>k+'.student')]
@@ -55,7 +55,7 @@ export async function localModelOnly(home,web=false){
   const {assets,body}=await loadIsolated(home)
   const {materialSurface}=await import('./native-surface.mjs')
   const {bakeProfileMaps}=await import('../../services/character-maps/index.mjs')
-  const {componentRoute}=await import('../../src/character/components.js')
+  const {componentRoute}=await import('../../src/character/components.ts')
   const fitted=body.surfaceFit?await (await import('./fitted-materials.mjs')).readFittedMaterials(home,body):null
   assets.set('layout.bin',fitted?.layout??materialSurface(body).get('layout.bin'))
   const routes=new Map([...assets].map(([k,v])=>[componentRoute+k,v]))

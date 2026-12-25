@@ -1,7 +1,7 @@
 import {chromium} from '../qa/browser.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,mkdirSync} from 'node:fs'
-import {skinControls,views} from '../../src/skin/parameters.js'
+import {skinControls,views} from '../../src/skin/parameters.ts'
 const out='output/skin/'
 mkdirSync(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})

@@ -2,9 +2,9 @@ import {registerHooks} from 'node:module'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {gzipSync} from 'fflate'
-import {HEAD,JOINTS,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.js'
-import {expressionMap} from '../../src/head/rig.js'
-import {compareRigPoses} from '../../src/rig/pose-review.js'
+import {HEAD,JOINTS,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.ts'
+import {expressionMap} from '../../src/head/rig.ts'
+import {compareRigPoses} from '../../src/rig/pose-review.ts'
 
 // Only a synthetic face is animated. Supply an empty body solver and two
 // local review shapes so no character pack is loaded by the test runner.
@@ -13,12 +13,12 @@ const tables={'rig/mapping.json':entries,'posing/solver-data.js':{
   drivers:[],twists:[],count:0,packed:Buffer.from(gzipSync(new Uint8Array())).toString('base64')
 }}
 const hooks=registerHooks({load(url,ctx,next){
-  if(url.endsWith('/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default '+JSON.stringify(tables)}
+  if(url.endsWith('/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default '+JSON.stringify(tables)}
   return next(url,ctx)
 }})
-const {poseFromFit}=await import('../../src/head/index.js')
-const {animateIdentity}=await import('../../src/motion/frame.js')
-const {fittedShapes,decodeShapes,loadRigShapes}=await import('../../src/rig/morphs.js')
+const {poseFromFit}=await import('../../src/head/index.ts')
+const {animateIdentity}=await import('../../src/motion/frame.ts')
+const {fittedShapes,decodeShapes,loadRigShapes}=await import('../../src/rig/morphs.ts')
 hooks.deregister()
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' vs '+b)
@@ -111,11 +111,11 @@ test('GLB review clip and standalone adapter drive the same half and combined ta
   const T=await import('three')
   const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js')
   const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
-  const {compactGlb}=await import('../../src/rig/sparse.js')
-  const {shapeReel}=await import('../../src/rig/animation.js')
-  const {buildPoseGrid}=await import('../../src/rig/pose-review.js')
+  const {compactGlb}=await import('../../src/rig/sparse.ts')
+  const {shapeReel}=await import('../../src/rig/animation.ts')
+  const {buildPoseGrid}=await import('../../src/rig/pose-review.ts')
   const {bindPoseGrid}=await import('../../src/rig/pose-grid.js')
-  const {facialHairExport,writeFiberMorphs}=await import('../../src/studio/fiber-export.js')
+  const {facialHairExport,writeFiberMorphs}=await import('../../src/studio/fiber-export.ts')
   const {head,db}=figure()
   db.skinIds[LEFT]=1
   const settings={faceFidelity:true}
@@ -209,7 +209,7 @@ test('changing fidelity refits only mismatched shapes and ignores the authored e
 })
 
 test('the original review reel keeps every mapping, timestamp and weight without samples',async()=>{
-  const {shapeReel}=await import('../../src/rig/animation.js')
+  const {shapeReel}=await import('../../src/rig/animation.ts')
   const group={traverse:fn=>fn({uuid:'original',morphTargetInfluences:[0,0]})}
   const clip=shapeReel(group)
   const [track]=clip.tracks

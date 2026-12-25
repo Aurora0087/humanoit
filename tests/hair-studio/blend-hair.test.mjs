@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {strToU8,strFromU8,zipSync,unzipSync} from 'fflate'
-import {readStyle} from '../../src/hair-studio/bake.js'
-import {accentMask,guides,N,settings,stride} from '../../src/hair-studio/curves.js'
-import {decodeAsset,encodeAsset,fitDefaults} from '../../src/hair-studio/import.js'
-import {includeHairNotice} from '../../src/hair-studio/export-terms.js'
-import {readBlendSource} from '../../src/hair-studio/blend-file.js'
+import {readStyle} from '../../src/hair-studio/bake.ts'
+import {accentMask,guides,N,settings,stride} from '../../src/hair-studio/curves.ts'
+import {decodeAsset,encodeAsset,fitDefaults} from '../../src/hair-studio/import.ts'
+import {includeHairNotice} from '../../src/hair-studio/export-terms.ts'
+import {readBlendSource} from '../../src/hair-studio/blend-file.ts'
 import {blendHair} from '../../scripts/fit/blend-hair.mjs'
 
 function checkpoint(offset,notice='synthetic',source=0){

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitPortraitLips,lipTraceInfo} from '../../src/lips/portrait.js'
+import {fitPortraitLips,lipTraceInfo} from '../../src/lips/portrait.ts'
 
 const seam={source:'Face landmarks',confidence:.87,
   innerUpper:[[10,16],[28,14],[48,16]],innerLower:[[10,16],[28,14],[48,16]]}

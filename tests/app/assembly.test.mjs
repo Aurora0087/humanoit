@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {strFromU8,zipSync} from 'fflate'
-import {project} from '../../src/app/models.js'
-import {placeAssemblyProject} from '../../src/app/export.js'
-import {assemblyIncludesProject,assemblyProjectFiles,projectFiles,readProject} from '../../src/app/storage.js'
+import {project} from '../../src/app/models.ts'
+import {placeAssemblyProject} from '../../src/app/export.ts'
+import {assemblyIncludesProject,assemblyProjectFiles,projectFiles,readProject} from '../../src/app/storage.ts'
 
 test('the assembly reopens on the same editable shape without the generated rig or its payloads',async()=>{
   const state=project('asian')

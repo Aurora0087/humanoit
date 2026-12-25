@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installLashCompletion} from '../../scripts/character-runtime/lash-complete.mjs'
-import {attachPortrait} from '../../src/character/portrait.js'
-import {readArray} from '../../src/character/arrays.js'
-import {poseFromFit} from '../../src/head/index.js'
-import {HEAD,JOINTS,LIDS} from '../../src/head/archive.js'
+import {attachPortrait} from '../../src/character/portrait.ts'
+import {readArray} from '../../src/character/arrays.ts'
+import {poseFromFit} from '../../src/head/index.ts'
+import {HEAD,JOINTS,LIDS} from '../../src/head/archive.ts'
 
 function fixture(){
   const layout={strips:[0,1,2,3,4,5],stripTop:[1],stripCounts:[3],lashVariation:1,eyeLeft:[],eyeRight:[],teeth:[],toothUV:[],

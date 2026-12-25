@@ -5,13 +5,13 @@ import files from '../../services/pack-files.json' with {type:'json'}
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,realpath,writeFile,rename} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
-import {readRuntime} from '../../src/epic/package-reader.js'
-import {readArchive} from '../../src/dna/face.js'
-import {makeRecord} from '../../src/character/migration-records.js'
+import {readRuntime} from '../../src/epic/package-reader.ts'
+import {readArchive} from '../../src/dna/face.ts'
+import {makeRecord} from '../../src/character/migration-records.ts'
 import {writeLegacyImports} from './legacy-imports.mjs'
-import {assembly} from '../../src/dna/archive.js'
-import {layout,slots} from '../../src/conform/topology.js'
-import {topology} from '../../src/state/normals.js'
+import {assembly} from '../../src/dna/archive.ts'
+import {layout,slots} from '../../src/conform/topology.ts'
+import {topology} from '../../src/state/normals.ts'
 import {fitStateNormals} from './state-record.mjs'
 import {retainedProfileRecords} from './local-compatibility.mjs'
 import {loadIsolated} from './isolated.mjs'
@@ -57,7 +57,7 @@ if(!scan.program){
     const {fitScanPasses}=await import('./scan-support.mjs')
     await record('passes',fitScanPasses(body,scan.maskNames,{masks}).record)
   }else await record('passes',{masks})
-  const {selection}=await import('../../src/conform/fit-template.js')
+  const {selection}=await import('../../src/conform/fit-template.ts')
   const samples={}
   for(const key of ['body','combined']){
     const known=new Uint8Array(body.vertexCount)

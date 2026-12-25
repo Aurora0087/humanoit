@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {toneSwatch,estimateTone,restSwatch,matchTone} from '../src/skin/tone.js'
-import {skinGroups,skinDefaults,readSkin,applyFinish} from '../src/skin/parameters.js'
-import {readSkinFile,skinValues} from '../src/skin/file.js'
-import {skinMaterial} from '../src/skin/material.js'
-import {complexionUniforms} from '../src/portrait/complexion.js'
+import {toneSwatch,estimateTone,restSwatch,matchTone} from '../src/skin/tone.ts'
+import {skinGroups,skinDefaults,readSkin,applyFinish} from '../src/skin/parameters.ts'
+import {readSkinFile,skinValues} from '../src/skin/file.ts'
+import {skinMaterial} from '../src/skin/material.ts'
+import {complexionUniforms} from '../src/portrait/complexion.ts'
 
 test('two-axis skin estimates preserve in-gamut swatches and bound external colors',()=>{
   for(let h=0;h<=10;h++)for(let d=0;d<=10;d++){
@@ -98,9 +98,9 @@ if(process.env.SKIN_BROWSER==='1')test('live shader separates rest pigment, pore
   const {build}=await import('esbuild'),{chromium}=await import('playwright-core')
   const script=await build({stdin:{resolveDir:process.cwd(),contents:`
     import * as T from 'three'
-    import {skinGLSL,skinMaterial} from './src/skin/material.js'
-    import {complexionUniforms,dermisGLSL} from './src/portrait/complexion.js'
-    import {mapSize,packFaceMap} from './src/skin/face-map.js'
+    import {skinGLSL,skinMaterial} from './src/skin/material.ts'
+    import {complexionUniforms,dermisGLSL} from './src/portrait/complexion.ts'
+    import {mapSize,packFaceMap} from './src/skin/face-map.ts'
     window.fixture={T,skinGLSL,skinMaterial,complexionUniforms,dermisGLSL,mapSize,packFaceMap}
   `},bundle:true,write:false,define:{'import.meta':'{}'}})
   const browser=await chromium.launch({channel:'chrome',headless:true})

@@ -13,9 +13,9 @@ try{
   await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000})
   await page.waitForFunction(()=>window.humanoit&&!humanoit.loading&&document.documentElement.dataset.ready==='true',null,{timeout:120000})
   const matches=await page.evaluate(async()=>{
-    const {saveAsset}=await import('/src/app/storage.js')
-    const {createReferenceArmPoser}=await import('/src/app/reference-arm-pose.js')
-    const {animeGuidePass}=await import('/src/studio/anime-lighting.js')
+    const {saveAsset}=await import('/src/app/storage.ts')
+    const {createReferenceArmPoser}=await import('/src/app/reference-arm-pose.ts')
+    const {animeGuidePass}=await import('/src/studio/anime-lighting.ts')
     const ctx=humanoit
     const png=await new Promise(resolve=>document.createElement('canvas').toBlob(resolve))
     const item=await saveAsset(await png.arrayBuffer(),'Synthetic.png')
@@ -90,7 +90,7 @@ try{
   // Force a UV-split surface, then return from a diagnostic without
   // changing the neck cut or recreating the Side mesh.
   await page.evaluate(async()=>{
-    const {newSlotSet}=await import('/src/studio/material-slots.js')
+    const {newSlotSet}=await import('/src/studio/material-slots.ts')
     humanoit.edit(s=>Object.assign(s.look,{animeFace:false,creatorMaterials:{...newSlotSet(),enabled:true,inherit:true}}))
     if(!humanoit.stage.figure.mesh.geometry.attributes.uv)throw Error('Expected UV seams')
   })
@@ -128,7 +128,7 @@ try{
   await page.evaluate(()=>humanoit.switchTab('Body',true,'Params'))
   // An integration can still submit a stale photo scope after switching.
   const rejected=await page.evaluate(async()=>{
-    const {autoAlign}=await import('/src/app/auto-align/index.js')
+    const {autoAlign}=await import('/src/app/auto-align/index.ts')
     const {s,motion}=humanoit,errors=[]
     const ctx={s,motion,notify:(text,error)=>errors.push({text,error}),
       task(){throw Error('Unsupported scope started the detector')}}

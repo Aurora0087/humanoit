@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto'
 import {mkdtemp,realpath,mkdir,readFile,readdir,writeFile,rm,symlink} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import {paintChart} from '../../src/character/paint-transfer.js'
+import {paintChart} from '../../src/character/paint-transfer.ts'
 import {mountCompatibility,copyProjectRecords,retainedProfileRecords} from '../../scripts/character-runtime/local-compatibility.mjs'
-import {makeRecord} from '../../src/character/migration-records.js'
+import {makeRecord} from '../../src/character/migration-records.ts'
 
 test('legacy paint follows each quad corner when the diagonal changes',()=>{
   const template={faces:[0,1,2,3],vertex:[10,20,30,40],tex:[2,1,0,3],uv:[2,1,2,0,1,0,1,1]}

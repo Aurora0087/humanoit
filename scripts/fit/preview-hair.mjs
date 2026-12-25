@@ -22,7 +22,7 @@ try{
   await (await select).setFiles(file)
   await page.waitForFunction(()=>!humanoit.loading&&humanoit.s.look.groom?.strandOnly&&!humanoit.hairPreview)
   const data=await page.evaluate(async()=>{
-    const {runEditorCommand}=await import('/src/automation/editor.js')
+    const {runEditorCommand}=await import('/src/automation/editor.ts')
     const r=await runEditorCommand(humanoit,'control','humanoit_capture',{angle:'triptych',focus:'head',width:1920,height:640},{capture:true})
     return r.image.data
   })

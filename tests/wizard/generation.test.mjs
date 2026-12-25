@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
-import {generate,generationPlan} from '../../src/wizard/generation.js'
-import {createWizard,fittingTemplateId,previewSlots,reduceWizard} from '../../src/wizard/model.js'
+import {generate,generationPlan} from '../../src/wizard/generation.ts'
+import {createWizard,fittingTemplateId,previewSlots,reduceWizard} from '../../src/wizard/model.ts'
 
 function fixture(){
   let state=createWizard()
@@ -77,19 +77,19 @@ test('revoked and inaccessible images fail before any request',async()=>{
 
 // WIZARD_BROWSER=1 node --test tests/wizard/generation.test.mjs
 if(process.env.WIZARD_BROWSER==='1')test('one synthetic portrait and six paired sheets produce the master and ten full-resolution views',async t=>{
-  const bundle=await build({entryPoints:['src/wizard/generation.js'],format:'esm',bundle:true,write:false})
+  const bundle=await build({entryPoints:['src/wizard/generation.ts'],format:'esm',bundle:true,write:false})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   t.after(()=>browser.close())
   const page=await browser.newPage()
   await page.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname
     if(path==='/')return route.fulfill({body:'<title>Wizard</title>',contentType:'text/html'})
-    if(path==='/generation.js')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
+    if(path==='/generation.ts')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
     return route.abort()
   })
   await page.goto('https://editor.test/')
   const results=await page.evaluate(async({initial,approved})=>{
-    const {generate}=await import('/generation.js')
+    const {generate}=await import('/generation.ts')
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d')
     canvas.width=9
     canvas.height=6

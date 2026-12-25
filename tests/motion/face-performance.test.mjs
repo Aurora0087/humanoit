@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bindFacePerformance,faceMeasures,performanceTracker} from '../../src/motion/face-performance.js'
-import {landmarkSequence,performanceTake,readPerformance,checkPerformance,performanceSlot} from '../../src/motion/performance-take.js'
-import {faceCSV} from '../../src/motion/sequences.js'
+import {bindFacePerformance,faceMeasures,performanceTracker} from '../../src/motion/face-performance.ts'
+import {landmarkSequence,performanceTake,readPerformance,checkPerformance,performanceSlot} from '../../src/motion/performance-take.ts'
+import {faceCSV} from '../../src/motion/sequences.ts'
 
 function syntheticFace(amount=0){
   const points=Array.from({length:478},()=>[0,0,0])

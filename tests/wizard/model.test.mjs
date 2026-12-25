@@ -1,8 +1,8 @@
 import test from 'node:test'
-import {nodePhase,nodeSchedule,scheduleText,reportLifetime,workflowLabel} from '../../src/wizard/status.js'
+import {nodePhase,nodeSchedule,scheduleText,reportLifetime,workflowLabel} from '../../src/wizard/status.ts'
 import assert from 'node:assert/strict'
-import {isApparel,openDefects} from '../../src/wizard/apparel.js'
-import {createWizard,isFittingBranch,previewsComplete,previewSlots,reduceWizard,restoreBranchDecisions} from '../../src/wizard/model.js'
+import {isApparel,openDefects} from '../../src/wizard/apparel.ts'
+import {createWizard,isFittingBranch,previewsComplete,previewSlots,reduceWizard,restoreBranchDecisions} from '../../src/wizard/model.ts'
 
 function session(){
   let state=createWizard()

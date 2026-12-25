@@ -2,7 +2,7 @@
 // can still index the rest of the face. No cavity triangles, skin weights,
 // neutral coordinates or per-point predictions carry over from the source.
 import {Matrix4,Vector3} from 'three'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {bindMouth} from './mouth-binding.mjs'
 import {generateMouth} from './mouth-shape.mjs'
 

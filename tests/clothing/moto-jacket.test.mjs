@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {dressForm} from '../../scripts/clothing-cards/form.mjs'
-import {addGarmentPreset} from '../../src/clothing/atelier.js'
-import {cutPanels} from '../../src/clothing/stretch-fit.js'
-import {pose} from '../../src/clothing/night/motoJacket.js'
+import {addGarmentPreset} from '../../src/clothing/atelier.ts'
+import {cutPanels} from '../../src/clothing/stretch-fit.ts'
+import {pose} from '../../src/clothing/night/motoJacket.ts'
 
 test('the rider replaces only the outer layer and retains the displaced coat edits',()=>{
   for(const first of [true,false]){

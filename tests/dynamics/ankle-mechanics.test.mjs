@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {segments,legBalance,ankleUnits,solveAnkle,pedalStep} from '../../src/dynamics/ankle-mechanics.js'
-import {tissueMesh} from '../../src/dynamics/tissue-mesh.js'
+import {segments,legBalance,ankleUnits,solveAnkle,pedalStep} from '../../src/dynamics/ankle-mechanics.ts'
+import {tissueMesh} from '../../src/dynamics/tissue-mesh.ts'
 
 const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<=tol,a+' vs '+b)
 

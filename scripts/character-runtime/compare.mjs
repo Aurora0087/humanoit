@@ -2,7 +2,7 @@
 // execution contexts. Only digests and counts cross the page boundary.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
-import {components,componentRoute} from '../../src/character/components.js'
+import {components,componentRoute} from '../../src/character/components.ts'
 
 const [reference='5992',candidate='5987']=process.argv.slice(2)
 assert.notEqual(reference,candidate)
@@ -16,12 +16,12 @@ async function check(port){
   await page.route(origin+'/comparison',r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}))
   await page.goto(origin+'/comparison')
   const result=await page.evaluate(async({geometryOnly,expectNative})=>{
-    const {loadEpic}=await import('/src/epic/index.js')
+    const {loadEpic}=await import('/src/epic/index.ts')
     const body=await loadEpic({native:true})
     const head=await body.enableHead()
-    const {readFaceFitModel}=await import('/src/conform/face-fit-model.js')
+    const {readFaceFitModel}=await import('/src/conform/face-fit-model.ts')
     const fit=await readFaceFitModel()
-    const pose=await import('/src/posing/solver-data.js')
+    const pose=await import('/src/posing/solver-data.ts')
     const results={}
     let scalars=0,cases=0
     async function record(name,arrays,metadata){

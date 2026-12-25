@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {clips,loadClip as get} from '../../src/motion/clip.js'
-import {faceCSV,faceCSVTemplate,sequenceCatalog,sequencePair,sequenceInfo,templateIds} from '../../src/motion/sequences.js'
+import {clips,loadClip as get} from '../../src/motion/clip.ts'
+import {faceCSV,faceCSVTemplate,sequenceCatalog,sequencePair,sequenceInfo,templateIds} from '../../src/motion/sequences.ts'
 
 const options={rig:{jointNames:['pelvis','head'],head:{rawControls:['jawOpen']}}}
 test('The specific list references the exact primary and secondary templates',async()=>{

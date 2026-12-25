@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {footBinding} from '../../scripts/foot-binding.mjs'
-import {bindFootAnatomy} from '../../src/extremities/foot-anatomy.js'
-import {padStops} from '../../src/extremities/foot-anatomy-spacing.js'
-import {footCageMap} from '../../src/extremities/foot-anatomy-map.js'
+import {bindFootAnatomy} from '../../src/extremities/foot-anatomy.ts'
+import {padStops} from '../../src/extremities/foot-anatomy-spacing.ts'
+import {footCageMap} from '../../src/extremities/foot-anatomy-map.ts'
 
 // Two small asymmetric tetrahedra with an intentional UV seam. The outer
 // cage covers three structures and the right side reverses the winding.

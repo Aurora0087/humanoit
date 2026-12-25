@@ -1,6 +1,6 @@
-import {linearPng} from '../../src/platform/linear-png.js'
-import {cutPanels} from '../../src/clothing/stretch-fit.js'
-import {normalizeWardrobe} from '../../src/clothing/wardrobe.js'
+import {linearPng} from '../../src/platform/linear-png.ts'
+import {cutPanels} from '../../src/clothing/stretch-fit.ts'
+import {normalizeWardrobe} from '../../src/clothing/wardrobe.ts'
 import {bounds,restore} from './room-packet.mjs'
 
 export function scene(packet,files,ids){

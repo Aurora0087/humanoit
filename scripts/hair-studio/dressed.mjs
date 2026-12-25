@@ -76,10 +76,10 @@ async function load(){
   await page.waitForFunction(()=>window.forma?.stage?.model&&!forma.loading&&document.documentElement.dataset.ready==='true')
   const summary=await page.evaluate(async ({override,hidden,drape})=>{
     const f=window.forma
-    const {readProject}=await import('/src/app/storage.js')
+    const {readProject}=await import('/src/app/storage.ts')
     const state=await readProject(new Uint8Array(await (await fetch('/detached.ultrahuman')).arrayBuffer()),f.library)
     if(override){
-      const {readHairFile}=await import('/src/hair-studio/library.js')
+      const {readHairFile}=await import('/src/hair-studio/library.ts')
       const entry=await readHairFile(new File([await (await fetch('/detached.hair')).blob()],'Example.hair'))
       Object.assign(state.look,{hair:'studio',groom:{...entry.groom,title:entry.name},hairColor:entry.color})
       state.attachments.groom=entry.item
@@ -223,7 +223,7 @@ async function regression(){
 }
 async function download(type,name){
   const [d]=await Promise.all([page.waitForEvent('download'),page.evaluate(async type=>{
-    const {bake}=await import('/src/hair-studio/bake.js')
+    const {bake}=await import('/src/hair-studio/bake.ts')
     await bake(forma,type)
   },type)])
   assert.equal(await d.failure(),null)

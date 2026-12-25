@@ -1,9 +1,9 @@
-import {composeFaceBind} from '../../src/character/bind.js'
+import {composeFaceBind} from '../../src/character/bind.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {bindStudent,jacobianRow,predict,predictSurface} from '../../src/character/student.js'
-import {readArray} from '../../src/character/arrays.js'
-import {skinForShape} from '../../src/posing/skin.js'
+import {bindStudent,jacobianRow,predict,predictSurface} from '../../src/character/student.ts'
+import {readArray} from '../../src/character/arrays.ts'
+import {skinForShape} from '../../src/posing/skin.ts'
 
 const floats=values=>new Uint8Array(Float32Array.from(values).buffer)
 test('the student predicts a held-out mix through shared hidden features',()=>{

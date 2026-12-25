@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {commands} from '../../src/automation/fit-protocol.js'
-import {runEditorCommand} from '../../src/automation/editor.js'
+import {commands} from '../../src/automation/fit-protocol.ts'
+import {runEditorCommand} from '../../src/automation/editor.ts'
 
 test('MCP fit validates a single scan filename and bounded registration options',()=>{
   const input=commands.humanoit_fit_mesh.inputSchema
@@ -29,7 +29,7 @@ test('mesh preview and apply both require editor control and project file access
 })
 
 test('MCP accepts only bounded inline 3D keypoints from the active scan layout',async()=>{
-  const {availablePins,readPins}=await import('../../src/conform/scan-pins.js')
+  const {availablePins,readPins}=await import('../../src/conform/scan-pins.ts')
   const template=[{index:1,name:'A',region:'body'},{index:2,name:'B',region:'body'},{index:3,name:'C',region:'head'}]
   const {inputSchema}=commands.humanoit_fit_mesh
   const file='example.glb',position=[-11,72,4]

@@ -1,9 +1,9 @@
 // Measure only the current fitted bind and its displacement model. The
 // worker can then build the same schedule without loading a second rig.
-import {controls} from '../../src/conform/fit-controls.js'
-import {scanDistance} from '../../src/character/scan-geometry.js'
+import {controls} from '../../src/conform/fit-controls.ts'
+import {scanDistance} from '../../src/character/scan-geometry.ts'
 import {scanControls} from './scan-anchors.mjs'
-import {scanProgram} from '../../src/character/scan-program.js'
+import {scanProgram} from '../../src/character/scan-program.ts'
 
 export function scanSpacing(body,faceCount){
   const edge=scanDistance(body)

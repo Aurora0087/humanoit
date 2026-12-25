@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {cameraForReference} from '../../src/app/reference-camera.js'
-import {cameraDefaults,validateReference} from '../../src/app/reference-data.js'
-import {drawingProjection,refineDrawingCameras} from '../../src/app/auto-align/drawing-camera.js'
-import {drawingMask,drawingView} from '../../src/app/auto-align/drawing.js'
-import {silhouette} from '../../src/app/auto-align/silhouette.js'
+import {cameraForReference} from '../../src/app/reference-camera.ts'
+import {cameraDefaults,validateReference} from '../../src/app/reference-data.ts'
+import {drawingProjection,refineDrawingCameras} from '../../src/app/auto-align/drawing-camera.ts'
+import {drawingMask,drawingView} from '../../src/app/auto-align/drawing.ts'
+import {silhouette} from '../../src/app/auto-align/silhouette.ts'
 
 const origin={x:0,y:0,z:0}
 const defaults={...cameraDefaults,frame:2,pivot:.9}

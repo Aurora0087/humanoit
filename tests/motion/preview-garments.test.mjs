@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {applyKnifePleats} from '../../src/clothing/pleated-skirt.js'
-import {createGarment} from '../../src/clothing/wardrobe.js'
-import {solveKey} from '../../src/clothing/solve-cache.js'
-import {solveDrape,fitKey} from '../../src/clothing/drape.js'
-import {encode,decodeMotion,solveGarments} from '../../src/clothing/nedo.js'
-import {previewBodyKey,patternBaseKey} from '../../src/motion/preview-store.js'
-import {previewOutfit} from '../../src/motion/preview-input.js'
-import {HEAD} from '../../src/head/archive.js'
-import {motionOutfit,usesPortrait} from '../../src/motion/preview-outfit.js'
+import {applyKnifePleats} from '../../src/clothing/pleated-skirt.ts'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
+import {solveKey} from '../../src/clothing/solve-cache.ts'
+import {solveDrape,fitKey} from '../../src/clothing/drape.ts'
+import {encode,decodeMotion,solveGarments} from '../../src/clothing/nedo.ts'
+import {previewBodyKey,patternBaseKey} from '../../src/motion/preview-store.ts'
+import {previewOutfit} from '../../src/motion/preview-input.ts'
+import {HEAD} from '../../src/head/archive.ts'
+import {motionOutfit,usesPortrait} from '../../src/motion/preview-outfit.ts'
 
 function example(){
   const skirt=applyKnifePleats(createGarment('skirt'))
@@ -115,9 +115,9 @@ test('changing a sewn drape invalidates the result while keeping the raw attachm
 })
 
 test('standing pattern initialization checks the saved cut, pose and size and settles missing fits privately',async t=>{
-  const {patternReference}=await import('../../src/motion/preview-cloth.js')
-  const {meshPattern,normalizePattern}=await import('../../src/clothing/pattern.js')
-  const {cutKey,drapeKey,packDrape}=await import('../../src/clothing/drape.js')
+  const {patternReference}=await import('../../src/motion/preview-cloth.ts')
+  const {meshPattern,normalizePattern}=await import('../../src/clothing/pattern.ts')
+  const {cutKey,drapeKey,packDrape}=await import('../../src/clothing/drape.ts')
   const item=createGarment('custom'),pattern=meshPattern(item.pattern)
   const anchor=Float32Array.of(0,1,0,.2,1,0,0,1.2,0)
   const model={positions:anchor,restPositions:anchor,rotations:Float32Array.of(0,0,0,1)}

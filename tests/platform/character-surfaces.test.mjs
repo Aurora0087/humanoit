@@ -11,8 +11,8 @@ import runtime from '../../services/epic-runtime.json' with {type:'json'}
 import tables from '../../services/epic-tables.json' with {type:'json'}
 import files from '../../services/pack-files.json' with {type:'json'}
 import pins from '../../services/character-pins.json' with {type:'json'}
-import {makeupTypes} from '../../src/portrait/makeup.js'
-import {lashTypes} from '../../src/portrait/head-properties.js'
+import {makeupTypes} from '../../src/portrait/makeup.ts'
+import {lashTypes} from '../../src/portrait/head-properties.ts'
 
 async function sandbox(t){
   const dir=await mkdtemp(join(tmpdir(),'humanoit-test-surfaces-'))
@@ -69,8 +69,8 @@ test('the retired surface route cannot install or expose old palettes and masks'
 })
 
 test('official faces and illustrated starters have distinct bundled or pinned portraits without a private pack',async()=>{
-  const {starter}=await import('../../src/content/starter.js')
-  const {facePackages}=await import('../../src/content/character-library.js')
+  const {starter}=await import('../../src/content/starter.ts')
+  const {facePackages}=await import('../../src/content/character-library.ts')
   const {libraryObjects,objectName}=await import('../../services/content-catalog.mjs')
   const faces=[...starter.faces,...facePackages]
   const pinned=faces.filter(item=>item.preview)

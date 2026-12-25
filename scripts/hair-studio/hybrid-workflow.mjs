@@ -64,7 +64,7 @@ try{
   await page.goto(origin+'/editor.html?qa&tab=Style&tool=Hair&focus=head&preset=asian')
   await page.waitForFunction(()=>window.forma?.stage?.model&&!forma.loading&&document.documentElement.dataset.ready==='true')
   if(fixture)await page.evaluate(async()=>{
-    const {readHairFile,applyStyle}=await import('/src/hair-studio/library.js')
+    const {readHairFile,applyStyle}=await import('/src/hair-studio/library.ts')
     const entry=await readHairFile(new File([await (await fetch('/fixture.hair')).blob()],'Example.hair'))
     await applyStyle(forma,entry)
     forma.focus('head',false)
@@ -160,7 +160,7 @@ try{
   assert(staticFile.meshes.length&&staticFile.accessors[staticFile.meshes[0].primitives[0].attributes.POSITION].count>0)
   await page.evaluate(async()=>{
     const f=window.forma,st=f.stage.figure.studio
-    const {withBakedHair}=await import('/src/hair-studio/bake.js')
+    const {withBakedHair}=await import('/src/hair-studio/bake.ts')
     try{await withBakedHair(f,async()=>{
       const card=st.root.parent.children.find(o=>o.name==='Baked hair cards')
       if(!card||st.root.visible||!card.material.map)throw Error('Missing fitted static mesh')

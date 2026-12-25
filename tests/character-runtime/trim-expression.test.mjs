@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readArray} from '../../src/character/arrays.js'
-import {evaluateChannels} from '../../src/head/rig.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {evaluateChannels} from '../../src/head/rig.ts'
 import {installExpressionTrim} from '../../scripts/character-runtime/trim-expression.mjs'
 
 // Two active products straddle a multi-input neck product. Another

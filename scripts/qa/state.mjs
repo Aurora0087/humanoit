@@ -4,8 +4,8 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
-import {readBodyState,readFaceState} from '../../src/state/binary.js'
-import {originalBytes} from '../../src/state/source.js'
+import {readBodyState,readFaceState} from '../../src/state/binary.ts'
+import {originalBytes} from '../../src/state/source.ts'
 const port=process.env.PORT||5848,out='output/qa/state-'+port+'/',url='http://127.0.0.1:'+port+'/'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})

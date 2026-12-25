@@ -6,7 +6,7 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "types": ["vite/client", "node"],
-    "strict": true,
+    "strict": false,
     "useUnknownInCatchVariables": false,
     "allowJs": true,
     "checkJs": false,

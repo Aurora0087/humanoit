@@ -1,6 +1,6 @@
 import type {Assistant,Loose} from '../app/types.ts'
 import type {ReactNode} from 'react'
-import type {phases} from './status.js'
+import type {phases} from './status.ts'
 
 export type Phase=keyof typeof phases
 export type Status='locked'|'ready'|'working'|'review'|'rejected'|'approved'|'done'|'paused'|'error'

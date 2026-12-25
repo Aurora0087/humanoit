@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {imageCard,removeTextures} from '../../src/studio/plain-materials.js'
-import {faceCapabilities} from '../../src/studio/face-capabilities.js'
+import {imageCard,removeTextures} from '../../src/studio/plain-materials.ts'
+import {faceCapabilities} from '../../src/studio/face-capabilities.ts'
 
 const image=()=>new T.DataTexture(Uint8Array.of(180,120,90,255),1,1)
 

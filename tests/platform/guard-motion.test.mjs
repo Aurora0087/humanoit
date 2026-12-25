@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {BufferGeometry,BufferAttribute} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {HEAD} from '../../src/head/archive.js'
-import {point} from '../../src/precision/solve/surface.js'
+import {HEAD} from '../../src/head/archive.ts'
+import {point} from '../../src/precision/solve/surface.ts'
 import {guardMotion} from '../../scripts/precision/guard-motion.mjs'
 
 // Synthetic patch within the eye sample region. Only a partial blink

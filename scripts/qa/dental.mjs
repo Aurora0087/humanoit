@@ -5,8 +5,8 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {unzipSync} from 'fflate'
 import assert from 'node:assert/strict'
-import {dentalDefaults,lashTypes,namedFeatures} from '../../src/portrait/head-properties.js'
-import {teethControls} from '../../src/head/catalog.js'
+import {dentalDefaults,lashTypes,namedFeatures} from '../../src/portrait/head-properties.ts'
+import {teethControls} from '../../src/head/catalog.ts'
 const port=process.env.PORT||5848,out='output/qa/dental-'+port+'/'
 const named=namedFeatures('ue:Ada')
 const preset=named?'ue:Ada':'asian'
@@ -228,7 +228,7 @@ try{
  const final=await state(),display=await jaw()
  if(process.argv.includes('--local')){
    const restored=await p.evaluate(async()=>{
-     const {readProject,bundle}=await import('/src/app/storage.js')
+     const {readProject,bundle}=await import('/src/app/storage.ts')
      const s=await readProject(await bundle(forma.snapshot(true)))
      return {teeth:s.head.teeth,lashes:s.head.lashes,creatorDental:s.look.creatorDental,creatorLashes:s.look.creatorLashes}
    })

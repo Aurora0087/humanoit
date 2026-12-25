@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {PerspectiveCamera,Vector3} from 'three'
-import {cameraForScan,packViews,projectScanPoint} from '../../../src/conform/custom/camera.js'
-import {scanCamera} from '../../../src/conform/custom/scan-camera.js'
+import {cameraForScan,packViews,projectScanPoint} from '../../../src/conform/custom/camera.ts'
+import {scanCamera} from '../../../src/conform/custom/scan-camera.ts'
 
 const weights=Float32Array.of(1,1,0,1,1,0,1)
 function view(x,y,z){

@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {PerspectiveCamera,OrthographicCamera} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {cameraTools} from '../../src/studio/view.js'
+import {cameraTools} from '../../src/studio/view.ts'
 
 const hooks=registerHooks({load(url,ctx,next){
   if(url.endsWith('/hair-studio/reference.css'))return {format:'module',source:'',shortCircuit:true}
   return next(url,ctx)
 }})
-const {alignPhoto,saveReferenceView,restoreReferenceView}=await import('../../src/hair-studio/reference.js')
+const {alignPhoto,saveReferenceView,restoreReferenceView}=await import('../../src/hair-studio/reference.ts')
 hooks.deregister()
 
 function screen({size,x,y,angle},u,v){
@@ -74,7 +74,7 @@ test('saved cameras restore projection, lens, target and orbit zoom without refi
 // HAIR_BROWSER=1 node --test tests/hair-studio/reference.test.mjs
 if(process.env.HAIR_BROWSER==='1')test('session photo overlay is separate from the scene and survives brush rebuilds',async t=>{
   const {build}=await import('esbuild'),{chromium}=await import('playwright-core')
-  const bundle=await build({entryPoints:['src/hair-studio/reference.js'],bundle:true,format:'esm',outdir:'out',write:false})
+  const bundle=await build({entryPoints:['src/hair-studio/reference.ts'],bundle:true,format:'esm',outdir:'out',write:false})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   t.after(()=>browser.close())
   const page=await browser.newPage()
@@ -94,7 +94,7 @@ if(process.env.HAIR_BROWSER==='1')test('session photo overlay is separate from t
   })
   await page.goto('https://editor.test/')
   await page.evaluate(async()=>{
-    const {referenceTools}=await import('/reference.js')
+    const {referenceTools}=await import('/reference.ts')
     const area=document.querySelector('main'),canvas=document.querySelector('canvas')
     window.before=canvas.toDataURL()
     window.clicks=0

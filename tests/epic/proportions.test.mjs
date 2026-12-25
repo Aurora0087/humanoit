@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {editProportions,shapeProportions} from '../../src/epic/proportions.js'
-import {activeDetail} from '../../src/epic/breasts.js'
-import {project} from '../../src/app/models.js'
-import {bundle,normalizeProject,readProject} from '../../src/app/storage.js'
-import {rigSignature} from '../../src/rig/schema.js'
+import {editProportions,shapeProportions} from '../../src/epic/proportions.ts'
+import {activeDetail} from '../../src/epic/breasts.ts'
+import {project} from '../../src/app/models.ts'
+import {bundle,normalizeProject,readProject} from '../../src/app/storage.ts'
+import {rigSignature} from '../../src/rig/schema.ts'
 
 // In a relaxed bind, fingertips can hang below the hip pivots. Each test
 // landmark is also a skin sample so the two paths must stay coincident.

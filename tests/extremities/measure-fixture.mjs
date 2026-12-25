@@ -1,6 +1,6 @@
 import {Quaternion,Vector3} from 'three'
 import {topology} from '../../src/math/mesh.js'
-import {fingers,toes} from '../../src/extremities/controls.js'
+import {fingers,toes} from '../../src/extremities/controls.ts'
 
 // Rectangular tapered sections on a bent chain. The two sample planes fall
 // between rings, with different orientations and no vertices on either plane.

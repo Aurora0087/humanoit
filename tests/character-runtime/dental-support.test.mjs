@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4,Vector3} from 'three'
-import {HEAD,JOINTS,TEETH} from '../../src/head/archive.js'
-import {dentalFrames,jawMatrix} from '../../src/head/dental-frame.js'
-import {migrateDentalPoints,jawCalibration} from '../../src/head/dental-placement.js'
+import {HEAD,JOINTS,TEETH} from '../../src/head/archive.ts'
+import {dentalFrames,jawMatrix} from '../../src/head/dental-frame.ts'
+import {migrateDentalPoints,jawCalibration} from '../../src/head/dental-placement.ts'
 import {fitDentalResponse} from '../../scripts/character-runtime/dental-support.mjs'
 import {dentalMap} from '../../scripts/character-runtime/dental-map.mjs'
-import {remapDental} from '../../src/head/dental-edits.js'
-import {applyPartOffsets,checkPartOffsets,replacePartOffsets} from '../../src/head/part-offsets.js'
-import {writeScanFace,importScanFace} from '../../src/state/scan-face.js'
+import {remapDental} from '../../src/head/dental-edits.ts'
+import {applyPartOffsets,checkPartOffsets,replacePartOffsets} from '../../src/head/part-offsets.ts'
+import {writeScanFace,importScanFace} from '../../src/state/scan-face.ts'
 
 const pins=[[0,1,2],[6,7,8]]
 const slots=Array.from({length:12},(_,i)=>i)

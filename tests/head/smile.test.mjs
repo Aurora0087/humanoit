@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {data,head,pose,rest} from '../../scripts/precision/measure.mjs'
-import {faceDocument,parseFace} from '../../src/precision/document.js'
+import {faceDocument,parseFace} from '../../src/precision/document.ts'
 
 test('smile compression is opt-in, expression dependent and absent from rest DNA',()=>{
  const neutral={preset:'lena'},full={...neutral,smileCompression:100}

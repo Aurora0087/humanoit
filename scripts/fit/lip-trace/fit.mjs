@@ -4,9 +4,9 @@ import {checkTrace,writeCandidate} from './io.mjs'
 import fs from 'node:fs'
 import {h,data,head,p,pose,field} from './init.mjs'
 import {pt,loops} from './paths.mjs'
-import {sliders,adjusted,protectedPoints,displaced,motionGuard} from '../../../src/precision/solve/parameters.js'
-import {step,folded} from '../../../src/precision/solve/step.js'
-import {sweep} from '../../../src/precision/solve/expression-sweep.js'
+import {sliders,adjusted,protectedPoints,displaced,motionGuard} from '../../../src/precision/solve/parameters.ts'
+import {step,folded} from '../../../src/precision/solve/step.ts'
+import {sweep} from '../../../src/precision/solve/expression-sweep.ts'
 const read=f=>JSON.parse(fs.readFileSync(f+'.json'))
 const mean=(a,b)=>a.map((x,i)=>(x+b[i])/2)
 const raw=read('target'), grid=read('grid')

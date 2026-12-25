@@ -152,7 +152,7 @@ try{
     }
   }
   const roundtrip=await page.evaluate(async()=>{
-    const {normalizeProject}=await import('/src/app/storage.js')
+    const {normalizeProject}=await import('/src/app/storage.ts')
     return normalizeProject(JSON.parse(JSON.stringify(humanoit.snapshot())),humanoit.library).look.pipelineSettings
   })
   assert.deepEqual(roundtrip,saved)

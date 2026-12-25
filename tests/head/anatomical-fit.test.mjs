@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {head as rig,data,rest} from '../../scripts/precision/measure.mjs'
-import {anatomy} from '../../src/head/anatomy.js'
-import {faceDocument,parseFace} from '../../src/precision/document.js'
-import {fitRF,groups} from '../../src/precision/balance/rf.js'
-import {browStyle,browEnvelope} from '../../src/portrait/brows.js'
-import {displaced,sliders} from '../../src/precision/solve/parameters.js'
+import {anatomy} from '../../src/head/anatomy.ts'
+import {faceDocument,parseFace} from '../../src/precision/document.ts'
+import {fitRF,groups} from '../../src/precision/balance/rf.ts'
+import {browStyle,browEnvelope} from '../../src/portrait/brows.ts'
+import {displaced,sliders} from '../../src/precision/solve/parameters.ts'
 
 const both=values=>({anatomy:{left:values,right:{...values}}})
 const pose=h=>rig.apply(rest,h).head

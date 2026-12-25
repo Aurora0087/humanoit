@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import {BufferGeometry,BufferAttribute,Matrix4,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {data,pose} from '../../scripts/precision/measure.mjs'
-import {fitSurface} from '../../src/precision/solve/fit.js'
-import {anchors,centerSkull,point} from '../../src/precision/solve/surface.js'
-import {vaultSamples} from '../../src/precision/solve/head-detail.js'
-import {HEAD} from '../../src/head/archive.js'
+import {fitSurface} from '../../src/precision/solve/fit.ts'
+import {anchors,centerSkull,point} from '../../src/precision/solve/surface.ts'
+import {vaultSamples} from '../../src/precision/solve/head-detail.ts'
+import {HEAD} from '../../src/head/archive.ts'
 function target(head){
  const p=pose(head),g=new BufferGeometry(),v=new Float32Array(3*HEAD),t=[]
  for(let i=0;i<HEAD;i++)point(p,i).toArray(v,3*i)

@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolveAsset} from '../../services/epic-paths.mjs'
-import {readEpic} from '../../src/epic/archive.js'
-import {lipField} from '../../src/portrait/vermilion.js'
-import {profile} from '../../src/precision/kernel.js'
-import {applyFace,faceDocument} from '../../src/precision/document.js'
+import {readEpic} from '../../src/epic/archive.ts'
+import {lipField} from '../../src/portrait/vermilion.ts'
+import {profile} from '../../src/precision/kernel.ts'
+import {applyFace,faceDocument} from '../../src/precision/document.ts'
 
 test('lip coordinates cover the seam, follow each rim and exclude the body',async()=>{
   const {anchor}=await readEpic({bytes:readFileSync(resolveAsset('public/epic/form-v1.bin'))})

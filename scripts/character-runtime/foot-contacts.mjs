@@ -3,9 +3,9 @@ import {lstat,readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {bindingKey} from '../../services/content-catalog.mjs'
 import files from '../../services/pack-files.json' with {type:'json'}
-import {decodeRecord} from '../../src/character/compatibility.js'
-import {importPins,importPrefix} from '../../src/character/legacy-pins.js'
-import {attachmentOrder,coverPoints,fittedCover} from '../../src/extremities/foot-contacts.js'
+import {decodeRecord} from '../../src/character/compatibility.ts'
+import {importPins,importPrefix} from '../../src/character/legacy-pins.ts'
+import {attachmentOrder,coverPoints,fittedCover} from '../../src/extremities/foot-contacts.ts'
 import {legacyImports} from './legacy-imports.mjs'
 
 export function fitFootContacts(body,fit,layout){

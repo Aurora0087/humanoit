@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bindKneel} from '../../src/dynamics/kneel-contact.js'
-import {seatedLimit} from '../../src/motion/heel-sit.js'
-import {ankleBridge} from '../../src/extremities/ankle-bridge.js'
+import {bindKneel} from '../../src/dynamics/kneel-contact.ts'
+import {seatedLimit} from '../../src/motion/heel-sit.ts'
+import {ankleBridge} from '../../src/extremities/ankle-bridge.ts'
 import {Vector3} from 'three'
 
 // Two opposed rectangular strips. Keep the upper strip fixed and change

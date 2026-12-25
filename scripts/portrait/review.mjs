@@ -10,7 +10,7 @@ import runtime from '../../services/epic-runtime.json' with {type:'json'}
 import {chromium} from 'playwright-core'
 import {mkdirSync,existsSync,readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {readEpic} from '../../src/epic/archive.js'
+import {readEpic} from '../../src/epic/archive.ts'
 
 // Keep the original landmark indices. Send only head and neck geometry to the
 // renderer, leaving the rest of the vertex array unreferenced and empty.
@@ -84,7 +84,7 @@ try {
       scene.background=null
       gl.shadowMap.enabled=true
       gl.shadowMap.type=T.PCFSoftShadowMap
-      const {makeLight}=await import('/src/studio/rig-light.js')
+      const {makeLight}=await import('/src/studio/rig-light.ts')
       lights=makeLight(scene)
     }
     const buffer=await (await fetch('/head.bin')).arrayBuffer()
@@ -106,7 +106,7 @@ try {
     const regions={bicep:empty,elbow:empty,forearm:empty,wrist:empty,hand:empty}
     const data={anchor,triangles,engine:'epic',regions}
     if(studio){
-      const {createSurface,studioLook}=await import('/src/studio/fabric.js')
+      const {createSurface,studioLook}=await import('/src/studio/fabric.ts')
       look=studioLook
       surface=await createSurface(data)
       obj.material=surface.material
@@ -116,12 +116,12 @@ try {
     let m={positions:anchor,normals:g.attributes.normal.array}
     let face
     if(loadFace){
-      const {loadHead}=await import('/src/head/index.js')
+      const {loadHead}=await import('/src/head/index.ts')
       face=await loadHead(data)
     }
     let portrait
     if(usePortrait){
-      const {createPortrait}=await import('/src/portrait/index.js')
+      const {createPortrait}=await import('/src/portrait/index.ts')
       const t=performance.now()
       portrait=createPortrait(data)
       console.log('create',Math.round(performance.now()-t),'ms')
@@ -187,7 +187,7 @@ try {
       if(error)throw Error('WebGL '+error)
       return [gl.info.render.triangles,gl.info.render.calls]
     }
-  },{usePortrait:existsSync('src/portrait/index.js')&&!process.env.BASE,studio:process.env.STUDIO!=='0',loadFace:!!headSettings})
+  },{usePortrait:existsSync('src/portrait/index.ts')&&!process.env.BASE,studio:process.env.STUDIO!=='0',loadFace:!!headSettings})
   const args=process.argv.slice(2)
   const views=[
     'Bun=.325,bun,-.76,head,302328,e4b7a6,.024',

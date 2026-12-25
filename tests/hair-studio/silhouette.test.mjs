@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {stride} from '../../src/hair-studio/curves.js'
-import {captureSilhouette,silhouetteMask} from '../../src/hair-studio/silhouette.js'
+import {stride} from '../../src/hair-studio/curves.ts'
+import {captureSilhouette,silhouetteMask} from '../../src/hair-studio/silhouette.ts'
 
 const image=(points,overrides={})=>silhouetteMask({points,w:10,h:8,depth:()=>Infinity,...overrides})
 test('fitted hair mask clips off-screen lines and never joins neighboring strands',()=>{

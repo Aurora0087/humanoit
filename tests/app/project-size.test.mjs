@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {strToU8,zipSync} from 'fflate'
 import {library} from '../platform/digit-store.mjs'
-import {project} from '../../src/app/models.js'
-import {bundle,projectFiles,readProject} from '../../src/app/storage.js'
-import {guides,N,settings} from '../../src/hair-studio/curves.js'
-import {commitShape} from '../../src/hair-studio/shape-stroke.js'
+import {project} from '../../src/app/models.ts'
+import {bundle,projectFiles,readProject} from '../../src/app/storage.ts'
+import {guides,N,settings} from '../../src/hair-studio/curves.ts'
+import {commitShape} from '../../src/hair-studio/shape-stroke.ts'
 
 test('a project with dense sculpt passes survives a portable save without dropping edits',async()=>{
   const state=project('neutral'),groom=settings('waves')

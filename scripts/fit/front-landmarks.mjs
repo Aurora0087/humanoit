@@ -107,7 +107,7 @@ export function toneDifference(tones,reference){
 }
 
 export async function compareFront(original,frames){
-  const {detect}=await import('/src/app/auto-align/detect.js')
+  const {detect}=await import('/src/app/auto-align/detect.ts')
   const canvas=document.createElement('canvas'),g=canvas.getContext('2d')
   canvas.width=512*(1+frames.length);canvas.height=668
   g.fillStyle='#17191f';g.fillRect(0,0,canvas.width,canvas.height)

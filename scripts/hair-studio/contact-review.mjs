@@ -39,7 +39,7 @@ async function inspectVisibility(){
 }
 async function download(type,file){
   const [asset]=await Promise.all([p.waitForEvent('download'),p.evaluate(async type=>{
-    const {bake}=await import('/src/hair-studio/bake.js')
+    const {bake}=await import('/src/hair-studio/bake.ts')
     await bake(forma,type)
   },type)])
   assert.equal(await asset.failure(),null)
@@ -70,7 +70,7 @@ try{
   await p.waitForFunction(()=>window.forma?.stage?.model&&!forma.loading&&document.documentElement.dataset.ready==='true')
   await p.evaluate(async({drape,friction})=>{
     const f=forma
-    const {readProject}=await import('/src/app/storage.js')
+    const {readProject}=await import('/src/app/storage.ts')
     const state=await readProject(new Uint8Array(await (await fetch('/actor.ultrahuman')).arrayBuffer()),f.library)
     const {groom}=state.look
     if(!groom)throw Error('Use a project with a fitted Hair Studio style.')

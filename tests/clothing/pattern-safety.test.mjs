@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {meshPattern,sampleEdge,splitEdge,validateGathers,validatePattern} from '../../src/clothing/pattern.js'
-import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {checkWardrobeSize} from '../../src/clothing/wardrobe-size.js'
+import {meshPattern,sampleEdge,splitEdge,validateGathers,validatePattern} from '../../src/clothing/pattern.ts'
+import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {checkWardrobeSize} from '../../src/clothing/wardrobe-size.ts'
 
 const panel=(id,w)=>({id,points:[{x:0,y:0},{x:w,y:0},{x:w,y:80},{x:0,y:80}]})
 function gathered(width,count){

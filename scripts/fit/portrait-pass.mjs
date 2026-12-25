@@ -19,10 +19,10 @@ export function plan(value,mark){
 
 export async function fitStages({steps,mark,reference,id,profiles}){
   const ctx=window.humanoit
-  const {autoAlign}=await import('/src/app/auto-align/index.js')
-  const {solveAppearance}=await import('/src/app/appearance/solve.js')
-  const {captureFace}=await import('/src/app/face-recipe.js')
-  const {facePlacement,slot}=await import('/src/app/reference-data.js')
+  const {autoAlign}=await import('/src/app/auto-align/index.ts')
+  const {solveAppearance}=await import('/src/app/appearance/solve.ts')
+  const {captureFace}=await import('/src/app/face-recipe.ts')
+  const {facePlacement,slot}=await import('/src/app/reference-data.ts')
   // A continuing recipe can bring in makeup and material assets absent
   // from the initial Petite preview. Prepare them before the first draw.
   await ctx.openIdentity(ctx.snapshot())
@@ -31,8 +31,8 @@ export async function fitStages({steps,mark,reference,id,profiles}){
     image.src=url
     await image.decode()
     if(angle!=='Front'){
-      const {detect}=await import('/src/app/auto-align/detect.js')
-      const {profileEdges}=await import('/src/app/auto-align/face-outline.js')
+      const {detect}=await import('/src/app/auto-align/detect.ts')
+      const {profileEdges}=await import('/src/app/auto-align/face-outline.ts')
       const data=await detect(image,true)
       if(data.error||!profileEdges(data,angle).length)
         throw Error(angle+' profile edge unavailable. Check the nose direction, crop and background.')
@@ -66,7 +66,7 @@ export async function fitStages({steps,mark,reference,id,profiles}){
     let info
     if(step==='shape'||step==='eyes')info=await align(step)
     else if(step==='lips'||step==='lip-shape'){
-      const {fitPortraitLips}=await import('/src/lips/portrait.js')
+      const {fitPortraitLips}=await import('/src/lips/portrait.ts')
       const lip=await fitPortraitLips(ctx,image,{shape:step==='lip-shape'})
       info=lip.info
       if(!info.skipped){
@@ -74,8 +74,8 @@ export async function fitStages({steps,mark,reference,id,profiles}){
         Object.assign(ctx.s.look,lip.look)
       }
     }else if(step==='mark'){
-      const {detect}=await import('/src/app/auto-align/detect.js')
-      const {projection}=await import('/src/app/appearance/projection.js')
+      const {detect}=await import('/src/app/auto-align/detect.ts')
+      const {projection}=await import('/src/app/appearance/projection.ts')
       const {pigmentMark}=await import('/scripts/fit/portrait-mark.mjs')
       const data=await detect(image,true)
       if(data.error)throw Error(data.error)
@@ -115,9 +115,9 @@ export function regressions(parent,current){
 // Use the native offline package in the same checkout as the test server.
 // Material-only variations share the exact same geometric sweep.
 export async function checkMotion(variants,load){
-  const {readEpic}=await import('../../src/epic/archive.js')
-  const {loadHead}=await import('../../src/head/index.js')
-  const {faceSettings}=await import('../../src/head/catalog.js')
+  const {readEpic}=await import('../../src/epic/archive.ts')
+  const {loadHead}=await import('../../src/head/index.ts')
+  const {faceSettings}=await import('../../src/head/catalog.ts')
   const {readIdentity,sweep}=await import('../precision/expression-sweep.mjs')
   const data=await readEpic(),rig=await loadHead(data)
   await rig.enableCreator()

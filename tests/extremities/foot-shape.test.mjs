@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {controlsFor,toes} from '../../src/extremities/controls.js'
-import {footPadding,footProportions} from '../../src/extremities/foot-shape.js'
-import {gapPatch,skinGap} from '../../src/extremities/foot-shape-distance.js'
-import {applyToeGaps} from '../../src/extremities/foot-shape-gaps.js'
-import {captureFeet,validateFeet,applyFeet} from '../../src/extremities/foot-presets.js'
+import {controlsFor,toes} from '../../src/extremities/controls.ts'
+import {footPadding,footProportions} from '../../src/extremities/foot-shape.ts'
+import {gapPatch,skinGap} from '../../src/extremities/foot-shape-distance.ts'
+import {applyToeGaps} from '../../src/extremities/foot-shape-gaps.ts'
+import {captureFeet,validateFeet,applyFeet} from '../../src/extremities/foot-presets.ts'
 
 const close=(actual,expected,tol=.000002)=>assert.ok(Math.abs(actual-expected)<tol,actual+' vs '+expected)
 

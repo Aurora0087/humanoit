@@ -5,10 +5,10 @@ import {readFile,realpath,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {zipSync,strToU8} from 'fflate'
-import {readStyle} from '../../src/hair-studio/bake.js'
-import {decodeAsset} from '../../src/hair-studio/import.js'
-import {groupWeights,planBlend} from '../../src/hair-studio/blend.js'
-import {checkpoint,checkPair} from '../../src/hair-studio/blend-file.js'
+import {readStyle} from '../../src/hair-studio/bake.ts'
+import {decodeAsset} from '../../src/hair-studio/import.ts'
+import {groupWeights,planBlend} from '../../src/hair-studio/blend.ts'
+import {checkpoint,checkPair} from '../../src/hair-studio/blend-file.ts'
 
 export function blendHair(baseBytes,otherBytes,weights,finish=false){
   const base=checkpoint(baseBytes),other=checkpoint(otherBytes)

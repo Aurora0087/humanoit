@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {catalog,slotKeys,levels,slotTitle} from '../../src/studio/material-layout.js'
-import {qualitySet,changeProfile,verifiedQuality} from '../../src/studio/quality.js'
+import {catalog,slotKeys,levels,slotTitle} from '../../src/studio/material-layout.ts'
+import {qualitySet,changeProfile,verifiedQuality} from '../../src/studio/quality.ts'
 
 test('each export slot has one binding and every face level has exactly one skin',()=>{
   const bindings=new Set()

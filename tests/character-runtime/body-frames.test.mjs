@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3} from 'three'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {fitBodyFrames,installBodyFrames} from '../../scripts/character-runtime/body-frames.mjs'
 
 function fixture(){

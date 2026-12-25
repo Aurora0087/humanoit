@@ -1,9 +1,9 @@
 // Private conversion. The lid solver, atlas cells and fitted style rows
 // share one spatial traversal. Existing point and joint addresses survive.
-import {readArray} from '../../src/character/arrays.js'
-import {detailPredictor} from '../../src/character/detail.js'
-import {lashLayout} from '../../src/character/lash-layout.js'
-import {lashSurface} from '../../src/character/lash-surface.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {detailPredictor} from '../../src/character/detail.ts'
+import {lashLayout} from '../../src/character/lash-layout.ts'
+import {lashSurface} from '../../src/character/lash-surface.ts'
 
 // New card and fan-center index -> previous index. A chart can move as a
 // unit, but its winding, exposed root, stations and margin must agree.

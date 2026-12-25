@@ -12,7 +12,7 @@ try{
     const renderer=new T.WebGLRenderer({antialias:true})
     renderer.setSize(1024,1024)
     const mat=new T.MeshLambertMaterial({side:T.DoubleSide})
-    const {mannequin}=await import('/src/hair-studio/mannequin.js')
+    const {mannequin}=await import('/src/hair-studio/mannequin.ts')
     scene.add(mannequin(mat))
     const light=new T.DirectionalLight(0xffffff,2.0)
     scene.add(new T.AmbientLight(0xffffff,1.72),light)

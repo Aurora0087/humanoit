@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {ankleUnits,anklePath,solveAnkle} from '../../src/dynamics/ankle-mechanics.js'
+import {ankleUnits,anklePath,solveAnkle} from '../../src/dynamics/ankle-mechanics.ts'
 
 const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,a+' vs '+b)
 const rad=Math.PI/180,units=ankleUnits(.4)

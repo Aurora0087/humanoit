@@ -1,11 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {captureTake,takeTrack} from '../../src/motion/take.js'
-import {previewInput} from '../../src/motion/preview-input.js'
-import {previewBodyKey} from '../../src/motion/preview-store.js'
-import {encodePreview} from '../../src/motion/preview-encode.js'
-import {previewDecoder,joinSections} from '../../src/motion/preview-decode.js'
-import {openPreview} from '../../src/motion/preview-cache.js'
+import {captureTake,takeTrack} from '../../src/motion/take.ts'
+import {previewInput} from '../../src/motion/preview-input.ts'
+import {previewBodyKey} from '../../src/motion/preview-store.ts'
+import {encodePreview} from '../../src/motion/preview-encode.ts'
+import {previewDecoder,joinSections} from '../../src/motion/preview-decode.ts'
+import {openPreview} from '../../src/motion/preview-cache.ts'
 
 const vector=()=>new Float32Array(3)
 function actor(){
@@ -107,9 +107,9 @@ test('decoded pressure, pose and load follow the contact patch through reverse s
 })
 
 test('kept standing pose restores editable pressure and recovery only with its preserved root',async()=>{
-  const {normalizeProject}=await import('../../src/app/storage.js')
-  const {project}=await import('../../src/app/models.js')
-  const {neutralState}=await import('../../src/rig/schema.js')
+  const {normalizeProject}=await import('../../src/app/storage.ts')
+  const {project}=await import('../../src/app/models.ts')
+  const {neutralState}=await import('../../src/rig/schema.ts')
   const s=project('asian')
   s.startClip='Footsie'
   s.keepRootHeight=true
@@ -148,7 +148,7 @@ for(const length of [5,17])test(length+' s playback skips the duplicate endpoint
 })
 
 test('changing polish reuses the Footsie solve while retaining the latest plate appearance',async()=>{
-  const {footMotionInputs,displayFootFrame}=await import('../../src/motion/foot-material.js')
+  const {footMotionInputs,displayFootFrame}=await import('../../src/motion/foot-material.ts')
   const digits={toePlateTint:67,left:{toePlateRed:140,indextoeNailPolish:5,indextoeIp:0},right:{toeSpring:89}}
   const sample=footMotionInputs(digits)
   assert.deepEqual(sample,{left:{indextoeIp:0},right:{toeSpring:89}})

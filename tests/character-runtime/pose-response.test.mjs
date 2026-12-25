@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fitPoseAxes,installPoseResponse} from '../../scripts/character-runtime/pose-response.mjs'
-import {motionNetwork} from '../../src/character/isolated.js'
-import {readArray} from '../../src/character/arrays.js'
-import {predict} from '../../src/character/student.js'
-import {twistJoints} from '../../src/character/anatomy.js'
+import {motionNetwork} from '../../src/character/isolated.ts'
+import {readArray} from '../../src/character/arrays.ts'
+import {predict} from '../../src/character/student.ts'
+import {twistJoints} from '../../src/character/anatomy.ts'
 
 function fixture(){
   const jointNames=['root'],parents=[-1],positions=[0,0,0]

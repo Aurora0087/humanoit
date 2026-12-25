@@ -1,5 +1,5 @@
 //! Which filenames people can use. The rules match
-//! `src/platform/project-file.js` and `src/platform/hairstyles.js`, so a
+//! `src/platform/project-file.ts` and `src/platform/hairstyles.ts`, so a
 //! project also works as a file on Windows, macOS and Linux.
 
 const RESERVED: [&str; 4] = ["con", "prn", "aux", "nul"];

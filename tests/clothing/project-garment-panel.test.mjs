@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
-import {addGarment,createWardrobe} from '../../src/clothing/wardrobe.js'
+import {addGarment,createWardrobe} from '../../src/clothing/wardrobe.ts'
 import {templateOptions} from './project-geometry-fixture.mjs'
 
 test('the whole surface garment exposes Fit and a working Studio base selector',async t=>{
@@ -9,7 +9,7 @@ test('the whole surface garment exposes Fit and a working Studio base selector',
     return url.endsWith('.css')?{shortCircuit:true,format:'module',source:''}:next(url,ctx)
   }})
   t.after(()=>hooks.deregister())
-  const {clothingPanel}=await import('../../src/clothing/panel.js')
+  const {clothingPanel}=await import('../../src/clothing/panel.ts')
   class Element{
     children=[];dataset={};attrs={};style={}
     classList={add(){},toggle(){}}

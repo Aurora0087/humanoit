@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import characters from '../../src/portrait/creator-character-data.json' with {type:'json'}
-import {checkedMakeup,makeupDefaults,makeupFor,namedMakeup,maskList,makeupTypes,hasMakeup,shiftFoundation} from '../../src/portrait/makeup.js'
-import {makeupMaterial,masksReady,prepareMakeup} from '../../src/portrait/makeup-material.js'
-import {normalizeProject} from '../../src/app/storage.js'
-import {project} from '../../src/app/models.js'
+import {checkedMakeup,makeupDefaults,makeupFor,namedMakeup,maskList,makeupTypes,hasMakeup,shiftFoundation} from '../../src/portrait/makeup.ts'
+import {makeupMaterial,masksReady,prepareMakeup} from '../../src/portrait/makeup-material.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
+import {project} from '../../src/app/models.ts'
 test('User makeup layers survive a project round trip without stock characters',()=>{
   assert.deepEqual(characters,{})
   assert.deepEqual(checkedMakeup(),makeupDefaults)

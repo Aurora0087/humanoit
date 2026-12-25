@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {zipSync} from 'fflate'
 import pkg from '../package.json' with {type:'json'}
 import {stageShared} from './build.mjs'
-import {maxCompanionBytes} from '../src/platform/web/install-command.js'
+import {maxCompanionBytes} from '../src/platform/web/install-command.ts'
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 

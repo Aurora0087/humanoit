@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installSkinBalance,transferSkin} from '../../scripts/character-runtime/face-balance.mjs'
-import {readArray} from '../../src/character/arrays.js'
-import {HEAD,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {HEAD,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.ts'
 
 test('a skin transfer preserves exact sums, slot ranks and ties, including a near tie',()=>{
   for(const [weights,a,b] of [

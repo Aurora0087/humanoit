@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {eyeTemplate,templateOBJ} from '../../src/conform/topology.js'
-import {matchTemplate} from '../../src/conform/match.js'
+import {registerHooks,stripTypeScriptTypes} from 'node:module'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {eyeTemplate,templateOBJ} from '../../src/conform/topology.ts'
+import {matchTemplate} from '../../src/conform/match.ts'
 
 // Two synthetic globes with identical counts, different polygon partitions
 // and deliberately scrambled vertex slots.
@@ -76,17 +76,17 @@ test('eye import reads only a matching legacy chart after a failed current match
     export function converted(key){calls.push(key);return globe(key.slice(7),true).layout}
   `)
   const hooks=registerHooks({load(url,context,next){
-    if(!url.endsWith('/conform/apply.js?eye')&&!url.endsWith('/conform/topology.js?eye'))return next(url,context)
-    const source=String(next(url,context).source)
-      .replace('./topology.js','./topology.js?eye')
+    if(!url.endsWith('/conform/apply.ts?eye')&&!url.endsWith('/conform/topology.ts?eye'))return next(url,context)
+    const source=stripTypeScriptTypes(String(next(url,context).source))
+      .replace('./topology.ts','./topology.ts?eye')
       .replace('import.meta.env?.HUMANOIT_PROFILE_ONLY','true')
-      .replace('../character/direct.js',profile)
-      .replaceAll('../character/compatibility.js',memory)
+      .replace('../character/direct.ts',profile)
+      .replaceAll('../character/compatibility.ts',memory)
     return {format:'module',source,shortCircuit:true}
   }})
   try{
-    const {preparePart,inferSlot}=await import('../../src/conform/apply.js?eye')
-    const {layout}=await import('../../src/conform/topology.js?eye')
+    const {preparePart,inferSlot}=await import('../../src/conform/apply.ts?eye')
+    const {layout}=await import('../../src/conform/topology.ts?eye')
     const {calls}=await import(memory)
     for(const side of ['eyeLeft','eyeRight']){
       calls.length=0

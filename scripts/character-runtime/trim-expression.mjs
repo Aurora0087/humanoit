@@ -1,7 +1,7 @@
 // Private offline conversion. Humanoit's evaluator fills only the first 263
 // inputs and computes the 545 products. The external neck inputs stay zero.
 // Keep the control indices stable for projects, workers and exported rigs.
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {repack} from './procedural-mouth.mjs'
 
 const rawCount=263,controlCount=808,inputCount=826

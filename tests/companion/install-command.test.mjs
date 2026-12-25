@@ -11,7 +11,7 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {unzipSync,zipSync,strToU8} from 'fflate'
 import {buildCli} from '../../companion/cli-build.mjs'
-import {companionCommand} from '../../src/platform/web/install-command.js'
+import {companionCommand} from '../../src/platform/web/install-command.ts'
 
 const origin='http://localhost:5848'
 const sha256='0123456789abcdef'.repeat(4)

@@ -7,9 +7,9 @@ import {chromium} from 'playwright-core'
 const bundle=await build({
   stdin:{resolveDir:process.cwd(),contents:`
     export * as T from 'three'
-    export {bakeOutfit} from './src/studio/bake.js'
-    export {createSurface,studioLook} from './src/studio/fabric.js'
-    export {previewLayers} from './src/studio/base-layer.js'`},
+    export {bakeOutfit} from './src/studio/bake.ts'
+    export {createSurface,studioLook} from './src/studio/fabric.ts'
+    export {previewLayers} from './src/studio/base-layer.ts'`},
   bundle:true,write:false,format:'iife',globalName:'swatch',define:{'import.meta.env':'{}'}
 })
 const browser=await chromium.launch({channel:'chrome',headless:true})

@@ -15,9 +15,9 @@ try{
   await page.goto('http://127.0.0.1:5848/?qa=1&preset=asian&hips=glutes&focus=hips&view=back')
   await page.waitForSelector('[data-ready=true]')
   await page.evaluate(async()=>{
-    const {loadClip}=await import('/src/motion/clip.js')
-    const {animateIdentity}=await import('/src/motion/frame.js')
-    const {calculate}=await import('/src/app/models.js')
+    const {loadClip}=await import('/src/motion/clip.ts')
+    const {animateIdentity}=await import('/src/motion/frame.ts')
+    const {calculate}=await import('/src/app/models.ts')
     const app=window.ultrahuman,b=app.runtime.root,s=app.s,stage=app.stage
     if(!s.look.tailored||s.look.clothing)throw Error('Fitted base layer required')
     const clip=await loadClip('BodyROM')

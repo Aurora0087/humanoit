@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {fillPipelines,previewModes,activePipeline,selectFillPipeline,selectPreviewMode,
-  pipelineValues,resolvePipeline,checkPipelines,setPipelineValues} from '../../src/studio/preview-pipelines.js'
-import {previewStyles,fillChoices} from '../../src/app/preview-styles.js'
-import {project} from '../../src/app/models.js'
-import {normalizeProject,bundle,readProject} from '../../src/app/storage.js'
+  pipelineValues,resolvePipeline,checkPipelines,setPipelineValues} from '../../src/studio/preview-pipelines.ts'
+import {previewStyles,fillChoices} from '../../src/app/preview-styles.ts'
+import {project} from '../../src/app/models.ts'
+import {normalizeProject,bundle,readProject} from '../../src/app/storage.ts'
 
 const owners=[...fillPipelines,...previewModes.filter(m=>m.id!=='studio')]
 

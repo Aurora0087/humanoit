@@ -2,8 +2,8 @@ import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {slots} from '../../src/conform/topology.js'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {slots} from '../../src/conform/topology.ts'
 
 const port=process.env.PORT||5848
 const root='http://127.0.0.1:'+port+'/'

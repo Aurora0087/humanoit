@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Color,Group} from 'three'
-import {fiberColor} from '../../src/portrait/fiber-light.js'
-import {createBeard} from '../../src/portrait/beard.js'
-import {fidelityDefaults,fidelitySettings} from '../../src/portrait/fidelity-settings.js'
-import {readFidelity} from '../../src/portrait/fidelity-file.js'
-import {preserveMustache} from '../../src/app/auto-align/lower-hair-fit.js'
-import {project} from '../../src/app/models.js'
-import {bundle,readProject} from '../../src/app/storage.js'
-import {bakeFaceGroom} from '../../src/studio/fiber-maps.js'
+import {fiberColor} from '../../src/portrait/fiber-light.ts'
+import {createBeard} from '../../src/portrait/beard.ts'
+import {fidelityDefaults,fidelitySettings} from '../../src/portrait/fidelity-settings.ts'
+import {readFidelity} from '../../src/portrait/fidelity-file.ts'
+import {preserveMustache} from '../../src/app/auto-align/lower-hair-fit.ts'
+import {project} from '../../src/app/models.ts'
+import {bundle,readProject} from '../../src/app/storage.ts'
+import {bakeFaceGroom} from '../../src/studio/fiber-maps.ts'
 
 const layers=['brow','beard','mustache','fuzz']
 

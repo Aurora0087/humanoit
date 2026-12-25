@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 // Private, opt-in variation of the existing rig. Its provenance, hierarchy,
 // skinning and expression responses stay the same. Sample once per left/right

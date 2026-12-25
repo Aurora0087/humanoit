@@ -7,9 +7,9 @@ import {chromium} from 'playwright-core'
 if(process.env.COMPANION_BROWSER==='1')test('only rejected face and rig revisions offer a Companion update, with explicit retry',async t=>{
   const bundle=await build({
     stdin:{resolveDir:process.cwd(),contents:`
-      export {characterSetup} from './src/app/character-setup.js'
-      export {installCompanion} from './src/platform/companion.js'
-      export {companion} from './src/platform/web/companion.js'
+      export {characterSetup} from './src/app/character-setup.ts'
+      export {installCompanion} from './src/platform/companion.ts'
+      export {companion} from './src/platform/web/companion.ts'
       export {characterBase,characterPackages} from './services/character-catalog.mjs'
       export {managed} from './services/package-catalog.mjs'
       export {libraryItems,libraryStatusRoute} from './services/content-catalog.mjs'

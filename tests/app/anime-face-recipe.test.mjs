@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {restoreTab} from '../../src/app/reset.js'
-import {faceCards,presets} from '../../src/head/catalog.js'
-import {captureFace,presetCards,sameFace,selectedFace,setFaceIdentity,useFace} from '../../src/app/face-recipe.js'
-import {bundle,checkedFace,checkedRecipe,readProject} from '../../src/app/storage.js'
-import {activePipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.js'
+import {project} from '../../src/app/models.ts'
+import {restoreTab} from '../../src/app/reset.ts'
+import {faceCards,presets} from '../../src/head/catalog.ts'
+import {captureFace,presetCards,sameFace,selectedFace,setFaceIdentity,useFace} from '../../src/app/face-recipe.ts'
+import {bundle,checkedFace,checkedRecipe,readProject} from '../../src/app/storage.ts'
+import {activePipeline,selectFillPipeline} from '../../src/studio/preview-pipelines.ts'
 
 function starter(id){
   const s=project('asian')

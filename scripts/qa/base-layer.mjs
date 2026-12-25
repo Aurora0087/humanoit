@@ -29,7 +29,7 @@ try{
   const hex=page.getByLabel('Base layer hex color')
   async function photo(name,angle='front'){
     const data=await page.evaluate(async angle=>{
-      const {photo}=await import('/src/app/photo.js')
+      const {photo}=await import('/src/app/photo.ts')
       forma.view.focus('full',angle,false)
       return photo(forma).toDataURL()
     },angle)
@@ -51,7 +51,7 @@ try{
   assert.equal(await full.getAttribute('aria-pressed'),'true')
   assert.equal(await page.evaluate(()=>forma.stage.pipeline.id),'realistic')
   const preview=()=>page.evaluate(async()=>{
-    const {photo}=await import('/src/app/photo.js')
+    const {photo}=await import('/src/app/photo.ts')
     const {figure,model}=forma.stage
     if(figure.geometry.attributes.normal.array!==model.normals)throw Error('Unexpected smoothing')
     return photo(forma,720).toDataURL()
@@ -75,7 +75,7 @@ try{
   // Sample the center of the Studio suit. Changing the saved outfit must
   // have no effect, while adjusting the body swatch must recolor the panel.
   const panelColor=()=>page.evaluate(async()=>{
-    const {photo}=await import('/src/app/photo.js')
+    const {photo}=await import('/src/app/photo.ts')
     const {stage}=forma,point=stage.figure.mesh.position.clone().set(0,1.03,.08)
     point.project(stage.camera)
     const canvas=photo(forma)

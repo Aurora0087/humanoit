@@ -1,12 +1,12 @@
 // Move the fitted Petite rig sideways and let the skirt settle over 50 frames.
 // Compare lower crease angles with the original cut for pressed and plain skirts.
 import {rig} from './shape.mjs'
-import {calculate,project} from '../../src/app/models.js'
-import {applyPetiteFit} from '../../src/survey/petite-fit.js'
-import {meshPattern} from '../../src/clothing/pattern.js'
-import {addGarmentPreset} from '../../src/clothing/atelier.js'
-import {garmentInput,solveGarments} from '../../src/clothing/nedo.js'
-import {pleatAngle} from '../../src/clothing/pleat-physics.js'
+import {calculate,project} from '../../src/app/models.ts'
+import {applyPetiteFit} from '../../src/survey/petite-fit.ts'
+import {meshPattern} from '../../src/clothing/pattern.ts'
+import {addGarmentPreset} from '../../src/clothing/atelier.ts'
+import {garmentInput,solveGarments} from '../../src/clothing/nedo.ts'
+import {pleatAngle} from '../../src/clothing/pleat-physics.ts'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const original=globalThis.fetch

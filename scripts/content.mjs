@@ -17,7 +17,7 @@ const manifest=manifestRecord(item.revision)
 const doc=validate(Buffer.from(contentManifest(item)),manifest)
 async function localInput(key){
   if(item.bundled&&item.kind==='accessories'){
-    const {includedAccessories}=await import('../src/clothing/definitions.js')
+    const {includedAccessories}=await import('../src/clothing/definitions.ts')
     return Buffer.from(JSON.stringify(includedAccessories))
   }
   try{return await readPackFile(key,pack)}
@@ -41,7 +41,7 @@ if(item.preview){
   inputs.push({record:item.preview,bytes:validate(Buffer.from(thumb.split(',')[1],'base64'),item.preview)})
 }
 if(item.kind==='accessories'){
-  const {parseAccessories}=await import('../src/content/accessories.js')
+  const {parseAccessories}=await import('../src/content/accessories.ts')
   const pack=parseAccessories(inputs[0].bytes.toString('utf8'))
   if(inputs.length!==1||pack.id!==id||pack.version!==item.version||pack.title!==item.title)
     throw Error('Accessory metadata does not match its catalog entry.')

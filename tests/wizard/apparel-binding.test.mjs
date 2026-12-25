@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BoxGeometry,Group,Mesh} from 'three'
-import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {apparelBindings,apparelHints,bindApparel,ensureApprovedOutfit,retainVerifiedFits} from '../../src/wizard/apparel-binding.js'
-import {apparelDecision} from '../../src/wizard/apparel.js'
+import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {apparelBindings,apparelHints,bindApparel,ensureApprovedOutfit,retainVerifiedFits} from '../../src/wizard/apparel-binding.ts'
+import {apparelDecision} from '../../src/wizard/apparel.ts'
 
 function setup(){
   const skirt=createGarment('skirt',{id:'skirt'})
@@ -246,9 +246,9 @@ test('surface-bound garments require piece and outfit motion evidence without a 
   assert.equal((await read(parent,['suit'])).motion,true)
   piece.apparel=binding
   await bindApparel(ctx,nodes,{type:'approve',nodeId:piece.id})
-  const {checkGarmentMotion}=await import('../../src/automation/controls.js')
-  const {commands}=await import('../../src/automation/controls-protocol.js')
-  const {versionOf}=await import('../../src/automation/outfit.js')
+  const {checkGarmentMotion}=await import('../../src/automation/controls.ts')
+  const {commands}=await import('../../src/automation/controls-protocol.ts')
+  const {versionOf}=await import('../../src/automation/outfit.ts')
   const empty=()=>{}
   const previous=globalThis.document
   globalThis.document={createElement:()=>({getContext:()=>({drawImage:empty,fillRect:empty}),toDataURL:()=> 'data:image/png;base64,YQ=='})}

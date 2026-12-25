@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {activeFacialRoots,createFacialRootUpdater,plantFacialRoots} from '../../src/portrait/facial-roots.js'
-import {groomStrokes,normalizeFaceGroom} from '../../src/portrait/face-groom.js'
-import {fidelityDefaults} from '../../src/portrait/fidelity-settings.js'
-import {photoGrids} from '../../src/portrait/photo-field.js'
+import {activeFacialRoots,createFacialRootUpdater,plantFacialRoots} from '../../src/portrait/facial-roots.ts'
+import {groomStrokes,normalizeFaceGroom} from '../../src/portrait/face-groom.ts'
+import {fidelityDefaults} from '../../src/portrait/fidelity-settings.ts'
+import {photoGrids} from '../../src/portrait/photo-field.ts'
 
 // Two cheeks, two upper lip patches and the vermilion exclusion.
 function fixture(){

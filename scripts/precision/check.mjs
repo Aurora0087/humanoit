@@ -1,8 +1,8 @@
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {strict as assert} from 'node:assert'
 import {readFileSync} from 'node:fs'
-import {readEpic} from '../../src/epic/archive.js'
-import {loadHead} from '../../src/head/index.js'
+import {readEpic} from '../../src/epic/archive.ts'
+import {loadHead} from '../../src/head/index.ts'
 const body=await readEpic({bytes:readFileSync(resolveAsset('public/epic/form-v1.bin'))})
 const h=await loadHead(body,{bytes:readFileSync(resolveAsset('public/head/model-v1.bin'))})
 const rest={positions:body.anchor}

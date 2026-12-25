@@ -1,8 +1,8 @@
 import test from 'node:test'
-import {writeFaceState,faceCounts} from '../../src/state/binary.js'
+import {writeFaceState,faceCounts} from '../../src/state/binary.ts'
 import assert from 'node:assert/strict'
 import {projectedAreas,sweep,readIdentity} from '../../scripts/precision/expression-sweep.mjs'
-import {folded} from '../../src/precision/solve/step.js'
+import {folded} from '../../src/precision/solve/step.ts'
 
 const tri=[0,1,2]
 const plane=(height=1)=>[0,0,0,1,0,0,0,height,0]

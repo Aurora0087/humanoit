@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fitHair} from '../../src/wizard/local-hair.js'
-import {createWizard} from '../../src/wizard/model.js'
-import {decodeAsset,validateGroomAsset} from '../../src/hair-studio/import.js'
+import {fitHair} from '../../src/wizard/local-hair.ts'
+import {createWizard} from '../../src/wizard/model.ts'
+import {decodeAsset,validateGroomAsset} from '../../src/hair-studio/import.ts'
 
 // Simple synthetic spherical cap, in mm. No model files or portrait data.
 function cap(){

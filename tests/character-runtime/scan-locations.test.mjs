@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installScanLocations} from '../../scripts/character-runtime/scan-locations.mjs'
-import {fitAnchors,fitScanCurves,fittedStations} from '../../src/character/scan-geometry.js'
-import {scanFrame,scanLocations,scanMeasurements,scanSurface} from '../../src/character/scan-locations.js'
-import {measurementKeypoints} from '../../src/character/measurement-plan.js'
-import {triangulate} from '../../src/character/surface.js'
+import {fitAnchors,fitScanCurves,fittedStations} from '../../src/character/scan-geometry.ts'
+import {scanFrame,scanLocations,scanMeasurements,scanSurface} from '../../src/character/scan-locations.ts'
+import {measurementKeypoints} from '../../src/character/measurement-plan.ts'
+import {triangulate} from '../../src/character/surface.ts'
 
 // A split cylinder has two open arcs with the same ends, a full loop,
 // and a straight row. Alternate diagonals so a triangle walk would fail.

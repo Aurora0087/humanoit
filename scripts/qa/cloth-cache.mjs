@@ -22,7 +22,7 @@ try{
     return page
   }
   const solve=(page,x=1,force=false)=>page.evaluate(async([x,force])=>{
-    const {solveDrape}=await import('/src/clothing/drape.js')
+    const {solveDrape}=await import('/src/clothing/drape.ts')
     const result=await solveDrape({positions:[x,2,3]},undefined,undefined,force)
     return {cached:!!result.stats.cached,x:result.positions[0]}
   },[x,force])

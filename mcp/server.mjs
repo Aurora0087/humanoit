@@ -4,10 +4,10 @@ import {CallToolRequestSchema,ListToolsRequestSchema,ListResourcesRequestSchema,
   ListPromptsRequestSchema,GetPromptRequestSchema,ListResourceTemplatesRequestSchema} from '@modelcontextprotocol/sdk/types.js'
 import {z} from 'zod'
 import {discovery} from './discovery.mjs'
-import {guidePaths} from '../src/automation/tool-catalog.js'
+import {guidePaths} from '../src/automation/tool-catalog.ts'
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js'
-import {pairInput} from '../src/automation/protocol.js'
-import {hairBrief} from '../src/automation/hair-guidance.js'
+import {pairInput} from '../src/automation/protocol.ts'
+import {hairBrief} from '../src/automation/hair-guidance.ts'
 import {createBridge} from './bridge.mjs'
 import {pairedEditor} from './paired-editor.mjs'
 

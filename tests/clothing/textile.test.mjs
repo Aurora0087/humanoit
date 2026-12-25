@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 
 const hooks=registerHooks({load(url,ctx,next){
-  if(url.endsWith('/epic/tables.js'))return {format:'module',shortCircuit:true,source:'export default {}'}
+  if(url.endsWith('/epic/tables.ts'))return {format:'module',shortCircuit:true,source:'export default {}'}
   return next(url,ctx)
 }})
-const {createWardrobe,addGarment,editRegion,resetRegion,packWardrobe,normalizeWardrobe}=await import('../../src/clothing/wardrobe.js')
-const {shaderDefaults,createGarmentMaterial,garmentUniforms,updateGarmentMaterial}=await import('../../src/clothing/shader.js')
+const {createWardrobe,addGarment,editRegion,resetRegion,packWardrobe,normalizeWardrobe}=await import('../../src/clothing/wardrobe.ts')
+const {shaderDefaults,createGarmentMaterial,garmentUniforms,updateGarmentMaterial}=await import('../../src/clothing/shader.ts')
 hooks.deregister()
 
 test('optical textile changes preserve local maps, dye, cut and mechanical settings across saves',()=>{

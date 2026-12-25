@@ -7,13 +7,13 @@ import {chromium} from 'playwright-core'
 if(process.env.CLOTH_WEBGL==='1')test('textile finishes, registered maps and live shader changes on a synthetic folded panel',async()=>{
   const {outputFiles}=await build({
     stdin:{contents:`
-      export * from './src/clothing/shader.js'
-      export {garmentMaterials} from './src/clothing/export.js'
+      export * from './src/clothing/shader.ts'
+      export {garmentMaterials} from './src/clothing/export.ts'
       export {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
       export * as T from 'three'`,resolveDir:process.cwd()},
     format:'esm',bundle:true,write:false,
     plugins:[{name:'empty-pack',setup(b){
-      b.onLoad({filter:/epic\/tables\.js$/},()=>({contents:'export default {}'}))
+      b.onLoad({filter:/epic\/tables\.ts$/},()=>({contents:'export default {}'}))
     }}]
   })
   const browser=await chromium.launch({channel:'chrome',headless:true})

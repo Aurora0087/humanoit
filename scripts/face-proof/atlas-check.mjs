@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-import {skullAtlas,skullLandmarks} from '../../src/head/tissue/atlas/index.js'
+import {skullAtlas,skullLandmarks} from '../../src/head/tissue/atlas/index.ts'
 
 const out=process.argv[2]
 if(!out)throw Error('Supply a PNG destination')

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh} from 'three'
-import {groomVisibility} from '../../src/studio/fiber-occlusion.js'
-import {bakeOutfit} from '../../src/studio/bake.js'
-import {tilePixels} from '../../src/studio/material-export.js'
+import {groomVisibility} from '../../src/studio/fiber-occlusion.ts'
+import {bakeOutfit} from '../../src/studio/bake.ts'
+import {tilePixels} from '../../src/studio/material-export.ts'
 
 function patch(layer='beard',spacing=.7,length=3){
   const group=new Group(),face=new Group(),mesh=new Mesh()

@@ -9,7 +9,7 @@ import {humanoitPaths} from '../../services/humanoit-home.mjs'
 import {join} from 'node:path'
 import {chromium} from 'playwright-core'
 import {buildCli} from '../../companion/cli-build.mjs'
-import {companionCommand} from '../../src/platform/web/install-command.js'
+import {companionCommand} from '../../src/platform/web/install-command.ts'
 
 assert.equal(process.platform,'darwin','Run this check in macOS with npm run dev on port 5848.')
 const railway=process.argv.includes('--railway')

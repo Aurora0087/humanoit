@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {scanDistance} from '../../src/conform/scan-error.js'
-import {commands} from '../../src/automation/fit-protocol.js'
+import {scanDistance} from '../../src/conform/scan-error.ts'
+import {commands} from '../../src/automation/fit-protocol.ts'
 
 const fit=new Float32Array([0,0,0, 1,0,0, 0,1,0])
 const indices=new Uint32Array([0,1,2])

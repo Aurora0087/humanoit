@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {matchTemplate} from '../../src/conform/match.js'
-import {nativeChart,surfaceTemplate} from '../../src/conform/surface-template.js'
-import {templateOBJ} from '../../src/conform/topology.js'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {matchTemplate} from '../../src/conform/match.ts'
+import {nativeChart,surfaceTemplate} from '../../src/conform/surface-template.ts'
+import {templateOBJ} from '../../src/conform/topology.ts'
 
 // A synthetic four-quad sheet. Both halves have a different diagonal on
 // their second cell. The last cell crosses a diagonal chart boundary.
@@ -74,17 +74,17 @@ test('body imports retain the historical point mapping only when the new templat
     }
   `)
   const hooks=registerHooks({load(url,ctx,next){
-    if(!url.endsWith('/conform/apply.js?sheet')&&!url.endsWith('/conform/topology.js?sheet'))return next(url,ctx)
+    if(!url.endsWith('/conform/apply.ts?sheet')&&!url.endsWith('/conform/topology.ts?sheet'))return next(url,ctx)
     const out=next(url,ctx)
-    return {...out,source:String(out.source).replace('./topology.js','./topology.js?sheet')
+    return {...out,source:String(out.source).replace('./topology.ts','./topology.ts?sheet')
       .replace('import.meta.env?.HUMANOIT_PROFILE_ONLY','true')
-      .replace('../character/components.js',env)
-      .replace('../character/direct.js',profile)
-      .replaceAll('../character/compatibility.js',memory)}
+      .replace('../character/components.ts',env)
+      .replace('../character/direct.ts',profile)
+      .replaceAll('../character/compatibility.ts',memory)}
   }})
   try{
-    const {preparePart}=await import('../../src/conform/apply.js?sheet')
-    const {layout,templatePositions}=await import('../../src/conform/topology.js?sheet')
+    const {preparePart}=await import('../../src/conform/apply.ts?sheet')
+    const {layout,templatePositions}=await import('../../src/conform/topology.ts?sheet')
     const {calls,converted}=await import(memory)
     const old=converted('layout-body')
     calls.length=0

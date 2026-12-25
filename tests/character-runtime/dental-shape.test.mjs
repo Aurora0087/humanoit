@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
 import {generateDental} from '../../scripts/character-runtime/dental-shape.mjs'
-import {buildDentition} from '../../src/head/dentition.js'
-import {editedCrowns} from '../../src/head/dental-identity.js'
-import {dentalTemplate,templateOBJ} from '../../src/conform/topology.js'
-import {readOBJ} from '../../src/conform/geometry.js'
-import {matchTemplate} from '../../src/conform/match.js'
+import {buildDentition} from '../../src/head/dentition.ts'
+import {editedCrowns} from '../../src/head/dental-identity.ts'
+import {dentalTemplate,templateOBJ} from '../../src/conform/topology.ts'
+import {readOBJ} from '../../src/conform/geometry.ts'
+import {matchTemplate} from '../../src/conform/match.ts'
 
 const data=generateDental()
 const {positions,triangles,uv,pins}=data

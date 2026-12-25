@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {BufferAttribute,BufferGeometry} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {HEAD,JOINTS} from '../../src/head/archive.js'
-import {precisionLayer} from '../../src/head/precision.js'
-import {fitSamples,validationStats} from '../../src/precision/solve/fit.js'
-import {measureSurface,point} from '../../src/precision/solve/surface.js'
-import {reviewHeadFit} from '../../src/precision/solve/head-review.js'
-import {commands} from '../../src/automation/headfit-protocol.js'
+import {HEAD,JOINTS} from '../../src/head/archive.ts'
+import {precisionLayer} from '../../src/head/precision.ts'
+import {fitSamples,validationStats} from '../../src/precision/solve/fit.ts'
+import {measureSurface,point} from '../../src/precision/solve/surface.ts'
+import {reviewHeadFit} from '../../src/precision/solve/head-review.ts'
+import {commands} from '../../src/automation/headfit-protocol.ts'
 
 // Synthetic eye and forehead patches. A fitted eye control creates an
 // inversion only at blink 68. The scan also has a smooth forehead bump.
@@ -85,7 +85,7 @@ test('rollback plus sparse refinement reports the exact remeasured candidate aga
 })
 
 test('intensive fit reports independent triangle samples and skips skull changes on an open patch',async()=>{
-  const {columns}=await import('../../src/precision/solve/head-volume.js')
+  const {columns}=await import('../../src/precision/solve/head-volume.ts')
   const {args,fit}=fixture()
   const g=args.bvh.geometry
   args.grid=columns(g.attributes.position.array,g.index.array)

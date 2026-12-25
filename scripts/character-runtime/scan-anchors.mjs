@@ -1,8 +1,8 @@
 // Offline scan calibration. Saved point IDs belong to the import protocol.
 // Resolve positions and matching support on the installed bind in metres.
-import {controls} from '../../src/conform/fit-controls.js'
-import {scanDistance as surface,fitAnchors,fitScanCurves} from '../../src/character/scan-geometry.js'
-import {scanRole} from '../../src/conform/custom/regions.js'
+import {controls} from '../../src/conform/fit-controls.ts'
+import {scanDistance as surface,fitAnchors,fitScanCurves} from '../../src/character/scan-geometry.ts'
+import {scanRole} from '../../src/conform/custom/regions.ts'
 
 export {fitAnchors,fitScanCurves}
 

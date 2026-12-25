@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {drawingQuality,preservesQuality} from '../../src/app/auto-align/drawing-quality.js'
+import {drawingQuality,preservesQuality} from '../../src/app/auto-align/drawing-quality.ts'
 
 test('quality snapshots the shared model and its region scores before a camera or rig update',()=>{
   const regions=[.95,.93,.94,.97,.98,.92]

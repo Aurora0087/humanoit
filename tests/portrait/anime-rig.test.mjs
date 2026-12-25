@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Matrix4,OrthographicCamera,PerspectiveCamera,Raycaster,Vector3} from 'three'
-import {animeChannels,createAnimeRig} from '../../src/portrait/anime.js'
+import {animeChannels,createAnimeRig} from '../../src/portrait/anime.ts'
 
 test('the illustrated rig reads asymmetric Creator channels and centres unprovided controls',()=>{
   const controls={

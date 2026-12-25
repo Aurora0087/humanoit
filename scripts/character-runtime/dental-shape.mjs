@@ -1,6 +1,6 @@
 // Compact control surfaces for template editing and jaw placement. Only the
 // procedural dentition supplies samples. The portrait keeps its full detail.
-import {buildDentition} from '../../src/head/dentition.js'
+import {buildDentition} from '../../src/head/dentition.ts'
 
 // Depth stations on the crown generator's 36 sections. Preserve the first
 // incisal rim and the separate cusp table and shoulder on posterior teeth.

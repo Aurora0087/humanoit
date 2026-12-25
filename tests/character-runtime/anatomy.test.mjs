@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {lidSurface} from '../../src/portrait/lid-surface.js'
-import {characterRegions} from '../../src/character/regions.js'
+import {lidSurface} from '../../src/portrait/lid-surface.ts'
+import {characterRegions} from '../../src/character/regions.ts'
 
 test('joint ownership ignores inherited movement and mask weights sum to one',()=>{
   const {table,weights,ids}=characterRegions({

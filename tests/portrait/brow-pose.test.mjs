@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {projector} from '../../src/portrait/attachment.js'
-import {browStyle} from '../../src/portrait/brows.js'
-import {fittedBrows} from '../../src/portrait/brow-fibers.js'
-import {fiberState} from '../../src/portrait/fiber-light.js'
-import {fiberShadows} from '../../src/portrait/fiber-shadow.js'
-import {facialHairExport} from '../../src/studio/fiber-export.js'
+import {projector} from '../../src/portrait/attachment.ts'
+import {browStyle} from '../../src/portrait/brows.ts'
+import {fittedBrows} from '../../src/portrait/brow-fibers.ts'
+import {fiberState} from '../../src/portrait/fiber-light.ts'
+import {fiberShadows} from '../../src/portrait/fiber-shadow.ts'
+import {facialHairExport} from '../../src/studio/fiber-export.ts'
 
 function forehead(){
   const xyz=[],triangles=[]

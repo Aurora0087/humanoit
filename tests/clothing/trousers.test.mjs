@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {draftTrousers,measureTrousers,shoeClearance,trouserFits} from '../../src/clothing/trousers.js'
-import {normalizePattern,meshPattern,edgeLength} from '../../src/clothing/pattern.js'
-import {createGarment,packWardrobe,normalizeWardrobe} from '../../src/clothing/wardrobe.js'
-import {weld} from '../../src/clothing/pattern-weld.js'
+import {draftTrousers,measureTrousers,shoeClearance,trouserFits} from '../../src/clothing/trousers.ts'
+import {normalizePattern,meshPattern,edgeLength} from '../../src/clothing/pattern.ts'
+import {createGarment,packWardrobe,normalizeWardrobe} from '../../src/clothing/wardrobe.ts'
+import {weld} from '../../src/clothing/pattern-weld.ts'
 
 // Synthetic wearer, millimetres. No avatar tables or private geometry.
 function mannequin(scale=1){

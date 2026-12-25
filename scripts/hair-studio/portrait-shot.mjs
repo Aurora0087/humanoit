@@ -3,7 +3,7 @@
 import {readFileSync} from 'node:fs'
 import {unzipSync,strFromU8} from 'fflate'
 import {readPortrait} from '../../src/hair-studio/locks/portrait-player.js'
-import {portraitPrograms} from '../../src/hair-studio/locks/portrait-programs.js'
+import {portraitPrograms} from '../../src/hair-studio/locks/portrait-programs.ts'
 import assert from 'node:assert/strict'
 
 export async function attachComparison(page,filename){

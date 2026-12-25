@@ -3,10 +3,10 @@ import test from 'node:test'
 import {normalStencils} from '../../scripts/character-runtime/normal-stencils.mjs'
 import {fitNormalSupport} from '../../scripts/character-runtime/normal-support.mjs'
 import {rebuildNormals} from '../../scripts/character-runtime/normal-rebuild.mjs'
-import {decodeRecord} from '../../src/character/compatibility.js'
-import {makeRecord} from '../../src/character/migration-records.js'
-import {fitNormalResponse} from '../../src/state/normals.js'
-import {stencilNormals} from '../../src/state/normal-stencils.js'
+import {decodeRecord} from '../../src/character/compatibility.ts'
+import {makeRecord} from '../../src/character/migration-records.ts'
+import {fitNormalResponse} from '../../src/state/normals.ts'
+import {stencilNormals} from '../../src/state/normal-stencils.ts'
 
 // Synthetic, irregular tetrahedron. Two samples track the surface exactly.
 // Two are offset from an edge and a triangle with different local frames.

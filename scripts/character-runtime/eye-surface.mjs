@@ -1,7 +1,7 @@
 // Private conversion of the articulated eye. Keep the existing addresses
 // for sculpts, but resample a smooth periodic curve at each latitude.
 import {Vector3} from 'three'
-import {EYE} from '../../src/head/archive.js'
+import {EYE} from '../../src/head/archive.ts'
 
 const around=32,bands=24,step=2*Math.PI/around
 const invalid=()=>{throw Error('Incompatible eye calibration')}

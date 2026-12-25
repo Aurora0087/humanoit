@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {inspectionSurface} from '../../src/extremities/foot-inspection.js'
+import {inspectionSurface} from '../../src/extremities/foot-inspection.ts'
 
 const body={
   anchor:new Float32Array([-.1,0,0,.09,0,0,.092,.001,0,.096,.003,0,.1,.23,0]),

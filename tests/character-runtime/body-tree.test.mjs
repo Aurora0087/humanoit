@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readArray} from '../../src/character/arrays.js'
-import {checkRig} from '../../src/character/bind.js'
-import {buildBodyParents,controlFrame,visitBodyAnatomy} from '../../src/character/body-tree.js'
-import {twistJoints} from '../../src/character/anatomy.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {checkRig} from '../../src/character/bind.ts'
+import {buildBodyParents,controlFrame,visitBodyAnatomy} from '../../src/character/body-tree.ts'
+import {twistJoints} from '../../src/character/anatomy.ts'
 import {installBodyTree,installSegmentTree} from '../../scripts/character-runtime/body-tree.mjs'
 import {repack} from '../../scripts/character-runtime/procedural-mouth.mjs'
 

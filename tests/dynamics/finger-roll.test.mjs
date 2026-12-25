@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {handContact} from '../../src/dynamics/contact.js'
-import {rollFingerPads} from '../../src/dynamics/finger-roll.js'
+import {handContact} from '../../src/dynamics/contact.ts'
+import {rollFingerPads} from '../../src/dynamics/finger-roll.ts'
 
 // A sample of the opposite arm travelling from the base of the index
 // to the tip. The two joint frames and sample are mirrored together.

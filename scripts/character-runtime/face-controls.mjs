@@ -1,4 +1,4 @@
-import {controlRegions,projectControl,resolveFaceControls,views} from '../../src/character/face-controls.js'
+import {controlRegions,projectControl,resolveFaceControls,views} from '../../src/character/face-controls.ts'
 
 // Measure the prior UI on the fitted head, then fit a coarse target in the
 // most responsive sculpt region. Try the widest grid first and use the

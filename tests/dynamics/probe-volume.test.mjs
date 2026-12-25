@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
 import {normals,topology} from '../../src/math/mesh.js'
-import {createPressure} from '../../src/dynamics/pressure.js'
+import {createPressure} from '../../src/dynamics/pressure.ts'
 
 // Closed slab with unequal cell widths. No character or material files.
 function slab(){

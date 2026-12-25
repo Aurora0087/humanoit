@@ -2,14 +2,14 @@
 // editor data without modifying any installed files.
 import assert from 'node:assert/strict'
 import {readProfileFiles} from './profile.mjs'
-import {decodeComponent} from '../../src/character/arrays.js'
-import {triangulate} from '../../src/character/surface.js'
-import {spatialParents} from '../../src/character/spatial.js'
+import {decodeComponent} from '../../src/character/arrays.ts'
+import {triangulate} from '../../src/character/surface.ts'
+import {spatialParents} from '../../src/character/spatial.ts'
 import {decodeOrder} from './order.mjs'
 import {assemble} from './topology.mjs'
 import {unwrap} from './layout/unwrap.mjs'
-import {HEAD} from '../../src/head/archive.js'
-import {footTopology} from '../../src/extremities/foot-residual.js'
+import {HEAD} from '../../src/head/archive.ts'
+import {footTopology} from '../../src/extremities/foot-residual.ts'
 import {normals} from '../../src/math/mesh.js'
 
 const files=await readProfileFiles()

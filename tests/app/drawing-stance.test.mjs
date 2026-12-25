@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {refineStance} from '../../src/app/auto-align/drawing-stance.js'
-import {shinResiduals,shinTrace} from '../../src/app/auto-align/drawing-leg.js'
-import {drawingProjection} from '../../src/app/auto-align/drawing-camera.js'
+import {refineStance} from '../../src/app/auto-align/drawing-stance.ts'
+import {shinResiduals,shinTrace} from '../../src/app/auto-align/drawing-leg.ts'
+import {drawingProjection} from '../../src/app/auto-align/drawing-camera.ts'
 
 // A pair of ribbons plus heel and toe contact points on a synthetic rig.
 // Its oblique local axes couple forward flexion and sideways drift.

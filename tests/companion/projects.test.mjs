@@ -7,8 +7,8 @@ import {join} from 'node:path'
 import {strToU8,zipSync} from 'fflate'
 import {capabilities,companionServer} from '../../companion/main.mjs'
 import {pairing} from '../../companion/pairing.mjs'
-import {companionProjects,projectsRoute} from '../../src/platform/web/companion-projects.js'
-import {createProjectStore} from '../../src/platform/web/project-store.js'
+import {companionProjects,projectsRoute} from '../../src/platform/web/companion-projects.ts'
+import {createProjectStore} from '../../src/platform/web/project-store.ts'
 
 const editor='https://editor.test'
 // A fixed date keeps two archives of the same project identical on a slow machine.

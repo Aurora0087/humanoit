@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Mesh,MeshStandardMaterial,Scene,OrthographicCamera} from 'three'
-import {createBeard} from '../../src/portrait/beard.js'
-import {fiberState} from '../../src/portrait/fiber-light.js'
-import {fiberShadows} from '../../src/portrait/fiber-shadow.js'
+import {createBeard} from '../../src/portrait/beard.ts'
+import {fiberState} from '../../src/portrait/fiber-light.ts'
+import {fiberShadows} from '../../src/portrait/fiber-shadow.ts'
 
 test('GPU playback updates skin only and regenerates CPU ribbons on export or software shadow fallback',t=>{
   const anchor=new Float32Array([.041,1.524,.096,.055,1.524,.096,.041,1.536,.096])

@@ -30,10 +30,10 @@ export function checkViews(views){
 // body snapshot so a previous face cannot leave a brow, lip chart or tint.
 async function capture({reference,faces}){
   const ctx=window.humanoit,{view,body}=ctx
-  const {run}=await import('/src/automation/controls.js')
-  const {readFaceFile,parseFace,applyFace}=await import('/src/precision/document.js')
-  const {importCreatorFace}=await import('/src/state/face.js')
-  const {faceSettings}=await import('/src/head/catalog.js')
+  const {run}=await import('/src/automation/controls.ts')
+  const {readFaceFile,parseFace,applyFace}=await import('/src/precision/document.ts')
+  const {importCreatorFace}=await import('/src/state/face.ts')
+  const {faceSettings}=await import('/src/head/catalog.ts')
   if(!body.head||ctx.s.preset!=='asian'||ctx.s.rig)throw Error('Expected an editable Asian starter with Creator packages installed.')
   await body.head.enableCreator()
   const initial=ctx.snapshot(),frames=[],cameras=new Map()

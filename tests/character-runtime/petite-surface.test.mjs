@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {petiteSurface} from '../../src/character/petite-surface.js'
-import {isolatedModel,legacyProfile} from '../../src/character/isolated.js'
-import {auditMesh} from '../../src/character/audit-mesh.js'
-import {bodyCorrespondence} from '../../src/dna/import-layout.js'
-import {Writer} from '../../src/dna/format.js'
+import {petiteSurface} from '../../src/character/petite-surface.ts'
+import {isolatedModel,legacyProfile} from '../../src/character/isolated.ts'
+import {auditMesh} from '../../src/character/audit-mesh.ts'
+import {bodyCorrespondence} from '../../src/dna/import-layout.ts'
+import {Writer} from '../../src/dna/format.ts'
 import {removeSurfacePrefix} from '../../scripts/character-runtime/petite-surface.mjs'
-import {subdivide} from '../../src/character/subdivision.js'
+import {subdivide} from '../../src/character/subdivision.ts'
 
 function tetrahedron(){
   const a=[0,0,0],b=[6,0,0],c=[0,6,0],d=[0,0,6]

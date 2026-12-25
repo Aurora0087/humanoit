@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readOBJ} from '../../src/conform/geometry.js'
+import {readOBJ} from '../../src/conform/geometry.ts'
 
 test('a concave face keeps winding, UV corners and area on all three principal planes',()=>{
   const points=[[0,0],[1,.75],[2,0],[1,2]]

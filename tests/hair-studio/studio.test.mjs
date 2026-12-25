@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {mkdtemp,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {cuts,preset,settings,style,children,stride,N,validateGroom} from '../../src/hair-studio/curves.js'
-import {simulate,dt,shakeForce} from '../../src/hair-studio/dynamics.js'
+import {cuts,preset,settings,style,children,stride,N,validateGroom} from '../../src/hair-studio/curves.ts'
+import {simulate,dt,shakeForce} from '../../src/hair-studio/dynamics.ts'
 import {createService} from '../../services/hair-studio.mjs'
-import {decodeAsset,encodeAsset} from '../../src/hair-studio/import.js'
-import {example} from '../../src/hair-studio/example.js'
+import {decodeAsset,encodeAsset} from '../../src/hair-studio/import.ts'
+import {example} from '../../src/hair-studio/example.ts'
 
 test('every cut has stable guide IDs, finite fibers and pinned roots during movement',()=>{
   for(const cut of Object.keys(cuts)){

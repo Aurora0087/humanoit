@@ -1,5 +1,5 @@
 import type {Loose} from './types.ts'
-import {boneNames} from '../rig/bone-names.js'
+import {boneNames} from '../rig/bone-names.ts'
 
 // Preserve existing local preferences across the rebrand.
 const prefix='forma.ui.'

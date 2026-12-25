@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
-import {footThumbnailCamera} from '../../src/app/foot-thumbnail.js'
+import {footThumbnailCamera} from '../../src/app/foot-thumbnail.ts'
 
 test('card framing follows a curled forefoot and ignores the opposite foot and leg',()=>{
   const anchor=[.12,.02,.1, .17,.025,.13, .13,.01,.19, .15,.03,.185, -.14,.02,.12, .1,.5,.12]

@@ -6,8 +6,8 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {chromium} from 'playwright-core'
-import {sectionSelection,fadeStart,fadeEnd} from '../../src/hair-studio/locks/render-sections.js'
-import {resolution,viewDirections,blockSize,blocksPerFiber} from '../../src/hair-studio/locks/view-bins.js'
+import {sectionSelection,fadeStart,fadeEnd} from '../../src/hair-studio/locks/render-sections.ts'
+import {resolution,viewDirections,blockSize,blocksPerFiber} from '../../src/hair-studio/locks/view-bins.ts'
 
 // EDGE_ONLY=1 runs without a browser or saved project. A synthetic bitset
 // includes isolated views plus overlapping visibility so a mismatched lattice
@@ -89,7 +89,7 @@ try{
   await page.goto(ORIGIN+'/editor.html?qa=1&preset=asian&motion=idle')
   await page.waitForFunction(()=>window.forma?.stage?.model&&!forma.loading&&document.documentElement.dataset.ready==='true')
   await page.evaluate(async drape=>{
-    const {readProject}=await import('/src/app/storage.js')
+    const {readProject}=await import('/src/app/storage.ts')
     const state=await readProject(new Uint8Array(await (await fetch('/detached.ultrahuman')).arrayBuffer()),forma.library)
     if(!state.look.groom)throw Error('Expected a fitted hairstyle')
     Object.assign(state.look,{showHair:true,head:'none',clothing:true,shade:'studio'})
@@ -117,7 +117,7 @@ try{
   console.log(project)
   assert(!project.clothes.some(([,s])=>s==='Fit unavailable'))
   const {diagnostic,...report}=await page.evaluate(async ({frames,size,span,tilt})=>{
-    const {sectionSelection}=await import('/src/hair-studio/locks/render-sections.js')
+    const {sectionSelection}=await import('/src/hair-studio/locks/render-sections.ts')
     const {stage}=forma,{figure,renderer:r,camera,scene}=stage,st=figure.studio
     const view=st.hybrid,[core,,detail]=view.mesh.children,u=core.material.uniforms
     const gl=r.getContext(),pivot=st.root.localToWorld(camera.position.clone().set(0,1.525,.01))

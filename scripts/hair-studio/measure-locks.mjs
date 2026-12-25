@@ -8,10 +8,10 @@ import {strFromU8,unzipSync} from 'fflate'
 import {BufferAttribute,BufferGeometry,DoubleSide,Group,Ray,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {rig} from '../../scripts/qa/shape.mjs'
-import {follower} from '../../src/portrait/surface.js'
-import {N,stride} from '../../src/hair-studio/curves.js'
-import {packLockMotion,unpackLockMotion} from '../../src/hair-studio/locks/codec.js'
-import {blocksPerFiber,blockSize} from '../../src/hair-studio/locks/view-bins.js'
+import {follower} from '../../src/portrait/surface.ts'
+import {N,stride} from '../../src/hair-studio/curves.ts'
+import {packLockMotion,unpackLockMotion} from '../../src/hair-studio/locks/codec.ts'
+import {blocksPerFiber,blockSize} from '../../src/hair-studio/locks/view-bins.ts'
 
 const string={type:'string'}
 const {values:opt,positionals}=parseArgs({allowPositionals:true,options:{
@@ -63,7 +63,7 @@ globalThis.measureHair=(name,fn)=>{
 }
 const hook=registerHooks({load(url,ctx,next){
   const loaded=next(url,ctx)
-  const key=Object.keys(names).find(k=>url.endsWith('/hair-studio/'+k+'.js'))
+  const key=Object.keys(names).find(k=>url.endsWith('/hair-studio/'+k+'.ts'))
   if(!key)return loaded
   const name=names[key]
   let source=Buffer.from(loaded.source).toString()
@@ -79,16 +79,16 @@ const hook=registerHooks({load(url,ctx,next){
   source+='\nexport const '+name+'=globalThis.measureHair("'+name+'",benchmarkOriginal)\n'
   return {...loaded,source}
 }})
-const {hairStudio}=await import('../../src/hair-studio/index.js')
-const {fitHairLoop,fitLoopJoin}=await import('../../src/hair-studio/preview.js')
-const {buildLocks}=await import('../../src/hair-studio/locks/build.js')
-const {lockInput}=await import('../../src/hair-studio/locks/session.js')
-const {localOffset,transportFrames,worldPoint}=await import('../../src/hair-studio/locks/frames.js')
-const {detailOrder,detailSpan}=await import('../../src/hair-studio/locks/render-geometry.js')
-const {projectSpan}=await import('../../src/hair-studio/locks/support.js')
-const {sectionRisks,guardTip,projectBend}=await import('../../src/hair-studio/locks/contact-bends.js')
-const {contactField,garmentSurfaces}=await import('../../src/hair-studio/contact.js')
-const {blendContacts}=await import('../../src/hair-studio/follower-contact.js')
+const {hairStudio}=await import('../../src/hair-studio/index.ts')
+const {fitHairLoop,fitLoopJoin}=await import('../../src/hair-studio/preview.ts')
+const {buildLocks}=await import('../../src/hair-studio/locks/build.ts')
+const {lockInput}=await import('../../src/hair-studio/locks/session.ts')
+const {localOffset,transportFrames,worldPoint}=await import('../../src/hair-studio/locks/frames.ts')
+const {detailOrder,detailSpan}=await import('../../src/hair-studio/locks/render-geometry.ts')
+const {projectSpan}=await import('../../src/hair-studio/locks/support.ts')
+const {sectionRisks,guardTip,projectBend}=await import('../../src/hair-studio/locks/contact-bends.ts')
+const {contactField,garmentSurfaces}=await import('../../src/hair-studio/contact.ts')
+const {blendContacts}=await import('../../src/hair-studio/follower-contact.ts')
 hook.deregister()
 
 const body=await rig()
@@ -118,12 +118,12 @@ const scene=hairStudio(body,parent)
 const dressed=opt.fixture!=='anchor'
 let model={head,positions:body.anchor},sweater,item,actor
 if(dressed){
-  const {calculate,project}=await import('../../src/app/models.js')
-  const {applyPetiteFit}=await import('../../src/survey/petite-fit.js')
-  const {createGarment}=await import('../../src/clothing/wardrobe.js')
-  const {createTailored}=await import('../../src/clothing/tailored.js')
-  const {loadRoutine}=await import('../../src/motion/routines.js')
-  const {animateIdentity}=await import('../../src/motion/frame.js')
+  const {calculate,project}=await import('../../src/app/models.ts')
+  const {applyPetiteFit}=await import('../../src/survey/petite-fit.ts')
+  const {createGarment}=await import('../../src/clothing/wardrobe.ts')
+  const {createTailored}=await import('../../src/clothing/tailored.ts')
+  const {loadRoutine}=await import('../../src/motion/routines.ts')
+  const {animateIdentity}=await import('../../src/motion/frame.ts')
   const state=saved??applyPetiteFit(project('asian'))
   model=calculate(body,state)
   // Headless rig has no facial database. Use the same anchor scalp as the
@@ -226,7 +226,7 @@ assert.ok(maxAngleError<.000017,'Twist codec error exceeded 17 microradians')
 console.log(JSON.stringify({packedMotionBytes:stored,supportBytes:keysMotion.reduce((sum,k)=>sum+(k.support?.byteLength??0),0),
   decodeMs,maxPositionErrorMm:Math.sqrt(maxPositionError)*1000,maxAngleErrorRad:maxAngleError}))
 if(+opt.quality){
-  const {projectSupport}=keysMotion[0].support?await import('../../src/hair-studio/locks/support.js'):{}
+  const {projectSupport}=keysMotion[0].support?await import('../../src/hair-studio/locks/support.ts'):{}
   const residuals=[]
   for(const sub of opt.subframe==='all'?[0,1,2]:[+opt.subframe]){
     if(opt.compareSupport&&projectSupport)quality(+opt.quality,null,sub)

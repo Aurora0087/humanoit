@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {makeLight} from '../../src/studio/rig-light.js'
-import {resolvePipeline} from '../../src/studio/preview-pipelines.js'
+import {makeLight} from '../../src/studio/rig-light.ts'
+import {resolvePipeline} from '../../src/studio/preview-pipelines.ts'
 import {Scene,Vector3} from 'three'
-import {portraitCamera,bindPortraitLook} from '../../src/app/auto-align/portrait-sampler.js'
-import {cameraForReference} from '../../src/app/reference-camera.js'
+import {portraitCamera,bindPortraitLook} from '../../src/app/auto-align/portrait-sampler.ts'
+import {cameraForReference} from '../../src/app/reference-camera.ts'
 
 // Independent board-space transform including the CSS reference rotation,
 // the non-square effective detector pixels, and its optional fallback flip.

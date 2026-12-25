@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {lashTypes} from '../../src/portrait/head-properties.js'
-import {lashCoverage,lashSize} from '../../src/portrait/lash-coverage.js'
+import {lashTypes} from '../../src/portrait/head-properties.ts'
+import {lashCoverage,lashSize} from '../../src/portrait/lash-coverage.ts'
 
 // Two synthetic cards with unrelated vertex and atlas orders.
 const layout={

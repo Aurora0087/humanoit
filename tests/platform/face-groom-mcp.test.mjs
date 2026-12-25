@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Group,PerspectiveCamera,Vector3} from 'three'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {commands,permission} from '../../src/automation/protocol.js'
-import {toolCatalog} from '../../src/automation/tool-catalog.js'
-import {createGroomSampler,normalizeFaceGroom} from '../../src/portrait/face-groom.js'
-import {bindGroom} from '../../src/portrait/fiber-recipe.js'
-import {groomSites} from '../../src/portrait/groom-regions.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {commands,permission} from '../../src/automation/protocol.ts'
+import {toolCatalog} from '../../src/automation/tool-catalog.ts'
+import {createGroomSampler,normalizeFaceGroom} from '../../src/portrait/face-groom.ts'
+import {bindGroom} from '../../src/portrait/fiber-recipe.ts'
+import {groomSites} from '../../src/portrait/groom-regions.ts'
 
 const paint='humanoit_paint_face_hair',list='humanoit_list_face_groom',clear='humanoit_clear_face_groom'
 const dab={tool:'erase',path:[{x:.6,y:.55}]}
@@ -218,7 +218,7 @@ test('a different seed invalidates prior reads and a different mesh protects sav
 
 test('beard fit requires project access, a matching sculpt and a fresh preview before one undoable edit',async t=>{
   const {ctx,call,history}=editor(t)
-  const {importBeard}=await import('../../src/automation/import-beard.js')
+  const {importBeard}=await import('../../src/automation/import-beard.ts')
   const name='humanoit_import_beard_fit',schema=commands[name].inputSchema
   const {revision:expected}=await call(list)
   const args={source:'Fit.humanoit',expected}

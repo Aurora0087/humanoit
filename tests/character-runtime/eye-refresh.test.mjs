@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import {Vector3} from 'three'
 import {refitGlobe} from '../../scripts/character-runtime/eye-surface.mjs'
 import {fitPupilResponse,pupilInfluence} from '../../scripts/character-runtime/eye-refresh.mjs'
-import {migrateFaceParts,shiftEye} from '../../src/head/eye-migration.js'
-import {writeScanFace,importScanFace} from '../../src/state/scan-face.js'
-import {EYE,HEAD,JOINTS,TEETH} from '../../src/head/archive.js'
+import {migrateFaceParts,shiftEye} from '../../src/head/eye-migration.ts'
+import {writeScanFace,importScanFace} from '../../src/state/scan-face.ts'
+import {EYE,HEAD,JOINTS,TEETH} from '../../src/head/archive.ts'
 
 // Tilted synthetic ellipsoid with a tiny high-frequency perturbation.
 // Neither the index sequence nor the pole locations are fixed.

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {characterNotice,usesCharacterPackage} from '../../src/character/export-source.js'
+import {characterNotice,usesCharacterPackage} from '../../src/character/export-source.ts'
 
 const rebuilt={fittedControls:true},state={engine:'epic'}
 const kinds=['obj','glb','game','animation','motion','maps','faceMaps','faceCurves','faceState','bodyState','project','templates','assembly']

@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {library} from './digit-store.mjs'
-import {captureHands} from '../../src/extremities/hand-presets.js'
-import {captureFeet} from '../../src/extremities/foot-presets.js'
-import {saveHands,listHands,renameHands,deleteHands} from '../../src/platform/hand-library.js'
-import {saveFeet,listFeet} from '../../src/platform/foot-library.js'
+import {captureHands} from '../../src/extremities/hand-presets.ts'
+import {captureFeet} from '../../src/extremities/foot-presets.ts'
+import {saveHands,listHands,renameHands,deleteHands} from '../../src/platform/hand-library.ts'
+import {saveFeet,listFeet} from '../../src/platform/foot-library.ts'
 
 test('hand recipes coexist with feet, keep separate identities and reject stale or malformed writes',async t=>{
   const data=library(t)

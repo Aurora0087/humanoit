@@ -15,7 +15,7 @@ try {
   assert.equal(await page.evaluate(()=>ultrahuman.view.name()),'Back')
   const data=await page.evaluate(async()=>{
     const s=structuredClone(ultrahuman.s)
-    const {calculate}=await import('/src/app/models.js')
+    const {calculate}=await import('/src/app/models.ts')
     const {stage,runtime}=window.ultrahuman
     const b=runtime.root
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d')
@@ -43,7 +43,7 @@ try {
   console.log(data.values.slice(0,9))
   await writeFile(out+'/'+(process.argv[2]||'fit')+'.png',Buffer.from(data.png,'base64'))
   const comparison=await page.evaluate(async()=>{
-    const {calculate,project}=await import('/src/app/models.js')
+    const {calculate,project}=await import('/src/app/models.ts')
     const {stage,runtime,s}=window.ultrahuman
     const {camera,orbit,renderer}=stage
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d')

@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,BufferAttribute} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
-import {HEAD} from '../../src/head/archive.js'
-import {fitSurface} from '../../src/precision/solve/fit.js'
-import {landmarkTerms} from '../../src/precision/solve/landmarks.js'
+import {HEAD} from '../../src/head/archive.ts'
+import {fitSurface} from '../../src/precision/solve/fit.ts'
+import {landmarkTerms} from '../../src/precision/solve/landmarks.ts'
 
 const mark={vertex:0,direction:[3,4,0],targetMm:[3,4,200]}
 const position=new Float64Array([0,1.602,.055])

@@ -90,11 +90,11 @@ The build selects the mode even on localhost. The web build omits the developmen
 
 ### 2. Keep project writes in the page and pack reads in the worker
 
-The [project store](../src/app/project-catalog.js) exposes list, read and save. Its [browser adapter](../src/platform/web/projects.js) receives only the writable handle. The two stores share archive validation and filenames. Existing .forma and .ultrahuman files can be opened. Save As creates .humanoit files. External folder imports still open as copies.
+The [project store](../src/app/project-catalog.ts) exposes list, read and save. Its [browser adapter](../src/platform/web/projects.ts) receives only the writable handle. The two stores share archive validation and filenames. Existing .forma and .ultrahuman files can be opened. Save As creates .humanoit files. External folder imports still open as copies.
 
 The browser stages a write, compares the original content digest before close and verifies the final bytes. Stale or colliding saves offer Save As. Native applications can still race the final close. An interrupted first save can leave a zero-byte new file. Browser saves use the same IndexedDB library as before, scoped by origin. **Forget folder** in Companion settings clears the remembered Projects handle. It leaves disk files and browser saves intact. Revoke browser permissions separately in site settings.
 
-The [worker](../src/platform/web/worker.js) handles exact pack routes for the page and its solver workers, including synchronous table reads in dedicated workers. Unknown private routes fail locally. The project directory is never mounted as a URL. Browser folder handles are remembered in IndexedDB. The first version limits each origin to one active workspace with a Web Lock, so a second tab cannot replace the pack during a solve. Use the editor's document tabs for multiple projects.
+The [worker](../src/platform/web/worker.ts) handles exact pack routes for the page and its solver workers, including synchronous table reads in dedicated workers. Unknown private routes fail locally. The project directory is never mounted as a URL. Browser folder handles are remembered in IndexedDB. The first version limits each origin to one active workspace with a Web Lock, so a second tab cannot replace the pack during a solve. Use the editor's document tabs for multiple projects.
 
 ### 3. Use a local process for MCP and keep authority in the editor
 
@@ -102,7 +102,7 @@ A standard web page cannot bind an inbound TCP server. Chrome exposes [Direct So
 
 The tab generates a five-minute random code in memory. Copying starts connection attempts. The stdio client calls `humanoit_pair`, which opens a temporary listener on loopback. The default port is 5867. If busy, Companion can select 15867 or 25867 and include the port in the one-time instructions. The listener checks the exact Origin, Host and path, and accepts one socket. Each side proves knowledge of the code with a fresh challenge and role-specific HMAC. Both discard the code after pairing. The browser keeps a non-exportable signing key in IndexedDB. The local server stores the next challenge key in per-user application data for this configuration. Each successful reconnection rotates the key. Closing the tab or restarting the client suspends access. The same editor origin and project can reconnect. Inspect again and poll the wizard before continuing after any interruption. Commands in flight are never replayed automatically. If the port is busy, disconnect the other session first.
 
-[Shared schemas](../src/automation/protocol.js) define the allowed commands. The [editor dispatcher](../src/automation/editor.js) enforces the session scope, refuses control during dialogs or an active edit, and uses the same panel and undo operations as the UI. The bridge permits one request at a time and drops the connection on an uncertain timeout. It never retries an edit. `HUMANOIT_MCP_DEBUG=1` prints tool names only to stderr. The local client and its process still need to be trusted with the user's OS privileges.
+[Shared schemas](../src/automation/protocol.ts) define the allowed commands. The [editor dispatcher](../src/automation/editor.ts) enforces the session scope, refuses control during dialogs or an active edit, and uses the same panel and undo operations as the UI. The bridge permits one request at a time and drops the connection on an uncertain timeout. It never retries an edit. `HUMANOIT_MCP_DEBUG=1` prints tool names only to stderr. The local client and its process still need to be trusted with the user's OS privileges.
 
 | Tool | Scope |
 | --- | --- |
@@ -148,7 +148,7 @@ Enable editor control and viewport captures for visual feedback. Each capture se
 Editor code can call the same dispatcher directly with its existing context and session grants. The caller is responsible for supplying real permissions. The dispatcher returns PNG data in `image.data`. The MCP server moves those bytes into a native image block.
 
 ```js
-const {runEditorCommand} = await import('./src/automation/editor.js')
+const {runEditorCommand} = await import('./src/automation/editor.ts')
 const read = await runEditorCommand(ctx, access, 'humanoit_list_controls', {ids: ['face.jawWidth']})
 const {id, value} = read.controls[0]
 await runEditorCommand(ctx, access, 'humanoit_set_controls', {

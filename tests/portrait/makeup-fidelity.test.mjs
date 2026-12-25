@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../../src/app/models.js'
-import {normalizeProject} from '../../src/app/storage.js'
-import {applyLipPreset,captureLipPreset} from '../../src/lips/recipe.js'
-import {complexionUniforms} from '../../src/portrait/complexion.js'
-import {checkedMakeup,concealerEnabled,makeupFor,makeupGroups,maskList,shiftFoundation,skinLinear} from '../../src/portrait/makeup.js'
-import {makeupMaterial,prepareMakeup} from '../../src/portrait/makeup-material.js'
+import {project} from '../../src/app/models.ts'
+import {normalizeProject} from '../../src/app/storage.ts'
+import {applyLipPreset,captureLipPreset} from '../../src/lips/recipe.ts'
+import {complexionUniforms} from '../../src/portrait/complexion.ts'
+import {checkedMakeup,concealerEnabled,makeupFor,makeupGroups,maskList,shiftFoundation,skinLinear} from '../../src/portrait/makeup.ts'
+import {makeupMaterial,prepareMakeup} from '../../src/portrait/makeup-material.ts'
 
 test('concealer can stand alone, inherit the old switch or leave foundation untouched',async t=>{
   const view=makeupMaterial(),u=view.uniforms

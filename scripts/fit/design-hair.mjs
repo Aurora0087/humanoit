@@ -2,7 +2,7 @@
 import {existsSync} from 'node:fs'
 import {mkdir,readFile,realpath,stat,writeFile} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
-import {designHair,finishDesign} from '../../src/hair-studio/design/fit.js'
+import {designHair,finishDesign} from '../../src/hair-studio/design/fit.ts'
 import {authorArchive} from './author-hair.mjs'
 
 const [input,dest,...extra]=process.argv.slice(2)

@@ -13,9 +13,9 @@ import {libraryProtocol,localFeet,contentItems,libraryItems,contentManifest,cont
   libraryRoute,libraryStatusRoute} from '../../services/content-catalog.mjs'
 import {hostedObjects} from '../../deploy/bucket.mjs'
 import {webServer} from '../../deploy/web.mjs'
-import {starter} from '../../src/content/starter.js'
-import {names} from '../../src/app/studio-presets.js'
-import {presets} from '../../src/head/catalog.js'
+import {starter} from '../../src/content/starter.ts'
+import {names} from '../../src/app/studio-presets.ts'
+import {presets} from '../../src/head/catalog.ts'
 
 const pin=data=>({bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')})
 async function listen(t,server){
@@ -178,7 +178,7 @@ test('invalid library manifests never trigger file requests',async t=>{
 })
 
 test('first setup offers the official face and hairstyle as separate verified packages',async()=>{
-  const {facePackages,hairPackages,faceRecipe,verifiedFile}=await import('../../src/content/character-library.js')
+  const {facePackages,hairPackages,faceRecipe,verifiedFile}=await import('../../src/content/character-library.ts')
   const face=facePackages.find(item=>item.id==='sora-05')
   const hair=hairPackages.find(item=>item.id==='shadow-blonde')
   assert.ok(face.starter&&hair.starter)
@@ -195,7 +195,7 @@ test('first setup offers the official face and hairstyle as separate verified pa
 })
 
 test('Lexi shares the face download path with a separately pinned small preview',async()=>{
-  const {facePackages,faceRecipe,verifiedFile}=await import('../../src/content/character-library.js')
+  const {facePackages,faceRecipe,verifiedFile}=await import('../../src/content/character-library.ts')
   const item=facePackages.find(item=>item.id==='lexi')
   assert.ok(item.starter&&item.distributable&&libraryItems.includes(item))
   assert.ok(item.preview.bytes<16000)
@@ -232,7 +232,7 @@ test('public Footsie revisions are starter downloads and exclude the original ca
 })
 
 test('a verified prior starter adds both foot packages once, preserving local studies and offline work',async()=>{
-  const {syncLibrary}=await import('../../src/platform/library-sync.js')
+  const {syncLibrary}=await import('../../src/platform/library-sync.ts')
   const items=contentItems.filter(item=>item.kind==='feet')
   const keys=items.flatMap(item=>item.keys)
   const installed=new Set(),calls=[]
@@ -256,7 +256,7 @@ test('a verified prior starter adds both foot packages once, preserving local st
 })
 
 test('only verified older first-party packages with unchanged terms update on workspace open',async()=>{
-  const {releases,syncLibrary}=await import('../../src/platform/library-sync.js')
+  const {releases,syncLibrary}=await import('../../src/platform/library-sync.ts')
   for(const item of libraryItems.filter(item=>item.publisher==='Humanoit'&&item.source===contentOrigin)){
     const recorded=releases.find(r=>r.id===item.id&&r.version===item.version)
     assert.ok(recorded,'Record the release pins for '+item.id)

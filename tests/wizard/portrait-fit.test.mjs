@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
-import {createWizard} from '../../src/wizard/model.js'
+import {createWizard} from '../../src/wizard/model.ts'
 
 // Replace the GPU/model boundaries with deterministic local results. Exercise
 // the real wizard dispatch, isolation of the reference board and final edit.
@@ -49,9 +49,9 @@ const mocks={
   }`
 }
 const bundle=await build({
-  entryPoints:['src/wizard/portrait-fit.js'],bundle:true,write:false,format:'esm',
+  entryPoints:['src/wizard/portrait-fit.ts'],bundle:true,write:false,format:'esm',
   plugins:[{name:'synthetic-portrait',setup(builder){
-    builder.onLoad({filter:/\/(platform|auto-align|appearance|lips)\/[^/]+\.js$/},({path})=>{
+    builder.onLoad({filter:/\/(platform|auto-align|appearance|lips)\/[^/]+\.ts$/},({path})=>{
       const contents=mocks[path.split('/').pop().slice(0,-3)]
       if(contents)return {contents}
     })

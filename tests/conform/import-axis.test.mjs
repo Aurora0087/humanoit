@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {buildTarget,registrationDefaults} from '../../src/conform/custom-target.js'
-import {readOBJ} from '../../src/conform/geometry.js'
+import {buildTarget,registrationDefaults} from '../../src/conform/custom-target.ts'
+import {readOBJ} from '../../src/conform/geometry.ts'
 
 const b={base:new Float32Array(54412*3)}
 b.base.set([-90,0,0,90,175,0])

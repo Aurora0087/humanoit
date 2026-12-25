@@ -1,10 +1,10 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {zipSync,strToU8} from 'fflate'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {commands,permission} from '../../src/automation/protocol.js'
-import {projectStore} from '../../src/app/project-catalog.js'
-import {settings,preset,style,stride,validateGroom} from '../../src/hair-studio/curves.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {commands,permission} from '../../src/automation/protocol.ts'
+import {projectStore} from '../../src/app/project-catalog.ts'
+import {settings,preset,style,stride,validateGroom} from '../../src/hair-studio/curves.ts'
 
 function fixture(t){
   const studio={root:{visible:true}}
@@ -104,7 +104,7 @@ test('workspace imports validate actual archive bytes and reject stale version o
 
 test('strand-only length trims remain reversible and stop below the shortest root',async t=>{
   const {ctx,studio,list,call}=fixture(t)
-  const {fitDefaults}=await import('../../src/hair-studio/import.js')
+  const {fitDefaults}=await import('../../src/hair-studio/import.ts')
   ctx.s.look.hair='studio'
   ctx.s.look.groom={...settings('custom'),fit:fitDefaults,strandOnly:true,pending:false}
   ctx.s.attachments.groom={id:'synthetic'}

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {pose,head} from '../../scripts/precision/measure.mjs'
-import {project} from '../../src/app/models.js'
-import {bundle,readProject} from '../../src/app/storage.js'
-import {controlCatalog} from '../../src/automation/controls-catalog.js'
+import {project} from '../../src/app/models.ts'
+import {bundle,readProject} from '../../src/app/storage.ts'
+import {controlCatalog} from '../../src/automation/controls-catalog.ts'
 
 test('ear depth translates both ears together and leaves the central face intact',()=>{
   const before=pose({preset:'neutral'}).slice()

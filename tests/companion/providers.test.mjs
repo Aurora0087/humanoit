@@ -8,12 +8,12 @@ import {chromium} from 'playwright-core'
 if(process.env.COMPANION_BROWSER==='1')test('provider panels pair on demand and never resubmit an interrupted job',async t=>{
   const entry=await build({
     stdin:{resolveDir:process.cwd(),contents:`
-      export {installCompanion} from './src/platform/companion.js'
-      export {integrationPages} from './src/app/api-keys.js'
-      export {mountProjects} from './src/app/project-catalog.js'
-      export {companionPage} from './src/app/settings/companion.js'
-      export {createPanel} from './src/hair-studio/create.js'
-      export {voiceLibrary} from './src/app/voice-panel.js'
+      export {installCompanion} from './src/platform/companion.ts'
+      export {integrationPages} from './src/app/api-keys.ts'
+      export {mountProjects} from './src/app/project-catalog.ts'
+      export {companionPage} from './src/app/settings/companion.ts'
+      export {createPanel} from './src/hair-studio/create.ts'
+      export {voiceLibrary} from './src/app/voice-panel.ts'
     `},
     define:{'import.meta.env.MODE':'"web"'},external:['*/storage.js','*/rig/local.js'],
     format:'esm',bundle:true,write:false,loader:{'.css':'empty'}
@@ -27,7 +27,7 @@ if(process.env.COMPANION_BROWSER==='1')test('provider panels pair on demand and 
     const path=new URL(route.request().url()).pathname
     if(path==='/')return route.fulfill({body:'<title>Companion</title>',contentType:'text/html'})
     if(path==='/providers.js')return route.fulfill({body:entry.outputFiles[0].text,contentType:'text/javascript'})
-    if(path.endsWith('/storage.js'))return route.fulfill({body:'export function getAsset(){} export function saveAsset(){}',contentType:'text/javascript'})
+    if(path.endsWith('/storage.ts'))return route.fulfill({body:'export function getAsset(){} export function saveAsset(){}',contentType:'text/javascript'})
     return route.abort()
   })
   await page.goto('https://editor.test/')

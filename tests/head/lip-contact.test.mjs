@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4} from 'three'
-import {lipSeam} from '../../src/lips/seam.js'
-import {lipContact} from '../../src/head/lip-contact.js'
-import {dentalEnvelope} from '../../src/head/dental-envelope.js'
+import {lipSeam} from '../../src/lips/seam.ts'
+import {lipContact} from '../../src/head/lip-contact.ts'
+import {dentalEnvelope} from '../../src/head/dental-envelope.ts'
 
 // Two synthetic ribbons share only their corners. Leave a disconnected
 // vertex next to the seam to catch radius-only contact propagation.
@@ -111,8 +111,8 @@ test('full seal retains the depth difference of a projecting upper lip',()=>{
 })
 
 test('a sampled bilateral closing action seals a residual gap without overriding one-sided articulation',async()=>{
-  const {facialActions}=await import('../../src/head/performance.js')
-  const {faceCSV}=await import('../../src/motion/sequences.js')
+  const {facialActions}=await import('../../src/head/performance.ts')
+  const {faceCSV}=await import('../../src/motion/sequences.ts')
   const names=['jawOpen','mouthLipsTogetherUL','mouthLipsTogetherDL','mouthLipsTogetherUR','mouthLipsTogetherDR']
   const csv='time,'+names.join(',')+'\n0,.18,0,0,0,0\n.1,.18,1,1,0,0\n.2,.18,1,1,1,1\n.3,.18,0,0,0,0'
   const sample=faceCSV(csv,names).clip.sampler()

@@ -1,6 +1,6 @@
 import {isDeepStrictEqual as equal} from 'node:util'
-import {scanPoint} from '../../src/conform/custom/anchors.js'
-import {scanFrame,scanLocations,scanMeasurements} from '../../src/character/scan-locations.js'
+import {scanPoint} from '../../src/conform/custom/anchors.ts'
+import {scanFrame,scanLocations,scanMeasurements} from '../../src/character/scan-locations.ts'
 
 // Observe the calibrated positions on the current rest surface. Keep stable
 // names for camera files and old paired pins. Refit supports and arc lengths

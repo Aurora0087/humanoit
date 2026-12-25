@@ -2,8 +2,8 @@
 // head quads. Eyelids and lips can be close in space but distant on the mesh.
 // Stay on the same sheet. Balance fully tied central joints separately,
 // leaving the rest of the skeleton and detached attachments alone.
-import {readArray} from '../../src/character/arrays.js'
-import {sculptPatches} from '../../src/character/sculpt-blend.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {sculptPatches} from '../../src/character/sculpt-blend.ts'
 import {repack} from './procedural-mouth.mjs'
 
 // Stay below the correction the previous overlap fit made to each dominant

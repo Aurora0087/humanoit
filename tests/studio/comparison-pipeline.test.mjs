@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Mesh,PlaneGeometry} from 'three'
-import {comparisonLook,syncComparisonPipeline} from '../../src/studio/stage.js'
-import {activePipeline,pipelineValues,resolvePipeline,selectFillPipeline,selectPreviewMode,setPipelineValues} from '../../src/studio/preview-pipelines.js'
-import {animeUniforms,updateAnimeUniforms} from '../../src/studio/anime-lighting.js'
-import {createWire} from '../../src/studio/wire.js'
+import {comparisonLook,syncComparisonPipeline} from '../../src/studio/stage.ts'
+import {activePipeline,pipelineValues,resolvePipeline,selectFillPipeline,selectPreviewMode,setPipelineValues} from '../../src/studio/preview-pipelines.ts'
+import {animeUniforms,updateAnimeUniforms} from '../../src/studio/anime-lighting.ts'
+import {createWire} from '../../src/studio/wire.ts'
 
 function comparison(t){
   const other=Object.freeze({skin:'#315164',hair:'short',light:'sand',animeFace:false,

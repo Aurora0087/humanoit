@@ -1,5 +1,5 @@
-import {readArray} from '../../src/character/arrays.js'
-import {fitLashGuides} from '../../src/head/lash-guides.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {fitLashGuides} from '../../src/head/lash-guides.ts'
 
 // Private, offline variation of existing guides. The two rest arrays are
 // distinct: attachments locate the follicles while assetLashes drives the

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {drawingMask,drawingView,registerDrawings} from '../../src/app/auto-align/drawing.js'
-import {cameraDefaults} from '../../src/app/reference-data.js'
+import {drawingMask,drawingView,registerDrawings} from '../../src/app/auto-align/drawing.ts'
+import {cameraDefaults} from '../../src/app/reference-data.ts'
 
 const base={x:0,y:-.1,height:2}
 const zero={x:0,y:0,z:0}

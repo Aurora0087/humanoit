@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {validateRig,rigSignature} from '../../src/rig/schema.js'
-import {buildPoseGrid,compareRigPoses} from '../../src/rig/pose-review.js'
+import {validateRig,rigSignature} from '../../src/rig/schema.ts'
+import {buildPoseGrid,compareRigPoses} from '../../src/rig/pose-review.ts'
 import {gridWeights,bindPoseGrid} from '../../src/rig/pose-grid.js'
 
 const entries=[

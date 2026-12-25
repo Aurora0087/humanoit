@@ -21,7 +21,7 @@ try{
      const d=Math.hypot(anchor[i]-.032,anchor[i+1]-1.582,anchor[i+2]-.107)
      if(d<error){id=i;error=d}
    }
-   const {cameraTools}=await import('/src/studio/view.js')
+   const {cameraTools}=await import('/src/studio/view.ts')
    const view=cameraTools(v,document.querySelector('#view'))
    window.drawMacro=(distance,params={})=>{
      v.figure.surface.update({...v.look,...params})

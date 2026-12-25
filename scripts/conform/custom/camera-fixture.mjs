@@ -1,5 +1,5 @@
 import {OrthographicCamera,PerspectiveCamera} from 'three'
-import {cameraForScan,customFaceCurves,customFaceLandmarks,projectScanPoint} from '../../../src/conform/custom/index.js'
+import {cameraForScan,customFaceCurves,customFaceLandmarks,projectScanPoint} from '../../../src/conform/custom/index.ts'
 
 export function bodyViews(b,scan){
   return [[0,95,350],[310,108,0]].map(pos=>{

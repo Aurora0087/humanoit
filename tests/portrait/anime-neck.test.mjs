@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferAttribute,BufferGeometry,Quaternion,Vector3} from 'three'
-import {animeAttachment} from '../../src/portrait/anime.js'
-import {neckSurface,openRing} from '../../src/portrait/anime-neck.js'
+import {animeAttachment} from '../../src/portrait/anime.ts'
+import {neckSurface,openRing} from '../../src/portrait/anime-neck.ts'
 import {normals} from '../../src/math/mesh.js'
 
 // Closed synthetic tube with a cap on each end. The material coordinates

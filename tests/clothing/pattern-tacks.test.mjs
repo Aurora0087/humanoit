@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {commands} from '../../src/automation/outfit-protocol.js'
-import {run} from '../../src/automation/outfit.js'
-import {checkPattern} from '../../src/automation/pattern.js'
-import {decodeMotion,garmentInput} from '../../src/clothing/nedo.js'
-import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
-import {cutPanel,meshPattern,normalizePattern} from '../../src/clothing/pattern.js'
-import {attachmentPoints} from '../../src/clothing/pattern-tacks.js'
-import {applyKnifePleats} from '../../src/clothing/pleated-skirt.js'
-import {dropPanel,transformPanel} from '../../src/clothing/draft-tools.js'
+import {commands} from '../../src/automation/outfit-protocol.ts'
+import {run} from '../../src/automation/outfit.ts'
+import {checkPattern} from '../../src/automation/pattern.ts'
+import {decodeMotion,garmentInput} from '../../src/clothing/nedo.ts'
+import {createGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
+import {cutPanel,meshPattern,normalizePattern} from '../../src/clothing/pattern.ts'
+import {attachmentPoints} from '../../src/clothing/pattern-tacks.ts'
+import {applyKnifePleats} from '../../src/clothing/pleated-skirt.ts'
+import {dropPanel,transformPanel} from '../../src/clothing/draft-tools.ts'
 
 function patch(){
   const panel=(id,pin,offsetZ)=>({id,offsetZ,points:[{x:0,y:0,pin},{x:80,y:0},{x:80,y:80},{x:0,y:80}]})

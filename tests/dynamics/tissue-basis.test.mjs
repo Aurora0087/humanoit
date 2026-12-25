@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {rowStart,solve} from '../../src/dynamics/tissue-basis.js'
+import {rowStart,solve} from '../../src/dynamics/tissue-basis.ts'
 
 // Scalar reference. The modal basis depends on subtraction order, not
 // just a small residual. Compare the factor as well as both sets of loads.

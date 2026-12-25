@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Quaternion,Vector3} from 'three'
-import {addGarmentPreset,garmentPresets} from '../../src/clothing/atelier.js'
-import {cutPanels,refitStretch} from '../../src/clothing/stretch-fit.js'
-import {poseProjectGeometry} from '../../src/clothing/project-geometry.js'
-import {addGarment,createGarment,duplicateGarment,editRegion,normalizeWardrobe,packWardrobe,resetGarment,resetRegion} from '../../src/clothing/wardrobe.js'
-import {underLayer} from '../../src/clothing/definitions.js'
+import {addGarmentPreset,garmentPresets} from '../../src/clothing/atelier.ts'
+import {cutPanels,refitStretch} from '../../src/clothing/stretch-fit.ts'
+import {poseProjectGeometry} from '../../src/clothing/project-geometry.ts'
+import {addGarment,createGarment,duplicateGarment,editRegion,normalizeWardrobe,packWardrobe,resetGarment,resetRegion} from '../../src/clothing/wardrobe.ts'
+import {underLayer} from '../../src/clothing/definitions.ts'
 
 function shoes(){
   return {version:1,closed:true,shoe:{sections:[
@@ -154,13 +154,13 @@ test('reject malformed, unbounded and unsupported mesh recipes before changing a
 })
 
 test('a project garment binds independently to two moving surfaces after reopening',async()=>{
-  const {createTailored}=await import('../../src/clothing/tailored.js')
+  const {createTailored}=await import('../../src/clothing/tailored.ts')
   const {body,frame}=synthetic()
   body.jointNames.push('hand_l','upperarm_l')
   frame.joints=Float32Array.from([...frame.joints,.7,1,0,.2,1,0])
   // Skin each patch to an independent neutral root. Supply the rig names
   // used by the real fitting poser without requiring a character package.
-  const {templates,templateRotations}=await import('../../src/posing/templates.js')
+  const {templates,templateRotations}=await import('../../src/posing/templates.ts')
   const channels=Object.values(templates).flatMap(t=>Object.keys(templateRotations(t)))
   body.jointNames=[...new Set([...body.jointNames,'patchA','patchB',...channels])]
   while(body.jointNames.length<342)body.jointNames.push('joint'+body.jointNames.length)

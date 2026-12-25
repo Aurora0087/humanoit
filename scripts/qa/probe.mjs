@@ -1,7 +1,7 @@
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {readFile} from 'node:fs/promises'
-import {readEpic} from '../../src/epic/archive.js'
-import {createShape} from '../../src/epic/shape.js'
+import {readEpic} from '../../src/epic/archive.ts'
+import {createShape} from '../../src/epic/shape.ts'
 console.time('load')
 const data=await readEpic({bytes:await readFile(resolveAsset('public/epic/form-v1.bin'))})
 const a=createShape(data)

@@ -1,4 +1,4 @@
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {repack} from './procedural-mouth.mjs'
 
 // Smooth sparse support across the shoulder and hip. Keep the dominant

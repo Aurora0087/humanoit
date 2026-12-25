@@ -53,8 +53,8 @@ try{
 // Use the normal browser attachment, persistence and approval paths for the
 // prerequisite stages. Distinct solid colors identify the source of each crop.
 async function seed(){
-  const {previewSlots}=await import('/src/wizard/model.js')
-  const {openWizard,dispatch}=await import('/src/wizard/controller.js')
+  const {previewSlots}=await import('/src/wizard/model.ts')
+  const {openWizard,dispatch}=await import('/src/wizard/controller.ts')
   const initial=await openWizard()
   if(initial.started)throw Error('Expected a fresh browser context.')
   const canvas=document.createElement('canvas')
@@ -80,7 +80,7 @@ async function seed(){
 
 async function exercise(page){
   const call=(name,args={},capture=true)=>page.evaluate(async({name,args,capture})=>{
-    const {runEditorCommand}=await import('/src/automation/editor.js')
+    const {runEditorCommand}=await import('/src/automation/editor.ts')
     return runEditorCommand(humanoit,'control','humanoit_'+name,args,{capture,files:true})
   },{name,args,capture})
   const wizardId=await page.evaluate(seed)
@@ -205,7 +205,7 @@ async function exercise(page){
   assert.equal(stale.verdict,'UNVERIFIED')
   assert.ok(stale.proofs.every(p=>p.stale))
   await assert.rejects(page.evaluate(async({nodeId,reviewImage})=>{
-    const {approveApparel,snapshot}=await import('/src/wizard/controller.js')
+    const {approveApparel,snapshot}=await import('/src/wizard/controller.ts')
     return approveApparel(humanoit,snapshot(),{nodeId,reviewImage,type:'approve'})
   },{nodeId,reviewImage:pending.outputs['review-sheet']}),/changed/i)
   assert.equal((await node()).status,'review')

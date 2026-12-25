@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {OrthographicCamera,Vector3} from 'three'
-import {pickFaceVertex,trackFaceBrush} from '../../src/app/face-brush.js'
+import {pickFaceVertex,trackFaceBrush} from '../../src/app/face-brush.ts'
 
 test('the brush takes visible skin only from the displayed face picker',()=>{
   const camera=new OrthographicCamera(-1,1,1,-1)

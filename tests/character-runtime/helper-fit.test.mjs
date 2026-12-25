@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitHelpers} from '../../src/character/helper-fit.js'
-import {createBind,surfaceCoordinate,updateHelpers} from '../../src/epic/bind.js'
+import {fitHelpers} from '../../src/character/helper-fit.ts'
+import {createBind,surfaceCoordinate,updateHelpers} from '../../src/epic/bind.ts'
 import {installHelperFit} from '../../scripts/character-runtime/helper-fit.mjs'
 
 function fixture(){

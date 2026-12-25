@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {watchPreview} from '../../src/studio/preview-stats.js'
+import {watchPreview} from '../../src/studio/preview-stats.ts'
 
 function preview(t){
   let tick

@@ -9,7 +9,7 @@ import {createServer} from 'node:net'
 import {installLibrary} from '../../scripts/local-setup.mjs'
 import {firstFree,fingerprint,heapMB,keepAlive,portFree,refresh} from '../../scripts/launch.mjs'
 import {writeRoutes} from '../../scripts/server-data.mjs'
-import {watchContext,webglProblem} from '../../src/app/webgl.js'
+import {watchContext,webglProblem} from '../../src/app/webgl.ts'
 
 test('the build fingerprint follows edits, new files and deletions',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'humanoit-launch-'))

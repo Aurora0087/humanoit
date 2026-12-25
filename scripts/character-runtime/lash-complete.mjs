@@ -1,6 +1,6 @@
 // Offline only. Refine the private fitted ribbons, keeping the guide IDs
 // used by imported corrections, eyelid pinning and learned style offsets.
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 
 // Tiny diffusion of the dominant pair towards the local ribbon average.
 // Equal and opposite Float32 steps keep each row sum exact and the order

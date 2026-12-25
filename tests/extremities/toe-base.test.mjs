@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {toeBaseSample} from '../../src/extremities/toe-base.js'
-import {controlsFor} from '../../src/extremities/controls.js'
-import {captureFeet,applyFeet} from '../../src/extremities/foot-presets.js'
+import {toeBaseSample} from '../../src/extremities/toe-base.ts'
+import {controlsFor} from '../../src/extremities/controls.ts'
+import {captureFeet,applyFeet} from '../../src/extremities/foot-presets.ts'
 
 test('fullness follows the individual roots and protects contact, sole and nail',()=>{
   for(const [j,z] of [141,146,142,134,119].entries()){

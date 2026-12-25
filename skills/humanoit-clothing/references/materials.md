@@ -51,7 +51,7 @@ Here the PNGs **inside** the file include data URI prefixes. Send the complete f
 
 ## Library development only
 
-- Model volume, rolled returns, recessed channels and attached hardware that affect the outline or catch light. Use physical panel coordinates in metres for surface detail. Add a region-specific shader response where the standard fabric misses the characteristic behavior. Inspect `src/clothing/night-surface.js`, `shader.js`, `shader-glsl.js` and a matching cut in `night/`.
+- Model volume, rolled returns, recessed channels and attached hardware that affect the outline or catch light. Use physical panel coordinates in metres for surface detail. Add a region-specific shader response where the standard fabric misses the characteristic behavior. Inspect `src/clothing/night-surface.ts`, `shader.js`, `shader-glsl.js` and a matching cut in `night/`.
 - Build registered maps from the same swatch. Keep base color free of highlights, use tangent-space OpenGL normals, perceptual roughness (white is rough), and a light map for **local ambient occlusion**. Keep directional illumination, cast shadows and broad folds live. Use linear data for relief, roughness and occlusion. Decode color in sRGB. Validate normal handedness on mirrored and rotated panels.
 - If the user requests Nano Banana and authorizes sending a reference, use Humanoit's local Gemini provider from a private authoring process. Check availability via `keyStore().status()` in `services/api-keys.mjs`. Never put a credential in a prompt, log, workspace, URL, client bundle, or agent message. Share a small approved material-only crop and a physical scale. Deduplicate swatches across agents. Keep reference crops, raw output, intermediate maps and proofs outside the checkout.
 

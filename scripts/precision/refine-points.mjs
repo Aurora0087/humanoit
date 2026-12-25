@@ -1,1 +1,1 @@
-export {refinePoints} from '../../src/precision/solve/refine-points.js'
+export {refinePoints} from '../../src/precision/solve/refine-points.ts'

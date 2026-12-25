@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {fitNormalSupport} from '../../scripts/character-runtime/normal-support.mjs'
-import {makeRecord} from '../../src/character/migration-records.js'
-import {decodeRecord} from '../../src/character/compatibility.js'
-import {transfer} from '../../src/dna/geometry.js'
+import {makeRecord} from '../../src/character/migration-records.ts'
+import {decodeRecord} from '../../src/character/compatibility.ts'
+import {transfer} from '../../src/dna/geometry.ts'
 import {normals} from '../../src/math/mesh.js'
 
 // Three synthetic transfers driven by one scalene triangle. Include pins,

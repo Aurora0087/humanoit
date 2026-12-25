@@ -5,6 +5,6 @@ export async function shaderPage(browser){
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())})
   await page.route('**/favicon.ico',route=>route.fulfill({status:204}))
-  await page.goto(new URL('src/studio/preview-pipelines.js',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/').href)
+  await page.goto(new URL('src/studio/preview-pipelines.ts',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/').href)
   return {page,errors}
 }

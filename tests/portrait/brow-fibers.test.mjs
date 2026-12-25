@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Matrix4,Vector3,MultiplyBlending,NormalBlending} from 'three'
-import {attachments} from '../../src/portrait/attachment.js'
-import {browStyle,createBrows} from '../../src/portrait/brows.js'
-import {createAccents} from '../../src/portrait/accents.js'
-import {photoGrids} from '../../src/portrait/photo-field.js'
-import {groomVisibility} from '../../src/portrait/fiber-visibility.js'
-import {bakeFaceGroom} from '../../src/studio/fiber-maps.js'
+import {attachments} from '../../src/portrait/attachment.ts'
+import {browStyle,createBrows} from '../../src/portrait/brows.ts'
+import {createAccents} from '../../src/portrait/accents.ts'
+import {photoGrids} from '../../src/portrait/photo-field.ts'
+import {groomVisibility} from '../../src/portrait/fiber-visibility.ts'
+import {bakeFaceGroom} from '../../src/studio/fiber-maps.ts'
 
 // Synthetic forehead sampled every 2 mm. Nothing in this fixture requires a
 // head package, a saved character, UV charts, a renderer or private geometry.

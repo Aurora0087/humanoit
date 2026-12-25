@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {AnimationMixer,Bone,Group,LoopOnce,Matrix4,Quaternion,Vector3} from 'three'
-import {segmentMotion} from '../../src/posing/segment-motion.js'
-import {translatePose} from '../../src/posing/translate.js'
-import {resetAssembly,setBodyPose,trackTable} from '../../src/rig/body-tracks.js'
+import {segmentMotion} from '../../src/posing/segment-motion.ts'
+import {translatePose} from '../../src/posing/translate.ts'
+import {resetAssembly,setBodyPose,trackTable} from '../../src/rig/body-tracks.ts'
 
 const body={parents:Int16Array.of(-1,0,0),jointNames:['base','pivot','tip'],segmentDrivers:{2:1}}
 const axis=new Vector3(0,0,1),normal=new Vector3(0,1,0)

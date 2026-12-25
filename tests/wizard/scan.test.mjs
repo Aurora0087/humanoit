@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {triangle} from './scan-fixture.mjs'
-import {scan,saveScan} from '../../src/wizard/scan.js'
-import {createWizard,previewSlots,reduceWizard} from '../../src/wizard/model.js'
+import {scan,saveScan} from '../../src/wizard/scan.ts'
+import {createWizard,previewSlots,reduceWizard} from '../../src/wizard/model.ts'
 
 function fixture(){
   const state=createWizard()
@@ -117,7 +117,7 @@ if(process.env.WIZARD_BROWSER==='1')test('browser canvas through local middlewar
   const {createWizardService,wizardMiddleware}=await import('../../services/wizard.mjs')
   const dir=await mkdtemp(join(tmpdir(),'wizard-scan-'))
   t.after(()=>rm(dir,{force:true,recursive:true}))
-  const bundle=await build({entryPoints:['src/wizard/scan.js'],format:'esm',bundle:true,write:false})
+  const bundle=await build({entryPoints:['src/wizard/scan.ts'],format:'esm',bundle:true,write:false})
   let uploads=0,jobs=0
   const service=createWizardService({TRIPO_API_KEY:'synthetic'},dir,async(url,init)=>{
     if(url.endsWith('/files'))return Response.json({file_token:'upload-'+(++uploads)})
@@ -134,7 +134,7 @@ if(process.env.WIZARD_BROWSER==='1')test('browser canvas through local middlewar
   const middleware=wizardMiddleware(service)
   const server=createServer((req,res)=>{
     if(req.url==='/')return res.end('<title>New Human</title>')
-    if(req.url==='/scan.js'){
+    if(req.url==='/scan.ts'){
       res.setHeader('Content-Type','text/javascript')
       return res.end(bundle.outputFiles[0].text)
     }
@@ -148,7 +148,7 @@ if(process.env.WIZARD_BROWSER==='1')test('browser canvas through local middlewar
   const page=await browser.newPage()
   await page.goto('http://127.0.0.1:'+server.address().port)
   const bytes=await page.evaluate(async state=>{
-    const {scan}=await import('/scan.js')
+    const {scan}=await import('/scan.ts')
     const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
     const urls={}
     for(const [slot,fill] of Object.entries({'body-front':'red','body-side':'green','body-back':'blue'})){

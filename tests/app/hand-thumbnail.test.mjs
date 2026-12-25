@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3,BufferGeometry,Float32BufferAttribute,Mesh,Group} from 'three'
-import {handThumbnailCamera} from '../../src/app/hand-thumbnail.js'
+import {handThumbnailCamera} from '../../src/app/hand-thumbnail.ts'
 
 // Mirrored synthetic palms, long fingertips and an unrelated elbow.
 const left=[.4,1,0, .49,1,.03, .49,1,-.03, .57,.98,.02, .55,.96,-.02, .46,1,.07]

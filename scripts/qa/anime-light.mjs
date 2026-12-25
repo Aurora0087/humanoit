@@ -9,8 +9,8 @@ try{
   const {page,errors}=await shaderPage(browser)
   const results=await page.evaluate(async()=>{
     const T=await import('/node_modules/three/build/three.module.js')
-    const {createAnimeRig}=await import('/src/portrait/anime.js')
-    const {animeUniforms,animeLightingGLSL,updateAnimeUniforms}=await import('/src/studio/anime-lighting.js')
+    const {createAnimeRig}=await import('/src/portrait/anime.ts')
+    const {animeUniforms,animeLightingGLSL,updateAnimeUniforms}=await import('/src/studio/anime-lighting.ts')
     const rig=createAnimeRig(),face=rig.group.getObjectByName('Anime face')
     const material=new T.ShaderMaterial({
       uniforms:animeUniforms(),

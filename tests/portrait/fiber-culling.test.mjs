@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {ribbonGeometry} from '../../src/portrait/fiber-ribbon.js'
-import {fiberState,lightFibers,updateFiberFrame} from '../../src/portrait/fiber-light.js'
-import {fiberShadows} from '../../src/portrait/fiber-shadow.js'
-import {fiberInView,previewFiberCulling} from '../../src/portrait/fiber-culling.js'
+import {ribbonGeometry} from '../../src/portrait/fiber-ribbon.ts'
+import {fiberState,lightFibers,updateFiberFrame} from '../../src/portrait/fiber-light.ts'
+import {fiberShadows} from '../../src/portrait/fiber-shadow.ts'
+import {fiberInView,previewFiberCulling} from '../../src/portrait/fiber-culling.ts'
 
 function setup(){
   const scene=new T.Scene(),face=new T.Group()

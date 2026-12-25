@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {samePreviewLayout} from '../../src/motion/preview-layout.js'
-import {encodePreview} from '../../src/motion/preview-encode.js'
+import {samePreviewLayout} from '../../src/motion/preview-layout.ts'
+import {encodePreview} from '../../src/motion/preview-encode.ts'
 
 function layout(){
   return {meshes:[{

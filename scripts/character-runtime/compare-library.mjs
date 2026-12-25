@@ -24,13 +24,13 @@ async function check(port){
   page.on('response',r=>{if(!r.ok())console.log('Unavailable',new URL(r.url()).pathname,r.status())})
   await page.goto(origin+'/uv-test')
   const result=await page.evaluate(async ({native,compareStudent})=>{
-    const {loadEpic}=await import('/src/epic/index.js')
-    const {createFigure}=await import('/src/studio/figure.js')
-    const {studioLook}=await import('/src/studio/fabric.js')
-    const {facePackages,localFacePackages,readLibraryFile,faceRecipe}=await import('/src/content/character-library.js')
-    const {prepareEyeSurfaces}=await import('/src/portrait/eye-accessories.js')
-    const {prepareLookEyes}=await import('/src/portrait/eye-atlas.js')
-    const {prepareMakeup}=await import('/src/portrait/makeup-material.js')
+    const {loadEpic}=await import('/src/epic/index.ts')
+    const {createFigure}=await import('/src/studio/figure.ts')
+    const {studioLook}=await import('/src/studio/fabric.ts')
+    const {facePackages,localFacePackages,readLibraryFile,faceRecipe}=await import('/src/content/character-library.ts')
+    const {prepareEyeSurfaces}=await import('/src/portrait/eye-accessories.ts')
+    const {prepareLookEyes}=await import('/src/portrait/eye-atlas.ts')
+    const {prepareMakeup}=await import('/src/portrait/makeup-material.ts')
     const T=await import(performance.getEntriesByType('resource').find(x=>x.name.includes('/three.js?')).name)
     const body=await loadEpic({native:true})
     await body.enableHead()
@@ -96,7 +96,7 @@ async function check(port){
       await view('Drag full',.9,4.25,0)
       await view('Drag shoulder',1.36,1.25,0)
     }
-    const {loadFootProfile}=await import('/src/app/footsie-profile.js')
+    const {loadFootProfile}=await import('/src/app/footsie-profile.ts')
     await loadFootProfile()
     const look={...studioLook,shade:'studio',clothing:true,showHair:false,footDetail:{left:{studySkin:100},right:{studySkin:100}}}
     const m=body.evaluate({},'t',{reference:true,source:'neutral'})
@@ -104,7 +104,7 @@ async function check(port){
     if(figure.surface.uniforms.footLayer.value<0)throw Error('Foot map disabled')
     await view('Fitted feet',.078,.87,.12)
     if(native){
-      const {exportGeometry,bakeOutfit}=await import('/src/studio/bake.js')
+      const {exportGeometry,bakeOutfit}=await import('/src/studio/bake.ts')
       const g=exportGeometry(figure)
       const names=new Set()
       for(let i=0;i<9;i++){

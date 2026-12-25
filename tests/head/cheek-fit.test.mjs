@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {head as rig,data,rest} from '../../scripts/precision/measure.mjs'
-import {cheekSignal,fitCheeks} from '../../src/app/appearance/cheeks.js'
-import {location} from '../../src/app/appearance/transfer.js'
-import {mapSize} from '../../src/skin/face-map.js'
-import {motionGuard} from '../../src/precision/solve/parameters.js'
+import {cheekSignal,fitCheeks} from '../../src/app/appearance/cheeks.ts'
+import {location} from '../../src/app/appearance/transfer.ts'
+import {mapSize} from '../../src/skin/face-map.ts'
+import {motionGuard} from '../../src/precision/solve/parameters.ts'
 
 function chart(depth,tilt=0,occlude=false){
   return Array.from({length:mapSize**2},(_,i)=>{
@@ -92,7 +92,7 @@ test('the same search can deepen or soften cheeks, honors pins and restores the 
 })
 
 test('rest volumes integrate independently and redistribution preserves sheet volume',async()=>{
-  const {cheekColumns}=await import('../../src/head/cheek-volume.js')
+  const {cheekColumns}=await import('../../src/head/cheek-volume.ts')
   for(const cheekSeptum of [-100,0,100]){
     const {buccal,malar,sheet,area}=cheekColumns({cheekSeptum,buccalExtension:-60,malarVolume:80,cheekTransfer:50})
     const integral=h=>area*h.reduce((s,x)=>s+x,0)

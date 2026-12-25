@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry} from 'three'
-import {bakeOutfit} from '../../src/studio/bake.js'
+import {bakeOutfit} from '../../src/studio/bake.ts'
 
 test('only the opt-in combined studio face and its preview use aperture occlusion',()=>{
   const figure={body:{engine:'epic'},surface:{uniforms:{},attributes:{},attrs:'',assign:''}}

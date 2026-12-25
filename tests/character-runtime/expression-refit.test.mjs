@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {refitExpression,installExpressionRefit} from '../../scripts/character-runtime/expression-refit.mjs'
-import {evaluateChannels} from '../../src/head/rig.js'
-import {readArray} from '../../src/character/arrays.js'
+import {evaluateChannels} from '../../src/head/rig.ts'
+import {readArray} from '../../src/character/arrays.ts'
 
 // Fictional asymmetric pair with a shared hinge. The last control
 // cancels the pair's x motion when both raw controls are active.

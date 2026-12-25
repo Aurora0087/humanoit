@@ -4,7 +4,7 @@ import {registerHooks} from 'node:module'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {compactGlb} from '../../src/rig/sparse.js'
+import {compactGlb} from '../../src/rig/sparse.ts'
 import {bindPoseMix} from '../../src/rig/pose-mix.js'
 
 // Use an analytic joint solver with three independent axes. Only the
@@ -12,13 +12,13 @@ import {bindPoseMix} from '../../src/rig/pose-mix.js'
 const entries=['jawOpen','mouthSmileLeft','eyeBlinkLeft'].map((name,i)=>({name,channels:{['axis'+i]:1}}))
 const hooks=registerHooks({load(url,ctx,next){
   let source
-  if(url.endsWith('/rig/morphs.js'))source='export const poses='+JSON.stringify(entries)+',mappedPoses=()=>poses'
-  if(url.endsWith('/motion/frame.js'))source='export const animateIdentity=()=>{}'
-  if(url.endsWith('/rig/transfer.js'))source='export const facialTransfer=()=>{}'
+  if(url.endsWith('/rig/morphs.ts'))source='export const poses='+JSON.stringify(entries)+',mappedPoses=()=>poses'
+  if(url.endsWith('/motion/frame.ts'))source='export const animateIdentity=()=>{}'
+  if(url.endsWith('/rig/transfer.ts'))source='export const facialTransfer=()=>{}'
   if(source)return {format:'module',shortCircuit:true,source}
   return next(url,ctx)
 }})
-const {exportPoseMix,reducedMixClip}=await import('../../src/rig/pose-mix-export.js')
+const {exportPoseMix,reducedMixClip}=await import('../../src/rig/pose-mix-export.ts')
 hooks.deregister()
 
 test('joint-only GLB plays a fitted nonlinear clip and independent calibrated channels',async t=>{
@@ -83,7 +83,7 @@ test('joint-only GLB plays a fitted nonlinear clip and independent calibrated ch
 })
 
 test('a reduced GLB has a playable expression track without facial joints',async t=>{
-  const {sampleMixShapes,mixRaw}=await import('../../src/rig/pose-mix-fit.js')
+  const {sampleMixShapes,mixRaw}=await import('../../src/rig/pose-mix-fit.ts')
   const head={rawControls:['axis0','axis1','axis2'],previewPose:()=>raw=>
     Float32Array.of(.02*raw[0]+.003*raw[1]*raw[2],.001*raw[1],.005*raw[2],0,0,0,0,0,0)}
   const initial=entries.map(({name})=>({name,delta:head.previewPose()(mixRaw(head,entries,{[name]:1}))}))

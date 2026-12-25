@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Vector3} from 'three'
-import {createBeard} from '../../src/portrait/beard.js'
-import {beardPresets,beardZones,validateFidelity} from '../../src/portrait/fidelity-settings.js'
+import {createBeard} from '../../src/portrait/beard.ts'
+import {beardPresets,beardZones,validateFidelity} from '../../src/portrait/fidelity-settings.ts'
 import {topology} from '../../src/math/mesh.js'
 
 // Small, disconnected skin patches on the sideburn, jaw, underside and cheek.
@@ -117,8 +117,8 @@ test('distant skin motion lifts long guides beyond the adjacent rings without mo
 })
 
 test('photo sites survive reload, suppress unmeasured roots and allow artist density edits',async()=>{
-  const {readFidelity}=await import('../../src/portrait/fidelity-file.js')
-  const {beardPatch}=await import('../../src/portrait/beard-fit.js')
+  const {readFidelity}=await import('../../src/portrait/fidelity-file.ts')
+  const {beardPatch}=await import('../../src/portrait/beard-fit.ts')
   const draw=sample(),base=draw()
   const root=base.roots.find(r=>r.j===27)
   const row=Buffer.alloc(7)

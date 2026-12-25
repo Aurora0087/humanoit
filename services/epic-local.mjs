@@ -1,4 +1,4 @@
-import {componentRoute} from '../src/character/components.js'
+import {componentRoute} from '../src/character/components.ts'
 import {readFile,realpath,stat} from 'node:fs/promises'
 import {join,extname} from 'node:path'
 import runtime from './epic-runtime.json' with {type:'json'}

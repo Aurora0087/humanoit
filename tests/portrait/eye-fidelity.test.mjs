@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Color,ShaderLib,Vector3} from 'three'
-import {checkedPair,defaultEyes,editedPair,eyeMatches} from '../../src/portrait/creator-eyes.js'
-import {materialPreset,readMaterialPreset,applyMaterialPreset} from '../../src/portrait/eye-settings.js'
-import {cornea,portableEye,lids} from '../../src/portrait/cornea.js'
-import {scleraTint} from '../../src/portrait/sclera.js'
-import {eyeChannels} from '../../src/portrait/eye-motion.js'
+import {checkedPair,defaultEyes,editedPair,eyeMatches} from '../../src/portrait/creator-eyes.ts'
+import {materialPreset,readMaterialPreset,applyMaterialPreset} from '../../src/portrait/eye-settings.ts'
+import {cornea,portableEye,lids} from '../../src/portrait/cornea.ts'
+import {scleraTint} from '../../src/portrait/sclera.ts'
+import {eyeChannels} from '../../src/portrait/eye-motion.ts'
 
 test('automatic sclera tint follows linear and UI skin colors without modifying the stored custom color',()=>{
   const s={bUseCustomTint:false,Tint:[.2,.4,.6,1]}
@@ -86,7 +86,7 @@ test('a partial rig keeps a usable glance and blink without writing missing chan
 })
 
 test('globe UVs keep front placement, spread grazing samples and hide the second iris on the back',async()=>{
-  const {globeUV,diameter}=await import('../../src/portrait/iris.js')
+  const {globeUV,diameter}=await import('../../src/portrait/iris.ts')
   const origin=new Vector3(.03,1.61,.093)
   const xyz=[]
   const radius=diameter/2000
@@ -103,7 +103,7 @@ test('globe UVs keep front placement, spread grazing samples and hide the second
 })
 
 test('the corneal waterline uses projected lower margins after the weld and pose',async()=>{
-  const {lidRims,projectEyeMargins}=await import('../../src/portrait/cornea.js')
+  const {lidRims,projectEyeMargins}=await import('../../src/portrait/cornea.ts')
   const anchor=new Float32Array(3*24049)
   for(const [j,id] of lidRims[1].entries())anchor.set([.015+j*.0016,1.603,.11],3*id)
   const {material,update}=cornea({anchor},1,new Vector3(.032,1.60983,.0948))
@@ -159,7 +159,7 @@ test('portable corneas preserve opaque fallback and constrain light transmission
 })
 
 test('pupils react to studio light without changing the saved dilation, iris or vessel placement',async()=>{
-  const {irisEditor}=await import('../../src/portrait/iris.js')
+  const {irisEditor}=await import('../../src/portrait/iris.ts')
   const editor=irisEditor(1),look={faceFidelity:true,eyePupil:40,eyeColor:'#85aed1'}
   const {data,width:n}=editor.map.image
   const opening=(power,settings={})=>{
@@ -196,9 +196,9 @@ test('pupil sensitivity survives asymmetric transfer and older optical presets',
 })
 
 test('project and face imports validate explicitly set pupil responses and keep old looks sparse',async()=>{
-  const {project}=await import('../../src/app/models.js')
-  const {normalizeProject,checkedRecipe}=await import('../../src/app/storage.js')
-  const {captureFace}=await import('../../src/app/face-recipe.js')
+  const {project}=await import('../../src/app/models.ts')
+  const {normalizeProject,checkedRecipe}=await import('../../src/app/storage.ts')
+  const {captureFace}=await import('../../src/app/face-recipe.ts')
   const source=project('neutral')
   assert.equal(Object.hasOwn(normalizeProject(source).look,'eyePupilResponse'),false)
   source.look.faceFidelity=true

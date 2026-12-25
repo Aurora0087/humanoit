@@ -1,6 +1,6 @@
 // Private offline calibration. Keep project control IDs and the full-scale
 // response of the fitted rig while shaping intermediate corrective motion.
-import {readArray} from '../../src/character/arrays.js'
+import {readArray} from '../../src/character/arrays.ts'
 import {reachMM} from './expression-refit.mjs'
 import {repack} from './procedural-mouth.mjs'
 

@@ -1,6 +1,6 @@
-import {createLockSolver,lockDt} from '../../src/hair-studio/locks/motion.js'
-import {buildFrames} from '../../src/hair-studio/locks/frames.js'
-import {followCurlAxes} from '../../src/hair-studio/locks/friction.js'
+import {createLockSolver,lockDt} from '../../src/hair-studio/locks/motion.ts'
+import {buildFrames} from '../../src/hair-studio/locks/frames.ts'
+import {followCurlAxes} from '../../src/hair-studio/locks/friction.ts'
 
 // Metres in the head-local frame. +X is right and +Z faces the viewer.
 // Seven bundles each have their own 24-knot spine. The display fibres below

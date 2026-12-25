@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Vector3,VectorKeyframeTrack} from 'three'
-import {refineFacialTracks} from '../../src/rig/face-tracks.js'
+import {refineFacialTracks} from '../../src/rig/face-tracks.ts'
 
 function fixture(independent=false){
   const rig={count:1,map:Int32Array.of(0,1,2,3),unique:[1,2,3],

@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {ShaderChunk} from 'three'
-import {fabricGLSL} from '../src/studio/fabric.js'
-import {posedMaps} from '../src/studio/posed-maps.js'
-import {skinMotion,bindSkinActions,suspendSkinInspection} from '../src/skin/motion.js'
+import {fabricGLSL} from '../src/studio/fabric.ts'
+import {posedMaps} from '../src/studio/posed-maps.ts'
+import {skinMotion,bindSkinActions,suspendSkinInspection} from '../src/skin/motion.ts'
 
 const names=['browRaiseInL','mouthCornerPullR','eyeSquintInnerR','jawOpen','eyeBlinkL']
 const look={faceFidelity:true,shade:'studio',posedMaps:true}

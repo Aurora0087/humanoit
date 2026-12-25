@@ -41,9 +41,9 @@ try{
   assert.deepEqual(errors,[])
   console.log('Physics, settings, preview and reload passed')
   await page.evaluate(async()=>{
-    const {loadClip}=await import('/src/motion/clip.js')
-    const {animateIdentity}=await import('/src/motion/frame.js')
-    const {calculate}=await import('/src/app/models.js')
+    const {loadClip}=await import('/src/motion/clip.ts')
+    const {animateIdentity}=await import('/src/motion/frame.ts')
+    const {calculate}=await import('/src/app/models.ts')
     const app=window.ultrahuman,b=app.runtime.root,s=app.s,stage=app.stage
     if(!s.look.clothing)throw Error('Training outfit is required')
     const clip=await loadClip('BodyROM')

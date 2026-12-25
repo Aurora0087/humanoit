@@ -7,17 +7,17 @@ import {chromium} from 'playwright-core'
 if(process.env.CLOTH_WEBGL==='1')test('signed strain and body contact render distinctly and restore the translucent material',async()=>{
   const code=`
     export * as T from 'three'
-    export {addGarment,createWardrobe} from './src/clothing/wardrobe.js'
-    export {createLoose} from './src/clothing/loose.js'
-    export {run} from './src/automation/garment-fit.js'
-    export {versionOf} from './src/automation/outfit.js'
-    export {commands} from './src/automation/garment-fit-protocol.js'
-    export {photo} from './src/app/photo.js'
+    export {addGarment,createWardrobe} from './src/clothing/wardrobe.ts'
+    export {createLoose} from './src/clothing/loose.ts'
+    export {run} from './src/automation/garment-fit.ts'
+    export {versionOf} from './src/automation/outfit.ts'
+    export {commands} from './src/automation/garment-fit-protocol.ts'
+    export {photo} from './src/app/photo.ts'
   `
   const {outputFiles}=await build({stdin:{contents:code,resolveDir:process.cwd()},format:'esm',bundle:true,write:false,
   plugins:[{name:'empty-pack',setup(b){
-    b.onLoad({filter:/wizard\/controller\.js$/},()=>({contents:"export function wizardCommand(){}"}))
-    b.onLoad({filter:/epic\/tables\.js$/},()=>({contents:'export default {}'}))
+    b.onLoad({filter:/wizard\/controller\.ts$/},()=>({contents:"export function wizardCommand(){}"}))
+    b.onLoad({filter:/epic\/tables\.ts$/},()=>({contents:'export default {}'}))
   }}]})
   const browser=await chromium.launch({channel:'chrome',headless:true})
   try{

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {dressForm} from '../../scripts/clothing-cards/form.mjs'
-import {createGarment} from '../../src/clothing/wardrobe.js'
-import {waistHeight} from '../../src/clothing/pattern-fit.js'
-import {cutPanels,refitStretch} from '../../src/clothing/stretch-fit.js'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
+import {waistHeight} from '../../src/clothing/pattern-fit.ts'
+import {cutPanels,refitStretch} from '../../src/clothing/stretch-fit.ts'
 
 test('Sand jersey follows flat and projected fronts without adding a fixed chest or shadow',()=>{
   const {body,frame}=dressForm(),item=createGarment('sandTop')

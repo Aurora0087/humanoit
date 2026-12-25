@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {qualityPipeline} from '../../src/studio/quality-pipeline.js'
-import {resolvePipeline} from '../../src/studio/preview-pipelines.js'
-import {qualitySet} from '../../src/studio/quality.js'
+import {qualityPipeline} from '../../src/studio/quality-pipeline.ts'
+import {resolvePipeline} from '../../src/studio/preview-pipelines.ts'
+import {qualitySet} from '../../src/studio/quality.ts'
 
 function harness(t){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(),orbit={getDistance:()=>1}

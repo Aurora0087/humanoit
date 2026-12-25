@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {runEditorCommand} from '../../src/automation/editor.js'
-import {createGarment,createWardrobe,addGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.js'
+import {runEditorCommand} from '../../src/automation/editor.ts'
+import {createGarment,createWardrobe,addGarment,normalizeWardrobe,packWardrobe} from '../../src/clothing/wardrobe.ts'
 import {zfab,zmod} from './garment-fixtures.mjs'
 
 const encoded=value=>Buffer.from(JSON.stringify(value)).toString('base64')
@@ -190,9 +190,9 @@ if(process.env.WIZARD_BROWSER==='1')test('Chrome decodes a multi-chunk private m
   const {chromium}=await import('playwright-core')
   const bundle=await build({
     stdin:{contents:`
-      export {run} from './src/automation/garment-import.js'
-      export {versionOf} from './src/automation/outfit.js'
-      export {packWardrobe} from './src/clothing/wardrobe.js'
+      export {run} from './src/automation/garment-import.ts'
+      export {versionOf} from './src/automation/outfit.ts'
+      export {packWardrobe} from './src/clothing/wardrobe.ts'
     `,resolveDir:process.cwd()},
     format:'esm',bundle:true,write:false,define:{'import.meta.env.DEV':'false'}
   })
@@ -203,12 +203,12 @@ if(process.env.WIZARD_BROWSER==='1')test('Chrome decodes a multi-chunk private m
     const path=new URL(route.request().url()).pathname
     if(path==='/')return route.fulfill({body:'<title>Garment import</title>',contentType:'text/html'})
     if(path==='/api/humanoit/epic-tables')return route.fulfill({json:{}})
-    if(path==='/import.js')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
+    if(path==='/import.ts')return route.fulfill({body:bundle.outputFiles[0].text,contentType:'text/javascript'})
     return route.abort()
   })
   await page.goto('https://editor.test/')
   const result=await page.evaluate(async()=>{
-    const {run,versionOf,packWardrobe}=await import('/import.js')
+    const {run,versionOf,packWardrobe}=await import('/import.ts')
     let edits=0,chunks=0
     const ctx={s:{engine:'epic',look:{}},edit(write){edits++;write(ctx.s)}}
     const canvas=document.createElement('canvas')

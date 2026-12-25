@@ -8,7 +8,7 @@ try{
   await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/editor.html?qa=1&preset=asian&tab=Hair&tool=Hairstyle&motion=off')
   await page.waitForFunction(()=>window.humanoit&&!humanoit.loading)
   const state=await page.evaluate(async()=>{
-    const {runEditorCommand}=await import('/src/automation/editor.js')
+    const {runEditorCommand}=await import('/src/automation/editor.ts')
     const call=(name,input,files=true)=>runEditorCommand(humanoit,'control','humanoit_'+name,input,{files})
     const design={family:'bob',part:4,front:[[0,-108,105]]}
     const before=humanoit.undo.length

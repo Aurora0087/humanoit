@@ -3,7 +3,7 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {synthetic} from '../conform/custom/fixture.mjs'
 import {rig} from './shape.mjs'
-import {customKeypoints} from '../../src/conform/custom/index.js'
+import {customKeypoints} from '../../src/conform/custom/index.ts'
 const port=process.env.PORT||5848,out='output/qa/custom-'+port+'/head/'
 await mkdir(out,{recursive:true})
 const b=await rig()

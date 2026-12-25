@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {MeshPhysicalMaterial,Scene,ShaderLib,Vector3,Vector4} from 'three'
-import {activePipeline,pipelineValues,resolvePipeline,checkPipelines,setPipelineValues} from '../../src/studio/preview-pipelines.js'
-import {keyVector,makeLight,moods} from '../../src/studio/rig-light.js'
-import {updateSkinHighlights} from '../../src/skin/material.js'
-import {enamelLight} from '../../src/extremities/enamel-light.js'
-import {createFloor} from '../../src/studio/floor.js'
+import {activePipeline,pipelineValues,resolvePipeline,checkPipelines,setPipelineValues} from '../../src/studio/preview-pipelines.ts'
+import {keyVector,makeLight,moods} from '../../src/studio/rig-light.ts'
+import {updateSkinHighlights} from '../../src/skin/material.ts'
+import {enamelLight} from '../../src/extremities/enamel-light.ts'
+import {createFloor} from '../../src/studio/floor.ts'
 
 test('Portrait study is a draft and leaves existing lighting gains intact',()=>{
   const look={shade:'studio',pipelineSettings:{realistic:{fill:62},anime:{ink:45}}}

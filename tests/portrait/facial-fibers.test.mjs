@@ -1,14 +1,14 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Vector3,Matrix4,Scene,Mesh,MeshStandardMaterial,OrthographicCamera,ShaderLib} from 'three'
-import {fiberShadows} from '../../src/portrait/fiber-shadow.js'
-import {groomStrokes} from '../../src/portrait/face-groom.js'
-import {suspendFiberInspection} from '../../src/portrait/fiber-contact.js'
-import {fiberState} from '../../src/portrait/fiber-light.js'
+import {fiberShadows} from '../../src/portrait/fiber-shadow.ts'
+import {groomStrokes} from '../../src/portrait/face-groom.ts'
+import {suspendFiberInspection} from '../../src/portrait/fiber-contact.ts'
+import {fiberState} from '../../src/portrait/fiber-light.ts'
 import {topology} from '../../src/math/mesh.js'
-import {createBeard} from '../../src/portrait/beard.js'
-import {groomVisibility} from '../../src/portrait/fiber-visibility.js'
-import {pigmentation} from '../../src/portrait/pigment.js'
+import {createBeard} from '../../src/portrait/beard.ts'
+import {groomVisibility} from '../../src/portrait/fiber-visibility.ts'
+import {pigmentation} from '../../src/portrait/pigment.ts'
 
 // Synthetic cheek pair, upper lip, chin, vermilion and a degenerate face.
 // The two cheek triangles have equal area and unequal UV footprints.
@@ -487,7 +487,7 @@ test('center fill opens only the upper lip gap and restores the same default fol
 })
 
 test('per-root mustache calibration keeps center fill editable across saves',async()=>{
-  const {readFidelity}=await import('../../src/portrait/fidelity-file.js')
+  const {readFidelity}=await import('../../src/portrait/fidelity-file.ts')
   const {draw,layer}=fixture(true)
   const roots=()=>layer('mustache').userData.faceFibers.roots
   draw({mustacheCenterFill:100})

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {nightLooks,nightPresets} from '../../src/content/night.js'
+import {nightLooks,nightPresets} from '../../src/content/night.ts'
 
 test('the web build includes a distinct product shot and profile for each After Hours card',async()=>{
   const list=new Set((await readFile('services/web-assets.txt','utf8')).trim().split(/\r?\n/))

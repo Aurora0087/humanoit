@@ -14,7 +14,7 @@ try{
   await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/face-lab.html?region=Eyes')
   await page.waitForFunction(()=>!!window.faceStudio)
   await page.evaluate(async()=>{
-    const {eyeMotion}=await import('/src/portrait/eye-motion.js')
+    const {eyeMotion}=await import('/src/portrait/eye-motion.ts')
     const {stage,document:doc}=window.faceStudio
     const step=eyeMotion(188)
     Object.assign(stage.view,{height:59,y:-12,x:0})

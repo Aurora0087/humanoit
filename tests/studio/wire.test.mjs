@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,BufferAttribute,Mesh} from 'three'
-import {createWire} from '../../src/studio/wire.js'
+import {createWire} from '../../src/studio/wire.ts'
 
 test('wire uses welded edge endpoints through material seams, refinement and a switch back',()=>{
   const mesh=new Mesh(new BufferGeometry())

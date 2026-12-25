@@ -1,10 +1,10 @@
 import {test,after} from 'node:test'
 import assert from 'node:assert/strict'
 import {rig} from '../../../scripts/qa/shape.mjs'
-import {alignCustom,fitCustom,refineCustom,customKeypoints,customDefaults,releaseCustomFit} from '../../../src/conform/custom/index.js'
-import {prepareFit} from '../../../src/conform/custom/config.js'
-import {prepareSurface} from '../../../src/conform/custom/runtime.js'
-import {maskNames,faceVertexCount} from '../../../src/conform/custom/presets.js'
+import {alignCustom,fitCustom,refineCustom,customKeypoints,customDefaults,releaseCustomFit} from '../../../src/conform/custom/index.ts'
+import {prepareFit} from '../../../src/conform/custom/config.ts'
+import {prepareSurface} from '../../../src/conform/custom/runtime.ts'
+import {maskNames,faceVertexCount} from '../../../src/conform/custom/presets.ts'
 import {synthetic,knownError} from '../../../scripts/conform/custom/fixture.mjs'
 
 const b=await rig(),full=synthetic(b),body=synthetic(b,{kind:'body'})

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Mesh} from 'three'
-import {bakeFaceGroom} from '../../src/studio/fiber-maps.js'
+import {bakeFaceGroom} from '../../src/studio/fiber-maps.ts'
 
 // Two millimetres of flat skin with a shared diagonal. The face occupies
 // the left half of packed UV0. The top row of the exported tile has V=1.

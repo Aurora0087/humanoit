@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {project} from '../src/app/models.js'
-import {normalizeProject} from '../src/app/storage.js'
-import {restoreTab} from '../src/app/reset.js'
-import {createOverrides,legacyTextureSlots,textureSlots} from '../src/studio/overrides.js'
-import {posedMaps} from '../src/studio/posed-maps.js'
-import {posedActions,posedSlots,normalizePosed,validatePoseCharts} from '../src/skin/posed-settings.js'
+import {project} from '../src/app/models.ts'
+import {normalizeProject} from '../src/app/storage.ts'
+import {restoreTab} from '../src/app/reset.ts'
+import {createOverrides,legacyTextureSlots,textureSlots} from '../src/studio/overrides.ts'
+import {posedMaps} from '../src/studio/posed-maps.ts'
+import {posedActions,posedSlots,normalizePosed,validatePoseCharts} from '../src/skin/posed-settings.ts'
 
 const look={faceFidelity:true,posedMaps:true,shade:'studio'}
 const pose={left:{raise:.75,smile:.5,combined:.25},right:{raise:0,smile:1,combined:.5}}

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Matrix4,Quaternion,Vector3} from 'three'
-import {readGLB} from '../../src/conform/geometry.js'
+import {readGLB} from '../../src/conform/geometry.ts'
 
 // A 1.7 m spike in metres. The rigged file follows Blender's export of an
 // FBX rig. The mesh node sits under an armature that is turned a quarter and

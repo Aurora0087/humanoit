@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
-import {createWizard,previewSlots} from '../../src/wizard/model.js'
+import {createWizard,previewSlots} from '../../src/wizard/model.ts'
 
 // Keep the real Auto Align dispatch and commit. Synthetic detectors and
 // solvers let these checks run without a camera, a body or landmark packages.
@@ -28,9 +28,9 @@ const mocks={
   'iris-height':'export const neutralEyes=()=>true,irisPositions=()=>({height:1})'
 }
 const bundle=await build({
-  entryPoints:['src/wizard/photo-fit.js'],bundle:true,write:false,format:'esm',
+  entryPoints:['src/wizard/photo-fit.ts'],bundle:true,write:false,format:'esm',
   plugins:[{name:'synthetic-fit',setup(builder){
-    builder.onLoad({filter:/\/(platform|auto-align)\/[^/]+\.js$/},({path})=>{
+    builder.onLoad({filter:/\/(platform|auto-align)\/[^/]+\.ts$/},({path})=>{
       const source=mocks[path.split('/').pop().slice(0,-3)]
       if(source)return {contents:source}
     })
@@ -165,7 +165,7 @@ test('rejected or cancelled copy refits leave original constraints untouched',as
 })
 
 test('final measurements use fresh signed sections and vertical arm displacement',async()=>{
-  const {bodyResiduals}=await import('../../src/app/auto-align/body-residuals.js')
+  const {bodyResiduals}=await import('../../src/app/auto-align/body-residuals.ts')
   const view={angle:'Front',marks:[{key:15,id:0,photo:{y:.1}}],pointFor:()=>()=>({y:.58}),
     measure:()=>({placement:{y:0,height:1}}),
     sample(){this.spans=[{region:'torso0.61',width:.31,lo:-.15,hi:.15},{region:'calf00.34',width:.08,lo:-.05,hi:.05}]}}

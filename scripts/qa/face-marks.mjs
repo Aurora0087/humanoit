@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {chromium} from 'playwright-core'
-import {anchors} from '../../src/precision/solve/surface.js'
+import {anchors} from '../../src/precision/solve/surface.ts'
 import {loopbackOrigin} from '../fit/drawing.mjs'
 
 const origin=loopbackOrigin(process.env.HUMANOIT_URL)
@@ -13,8 +13,8 @@ try{
   await page.waitForFunction(()=>window.humanoit?.model&&!humanoit.loading)
   const obj='v -1 -1 0\nv 1 -1 0\nv 0 1 0\nf 1 2 3\n'
   await page.evaluate(async obj=>{
-    const {fitDialog}=await import('/src/precision/solve/panel.js')
-    const {referenceFitDocument}=await import('/src/app/precision-reference.js')
+    const {fitDialog}=await import('/src/precision/solve/panel.ts')
+    const {referenceFitDocument}=await import('/src/app/precision-reference.ts')
     fitDialog(new File([obj],'sample.obj'),referenceFitDocument(humanoit),false,()=>{})
   },obj)
   const dialog=page.locator('.shape-fit'),button=name=>dialog.getByRole('button',{name,exact:true})

@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Mesh,MeshStandardMaterial,MeshPhysicalMaterial,MeshBasicMaterial,ShaderLib,Texture} from 'three'
-import {previewMaterials} from '../../src/studio/preview-materials.js'
-import {resolvePipeline} from '../../src/studio/preview-pipelines.js'
-import {materialSource} from '../../src/studio/material-variants.js'
+import {previewMaterials} from '../../src/studio/preview-materials.ts'
+import {resolvePipeline} from '../../src/studio/preview-pipelines.ts'
+import {materialSource} from '../../src/studio/material-variants.ts'
 
 const look={shade:'studio',renderStyle:'anime'}
 const anime=resolvePipeline(look)

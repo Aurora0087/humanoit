@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {makeLipRelief} from '../../src/portrait/lip-relief.js'
-import {lipMapWidth as width,lipMapHeight as height} from '../../src/lips/map.js'
+import {makeLipRelief} from '../../src/portrait/lip-relief.ts'
+import {lipMapWidth as width,lipMapHeight as height} from '../../src/lips/map.ts'
 
 test('default lip relief has repeatable folds on both lips with a neutral seam and rim',()=>{
   const map=makeLipRelief()

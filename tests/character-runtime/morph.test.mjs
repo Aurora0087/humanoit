@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {morph} from '../../src/character/morph.js'
+import {morph} from '../../src/character/morph.ts'
 
 const f = Math.fround
 const F = a => new Float32Array(a)

@@ -2,14 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 import {setImmediate as settled} from 'node:timers/promises'
-import {commands} from '../../src/automation/files-protocol.js'
+import {commands} from '../../src/automation/files-protocol.ts'
 
 // Exercise the real workspace, recovery transactions and MCP handler without
 // a renderer, filesystem, or any character data.
 const result=await build({
   stdin:{resolveDir:process.cwd(),contents:`
-    export {projectWorkspace} from './src/app/projects.js'
-    export {run} from './src/automation/files.js'
+    export {projectWorkspace} from './src/app/projects.ts'
+    export {run} from './src/automation/files.ts'
   `},
   bundle:true,format:'esm',write:false,plugins:[{name:'fixtures',setup(build){
     const mocks={

@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {head,rest} from '../../scripts/precision/measure.mjs'
-import {anatomy} from '../../src/head/anatomy.js'
-import {faceDocument,parseFace} from '../../src/precision/document.js'
+import {anatomy} from '../../src/head/anatomy.ts'
+import {faceDocument,parseFace} from '../../src/precision/document.ts'
 const preset='lena'
 const cfg=(values)=>({preset,anatomy:{left:values,right:values}})
 const base=head.neutral({preset})

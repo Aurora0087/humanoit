@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {BufferAttribute,ShaderLib} from 'three'
 import {topology} from '../../src/math/mesh.js'
-import {animeGuidePass,animeNormalPass,animeUniforms,updateAnimeUniforms} from '../../src/studio/anime-lighting.js'
-import {createSurface,garmentField} from '../../src/studio/fabric.js'
+import {animeGuidePass,animeNormalPass,animeUniforms,updateAnimeUniforms} from '../../src/studio/anime-lighting.ts'
+import {createSurface,garmentField} from '../../src/studio/fabric.ts'
 
 test('the anime studio neckline clears the portrait join and preserves the straps, midline and hem',()=>{
   // Synthetic rear shoulder section, with a step either side of the join.

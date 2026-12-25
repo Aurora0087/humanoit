@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {sweaterSleeves} from '../../src/clothing/sweater-sleeves.js'
+import {sweaterSleeves} from '../../src/clothing/sweater-sleeves.ts'
 
 test('sweaterSleeves produces finite coordinates when distal arm slices are empty', () => {
   const body = {

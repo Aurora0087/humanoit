@@ -8,7 +8,7 @@ import {characterInstallSize,characterPackages} from '../../services/character-c
 import {installCharacter} from '../../services/character-install.mjs'
 import {validate} from '../../services/package-store.mjs'
 import files from '../../services/pack-files.json' with {type:'json'}
-import {editorFileSize} from '../../src/app/editor-file-size.js'
+import {editorFileSize} from '../../src/app/editor-file-size.ts'
 
 const groups=Object.values(characterPackages)
 

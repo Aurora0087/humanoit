@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {transferPlan} from '../../scripts/character-runtime/transfer.mjs'
-import {orient,spatialParents} from '../../src/character/spatial.js'
-import {splitLining} from '../../src/character/surface.js'
-import {reliefTile} from '../../src/skin/relief-tile.js'
+import {orient,spatialParents} from '../../src/character/spatial.ts'
+import {splitLining} from '../../src/character/surface.ts'
+import {reliefTile} from '../../src/skin/relief-tile.ts'
 import {createHash} from 'node:crypto'
 
 const square={indices:Uint32Array.of(0,1,2,0,2,3),uv:Float32Array.of(0,0,1,0,1,1,0,1)}

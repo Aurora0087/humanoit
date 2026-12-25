@@ -32,7 +32,7 @@ try{
   }
   // Project the editor's named landmarks through its current live camera.
   const cheek=await page.evaluate(async()=>{
-    const {groups}=await import('/src/precision/features.js')
+    const {groups}=await import('/src/precision/features.ts')
     const {camera,figure,renderer}=humanoit.stage
     const {left,top,width,height}=renderer.domElement.getBoundingClientRect()
     const ids=new Map(Object.values(groups).flat().map(([id,name])=>[name,id]))

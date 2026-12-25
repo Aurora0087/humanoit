@@ -3,17 +3,17 @@
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {parseArgs} from 'node:util'
-import {faceSettings} from '../../src/head/catalog.js'
-import {sweep} from '../../src/precision/solve/expression-sweep.js'
-export {projectedAreas,sweep} from '../../src/precision/solve/expression-sweep.js'
-import {stateType} from '../../src/state/binary.js'
+import {faceSettings} from '../../src/head/catalog.ts'
+import {sweep} from '../../src/precision/solve/expression-sweep.ts'
+export {projectedAreas,sweep} from '../../src/precision/solve/expression-sweep.ts'
+import {stateType} from '../../src/state/binary.ts'
 
 export async function readIdentity(rig,bytes){
   if(stateType(bytes)==='face'){
-    const {importCreatorFace}=await import('../../src/state/face.js')
+    const {importCreatorFace}=await import('../../src/state/face.ts')
     return (await importCreatorFace({head:rig},bytes)).head
   }
-  const {parseFace}=await import('../../src/precision/document.js')
+  const {parseFace}=await import('../../src/precision/document.ts')
   const value=JSON.parse(new TextDecoder().decode(bytes))
   const version=value?.head?value.version??1:1
   return parseFace({version,name:'Sweep',head:value?.head??value},rig).head
@@ -22,10 +22,10 @@ export async function readIdentity(rig,bytes){
 async function main(){
   const {values,positionals}=parseArgs({allowPositionals:true,options:{baseline:{type:'string'},channel:{type:'string'}}})
   if(positionals.length!==1)throw Error('Usage: node scripts/precision/expression-sweep.mjs candidate.face.json [--baseline prior.face] [--channel blink] (JSON or binary Creator face)')
-  const {readEpic}=await import('../../src/epic/archive.js')
+  const {readEpic}=await import('../../src/epic/archive.ts')
   let data,rig
   try{
-    const {loadHead}=await import('../../src/head/index.js')
+    const {loadHead}=await import('../../src/head/index.ts')
     data=await readEpic()
     rig=await loadHead(data)
     await rig.enableCreator()

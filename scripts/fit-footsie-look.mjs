@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {Color} from 'three'
-import {toes} from '../src/extremities/controls.js'
+import {toes} from '../src/extremities/controls.ts'
 
 const percent=value=>Math.round(100*Math.min(1.5,Math.max(0,value)))
 export async function fitFootsieLook(ideal,runtimeDir){

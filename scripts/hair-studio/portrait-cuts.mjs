@@ -4,13 +4,13 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {PerspectiveCamera} from 'three'
-import {cuts,settings,preset,style,children,N,stride} from '../../src/hair-studio/curves.js'
-import {buildLocks} from '../../src/hair-studio/locks/build.js'
-import {portraitArchive} from '../../src/hair-studio/locks/portrait-bake.js'
+import {cuts,settings,preset,style,children,N,stride} from '../../src/hair-studio/curves.ts'
+import {buildLocks} from '../../src/hair-studio/locks/build.ts'
+import {portraitArchive} from '../../src/hair-studio/locks/portrait-bake.ts'
 import {readPortrait} from '../../src/hair-studio/locks/portrait-player.js'
-import {loadPortrait} from '../../src/hair-studio/locks/portrait-viewer.js'
-import {viewDirections} from '../../src/hair-studio/locks/view-bins.js'
-import {supportBytes} from '../../src/hair-studio/locks/support.js'
+import {loadPortrait} from '../../src/hair-studio/locks/portrait-viewer.ts'
+import {viewDirections} from '../../src/hair-studio/locks/view-bins.ts'
+import {supportBytes} from '../../src/hair-studio/locks/support.ts'
 
 const player=readFileSync(new URL('../../src/hair-studio/locks/portrait-player.js',import.meta.url),'utf8')
 const renderer={getCurrentViewport:v=>v.set(0,0,1280,720)}

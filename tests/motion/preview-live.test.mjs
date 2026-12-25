@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {liveRoutine} from '../../src/motion/preview-live.js'
-import {previewBake} from '../../src/app/preview-bake.js'
+import {liveRoutine} from '../../src/motion/preview-live.ts'
+import {previewBake} from '../../src/app/preview-bake.ts'
 import {rig,read} from '../../scripts/qa/shape.mjs'
-import {calculate,project} from '../../src/app/models.js'
-import {loadRoutine} from '../../src/motion/routines.js'
-import {createDynamics} from '../../src/dynamics/engine.js'
-import {createGarment} from '../../src/clothing/wardrobe.js'
-import {garmentUniforms} from '../../src/clothing/shader.js'
-import {createTailored} from '../../src/clothing/tailored.js'
+import {calculate,project} from '../../src/app/models.ts'
+import {loadRoutine} from '../../src/motion/routines.ts'
+import {createDynamics} from '../../src/dynamics/engine.ts'
+import {createGarment} from '../../src/clothing/wardrobe.ts'
+import {garmentUniforms} from '../../src/clothing/shader.ts'
+import {createTailored} from '../../src/clothing/tailored.ts'
 
 const vector=()=>new Float32Array(3)
 function actor(){

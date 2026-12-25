@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {chromium} from 'playwright-core'
-import {fuzzGLSL} from '../../src/skin/diffusion.js'
-import {fiberColor,lightFibers,updateFiberFrame,fiberLOD} from '../../src/portrait/fiber-light.js'
-import {groomVisibility} from '../../src/portrait/fiber-visibility.js'
-import {fiberShadows,fiberBlend} from '../../src/portrait/fiber-shadow.js'
+import {fuzzGLSL} from '../../src/skin/diffusion.ts'
+import {fiberColor,lightFibers,updateFiberFrame,fiberLOD} from '../../src/portrait/fiber-light.ts'
+import {groomVisibility} from '../../src/portrait/fiber-visibility.ts'
+import {fiberShadows,fiberBlend} from '../../src/portrait/fiber-shadow.ts'
 
 function strip(layer='beard',look={}){
   const g=new T.BufferGeometry()
@@ -298,8 +298,8 @@ test('the distant film stays within its own colors on multisampled subpixel tria
   const {build}=await import('esbuild')
   const script=await build({stdin:{resolveDir:process.cwd(),contents:`
     import * as T from 'three'
-    import {lightFibers,updateFiberFrame} from './src/portrait/fiber-light.js'
-    import {fiberShadows} from './src/portrait/fiber-shadow.js'
+    import {lightFibers,updateFiberFrame} from './src/portrait/fiber-light.ts'
+    import {fiberShadows} from './src/portrait/fiber-shadow.ts'
     window.fixture={T,lightFibers,updateFiberFrame,fiberShadows}
   `},bundle:true,write:false,logLevel:'error',define:{'import.meta.env':'undefined'},external:['node:*','*/package-store.mjs']})
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})

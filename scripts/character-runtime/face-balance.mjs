@@ -1,7 +1,7 @@
 // Offline only. Resolve cancellations between the two local skin fits,
 // then finish the central pupil and the secondary lash attachments.
-import {readArray} from '../../src/character/arrays.js'
-import {HEAD,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {HEAD,LEFT,RIGHT,LIDS,LASH} from '../../src/head/archive.ts'
 import {surfaceWeights} from './skin-refresh.mjs'
 import {completeWeights} from './skin-complete.mjs'
 

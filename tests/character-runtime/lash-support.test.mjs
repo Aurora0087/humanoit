@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {installLashSupport} from '../../scripts/character-runtime/lash-support.mjs'
-import {lashLayout} from '../../src/character/lash-layout.js'
-import {attachPortrait} from '../../src/character/portrait.js'
+import {lashLayout} from '../../src/character/lash-layout.ts'
+import {attachPortrait} from '../../src/character/portrait.ts'
 
 // Two disjoint cards sharing a texture rectangle. The upper card has a
 // tucked row, with UVs exactly coincident with the exposed root.

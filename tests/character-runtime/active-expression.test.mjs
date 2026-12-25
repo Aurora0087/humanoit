@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readArray} from '../../src/character/arrays.js'
-import {checkRig} from '../../src/character/bind.js'
-import {evaluateChannels} from '../../src/head/rig.js'
+import {readArray} from '../../src/character/arrays.ts'
+import {checkRig} from '../../src/character/bind.ts'
+import {evaluateChannels} from '../../src/head/rig.ts'
 import {fitActiveExpression,installActiveExpression} from '../../scripts/character-runtime/active-expression.mjs'
 
 // A two-sided hinge. Input 1 only participates in products. The first
